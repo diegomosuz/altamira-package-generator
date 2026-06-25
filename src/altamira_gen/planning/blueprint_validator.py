@@ -227,34 +227,37 @@ class BlueprintValidator:
                     rule.id,
                 ))
 
-        for flow in response.batch_flows:
-            if flow.job_id not in valid_job:
+        for batch_flow in response.batch_flows:
+            if batch_flow.job_id not in valid_job:
                 issues.append(_err(
                     "XREF-JOB",
-                    f"Flujo batch {flow.id!r} referencia job inválido: {flow.job_id!r}",
-                    flow.id,
+                    f"Flujo batch {batch_flow.id!r} referencia job inválido: "
+                    f"{batch_flow.job_id!r}",
+                    batch_flow.id,
                 ))
-            for pid in flow.step_program_ids:
+            for pid in batch_flow.step_program_ids:
                 if pid not in valid_prog:
                     issues.append(_err(
                         "XREF-STEP",
-                        f"Flujo batch {flow.id!r} referencia programa de paso inválido: {pid!r}",
-                        flow.id,
+                        f"Flujo batch {batch_flow.id!r} referencia programa de paso inválido: "
+                        f"{pid!r}",
+                        batch_flow.id,
                     ))
 
-        for flow in response.online_flows:
-            if flow.dialog_program_id not in valid_prog:
+        for online_flow in response.online_flows:
+            if online_flow.dialog_program_id not in valid_prog:
                 issues.append(_err(
                     "XREF-DIALOG",
-                    f"Flujo online {flow.id!r} referencia programa inválido: "
-                    f"{flow.dialog_program_id!r}",
-                    flow.id,
+                    f"Flujo online {online_flow.id!r} referencia programa inválido: "
+                    f"{online_flow.dialog_program_id!r}",
+                    online_flow.id,
                 ))
-            if flow.bms_map_id is not None and flow.bms_map_id not in valid_bms:
+            if online_flow.bms_map_id is not None and online_flow.bms_map_id not in valid_bms:
                 issues.append(_err(
                     "XREF-BMS",
-                    f"Flujo online {flow.id!r} referencia BMS inválido: {flow.bms_map_id!r}",
-                    flow.id,
+                    f"Flujo online {online_flow.id!r} referencia BMS inválido: "
+                    f"{online_flow.bms_map_id!r}",
+                    online_flow.id,
                 ))
 
         return issues

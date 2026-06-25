@@ -1,0 +1,91 @@
+      *================================================================*
+      * PROGRAMA : {{ pgm.physical_name | upper | truncate(8, False, '') }}
+      * DESCRIPCION: {{ pgm.description | truncate(50, True, '...') }}
+      * AUTOR    : {{ pgm.author }}
+      * GENERADO : ALTAMIRA-GEN (SINTETICO)
+      *================================================================*
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. {{ pgm.physical_name | upper | truncate(8, False, '') }}.
+       AUTHOR. {{ pgm.author }}.
+      *----------------------------------------------------------------
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION.
+       INPUT-OUTPUT SECTION.
+      *----------------------------------------------------------------
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01  WS-AREA-TRABAJO.
+{% for var in pgm.working_storage %}
+{% if var.pic is not none %}
+           {{ '%02d'|format(var.level) }}  {{ var.name | upper | truncate(30, False, '') }}
+               PIC {{ var.pic }}{% if var.value is not none %} VALUE {{ var.value }}{% endif %}.
+{% else %}
+           {{ '%02d'|format(var.level) }}  {{ var.name | upper | truncate(30, False, '') }}.
+{% endif %}
+{% endfor %}
+{% if pgm.copybooks %}
+      *--- COPY BOOKS ---
+{% for cb in pgm.copybooks %}
+           COPY {{ cb | upper | truncate(8, False, '') }}.
+{% endfor %}
+{% endif %}
+{% if pgm.dclgens %}
+      *--- DCLGENS DB2 ---
+{% for dg in pgm.dclgens %}
+           EXEC SQL INCLUDE {{ dg | upper | truncate(8, False, '') }}
+           END-EXEC.
+{% endfor %}
+{% endif %}
+{% if pgm.linkage_section %}
+       LINKAGE SECTION.
+{% for var in pgm.linkage_section %}
+{% if var.pic is not none %}
+           {{ '%02d'|format(var.level) }}  {{ var.name | upper | truncate(30, False, '') }}
+               PIC {{ var.pic }}.
+{% else %}
+           {{ '%02d'|format(var.level) }}  {{ var.name | upper | truncate(30, False, '') }}.
+{% endif %}
+{% endfor %}
+{% endif %}
+      *----------------------------------------------------------------
+       PROCEDURE DIVISION{% if pgm.linkage_section %} USING
+{% for var in pgm.linkage_section if var.level == 1 %}
+               {{ var.name | upper | truncate(30, False, '') }}{% if not loop.last %}
+{% endif %}
+{% endfor %}
+{% endif %}.
+{% for para in pgm.paragraphs %}
+       {{ para.name | upper | truncate(30, False, '') }}.
+{% if para.description %}
+      *    {{ para.description | truncate(60, True, '...') }}
+{% endif %}
+{% for line in para.logic_lines %}
+           {{ line | truncate(57, False, '') }}
+{% endfor %}
+{% for cond in para.conditions %}
+           {{ cond | truncate(57, False, '') }}
+{% endfor %}
+{% for call in para.calls_internal %}
+           CALL '{{ call | upper | truncate(8, False, '') }}'
+               USING LS-INPUT-AREA LS-OUTPUT-AREA.
+{% endfor %}
+{% for call in para.calls_external %}
+           CALL '{{ call | upper | truncate(8, False, '') }}'
+               USING LS-INPUT-AREA LS-OUTPUT-AREA.
+{% endfor %}
+{% for sql in para.sql_statements %}
+           EXEC SQL
+               {{ sql.statement | truncate(55, False, '') }}
+           END-EXEC.
+           MOVE SQLCODE TO WS-SQLCODE-SAVE.
+           IF SQLCODE NOT EQUAL ZERO AND SQLCODE NOT EQUAL +100
+               PERFORM 8000-ERROR
+           END-IF.
+{% endfor %}
+{% if not loop.last %}
+           .
+{% else %}
+           .
+{% endif %}
+{% endfor %}
+       END PROGRAM {{ pgm.physical_name | upper | truncate(8, False, '') }}.

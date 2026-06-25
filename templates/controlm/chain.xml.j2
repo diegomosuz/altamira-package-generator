@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONTROLM_CONFIG>
+  <FOLDER FOLDER_NAME="{{ flow.id }}"
+          DATACENTER="ALTAMIRA"
+          DESCRIPTION="{{ flow.description }}"
+          VERSION="1">
+{% for job_name in job_physical_names %}
+    <JOB JOBNAME="{{ job_name | upper }}"
+         DESCRIPTION="{{ flow.name }}"
+         NODEID="ALTAMIRA-LPAR"
+         APPL_TYPE="JES"
+         MAXWAIT="0">
+      <VARIABLE NAME="%%JOBNAME" VALUE="{{ job_name | upper }}"/>
+      <INCOND NAME="{{ flow.id }}-OK"
+              AND_OR="AND"
+              ODATE="ODAT"/>
+      <OUTCOND NAME="{{ flow.id }}-DONE"
+               ODATE="ODAT"
+               SIGN="+"/>
+    </JOB>
+{% endfor %}
+  </FOLDER>
+</CONTROLM_CONFIG>

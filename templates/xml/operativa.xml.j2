@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<operativa xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           id="{{ flow.id }}"
+           version="1.0">
+  <nombre>{{ flow.name }}</nombre>
+  <descripcion>{{ flow.description }}</descripcion>
+  <transaccion-id>{{ flow.transaction_id }}</transaccion-id>
+{% if flow.bms_map_id %}
+  <mapa-bms>{{ flow.bms_map_id }}</mapa-bms>
+{% endif %}
+{% if flow.dialog_program_id %}
+  <programa-dialogo>{{ flow.dialog_program_id }}</programa-dialogo>
+{% endif %}
+  <tipo>ONLINE</tipo>
+</operativa>

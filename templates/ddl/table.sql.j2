@@ -1,0 +1,24 @@
+-- ================================================================
+-- TABLA  : {{ tbl.schema_name }}.{{ tbl.physical_name }}
+-- DESC   : {{ tbl.description }}
+-- GENERADO: ALTAMIRA-GEN (SINTETICO)
+-- ================================================================
+CREATE TABLE {{ tbl.schema_name }}.{{ tbl.physical_name }}
+(
+{% for col in tbl.columns %}
+    {{ col.name | upper | truncate(28, False, '') }} {{ col.db2_type }}{% if col.length is not none %}({{ col.length }}{% if col.scale is not none %}, {{ col.scale }}{% endif %}){% endif %}{% if not col.nullable %} NOT NULL{% endif %}{% if not loop.last %},{% endif %}
+
+{% endfor %}
+)
+IN ALTAMIRA.ALTTS01;
+{% if tbl.primary_keys %}
+
+ALTER TABLE {{ tbl.schema_name }}.{{ tbl.physical_name }}
+    ADD CONSTRAINT PK_{{ tbl.physical_name | upper | truncate(18, False, '') }}
+    PRIMARY KEY ({{ tbl.primary_keys | join(', ') }});
+{% endif %}
+{% for idx in tbl.indexes %}
+
+CREATE {% if idx.unique %}UNIQUE {% endif %}INDEX {{ tbl.schema_name }}.{{ idx.name | upper }}
+    ON {{ tbl.schema_name }}.{{ tbl.physical_name }} ({{ idx.columns | join(', ') }});
+{% endfor %}

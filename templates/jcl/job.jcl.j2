@@ -1,0 +1,14 @@
+//{{ job.physical_name | upper | truncate(8, False, '') }} JOB (ALTAMIRA),
+//         '{{ job.description | truncate(20, True, '...') }}',
+//         CLASS=A,MSGCLASS=X,NOTIFY=&SYSUID
+//*
+//* GENERADO: ALTAMIRA-GEN (SINTETICO)
+//*
+{% for pgm_name in step_program_names %}
+//STEP{{ loop.index | string | truncate(3, False, '') }}     EXEC PGM={{ pgm_name | upper | truncate(8, False, '') }}
+//STEPLIB  DD DSN=ALTAMIRA.LOADLIB,DISP=SHR
+//SYSOUT   DD SYSOUT=*
+//SYSPRINT DD SYSOUT=*
+{% if not loop.last %}//*
+{% endif %}
+{% endfor %}

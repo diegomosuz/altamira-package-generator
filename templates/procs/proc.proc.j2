@@ -1,0 +1,11 @@
+//{{ proc.physical_name | upper | truncate(8, False, '') }} PROC {% for param in proc.parameters %}{{ param }}=,{% endfor %}
+
+//*
+//* PROC: {{ proc.physical_name | upper }}
+//* DESC: {{ proc.description | truncate(50, True, '...') }}
+//* GENERADO: ALTAMIRA-GEN (SINTETICO)
+//*
+//STEP1    EXEC PGM=IEFBR14
+//STEPLIB  DD DSN=ALTAMIRA.LOADLIB,DISP=SHR
+//SYSOUT   DD SYSOUT=*
+//         PEND

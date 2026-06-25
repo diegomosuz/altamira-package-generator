@@ -1,0 +1,147 @@
+{
+  "program_id": "PGM-001",
+  "physical_name": "PREP001",
+  "program_type": "BATCH",
+  "description": "Procesamiento diario de liquidacion y cobro de cuotas de prestamos",
+  "author": "ALTAMIRA-GEN",
+  "working_storage": [
+    {"level": 5, "name": "WS-RETURN-CODE", "pic": "S9(4) COMP", "value": "ZEROS"},
+    {"level": 5, "name": "WS-SQLCODE-SAVE", "pic": "S9(9) COMP", "value": "ZEROS"},
+    {"level": 5, "name": "WS-FECHA-PROCESO", "pic": "9(8)", "value": "ZEROS"},
+    {"level": 5, "name": "WS-CONTADOR-PROC", "pic": "S9(9) COMP", "value": "ZEROS"},
+    {"level": 5, "name": "WS-IMPORTE-CUOTA", "pic": "S9(13)V99 COMP-3", "value": "ZEROS"},
+    {"level": 5, "name": "WS-SWITCH-FIN", "pic": "X(1)", "value": "'N'"}
+  ],
+  "linkage_section": [],
+  "copybooks": ["PREC001", "PREC002"],
+  "dclgens": ["DPRET001", "DPRET002"],
+  "paragraphs": [
+    {
+      "name": "0000-INICIO",
+      "description": "Inicializacion del programa de liquidacion",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [],
+      "logic_lines": [
+        "MOVE ZEROS TO WS-RETURN-CODE",
+        "MOVE ZEROS TO WS-SQLCODE-SAVE",
+        "MOVE ZEROS TO WS-CONTADOR-PROC",
+        "PERFORM 1000-LEER-PRESTAMOS",
+        "PERFORM 9000-FIN"
+      ],
+      "error_handling": false
+    },
+    {
+      "name": "1000-LEER-PRESTAMOS",
+      "description": "Lectura y procesamiento de cuotas vencidas",
+      "calls_internal": [],
+      "calls_external": ["ALTAUDIT"],
+      "sql_statements": [
+        {
+          "label": "SQL-SEL-001",
+          "statement": "SELECT ID_PRESTAMO, NRO_CLIENTE, IMPORTE_ORIGINAL FROM DBOALT.PRET001 WHERE ESTADO_PRESTAMO = :WS-ESTADO",
+          "host_vars": ["WS-ESTADO"],
+          "table_name": "DBOALT.PRET001",
+          "sql_type": "SELECT"
+        },
+        {
+          "label": "SQL-SEL-002",
+          "statement": "SELECT ID_CUOTA, IMPORTE_CUOTA FROM DBOALT.PRET002 WHERE ID_PRESTAMO = :WS-ID-PREST AND ESTADO_CUOTA = 'VEN'",
+          "host_vars": ["WS-ID-PREST"],
+          "table_name": "DBOALT.PRET002",
+          "sql_type": "SELECT"
+        }
+      ],
+      "rule_ids": ["RN-001", "RN-002"],
+      "conditions": [
+        "IF SQLCODE NOT EQUAL ZERO",
+        "    PERFORM 8000-ERROR",
+        "END-IF",
+        "IF WS-SWITCH-FIN EQUAL 'S'",
+        "    MOVE 0 TO WS-RETURN-CODE",
+        "END-IF"
+      ],
+      "logic_lines": [
+        "MOVE ZEROS TO WS-IMPORTE-CUOTA",
+        "ADD 1 TO WS-CONTADOR-PROC"
+      ],
+      "error_handling": true
+    },
+    {
+      "name": "2000-APLICAR-COBRO",
+      "description": "Aplicacion de cobro y actualizacion de estado",
+      "calls_internal": [],
+      "calls_external": ["SORT"],
+      "sql_statements": [
+        {
+          "label": "SQL-UPD-001",
+          "statement": "UPDATE DBOALT.PRET002 SET ESTADO_CUOTA = 'COB', FECHA_COBRO = :WS-FECHA WHERE ID_CUOTA = :WS-ID-CUOTA",
+          "host_vars": ["WS-FECHA", "WS-ID-CUOTA"],
+          "table_name": "DBOALT.PRET002",
+          "sql_type": "UPDATE"
+        }
+      ],
+      "rule_ids": ["RN-003", "RN-004"],
+      "conditions": [
+        "IF WS-IMPORTE-CUOTA > ZEROS",
+        "    PERFORM 2100-REGISTRAR-COBRO",
+        "END-IF"
+      ],
+      "logic_lines": [
+        "MOVE WS-FECHA-PROCESO TO WS-FECHA"
+      ],
+      "error_handling": true
+    },
+    {
+      "name": "2100-REGISTRAR-COBRO",
+      "description": "Registro de auditoria del cobro aplicado",
+      "calls_internal": [],
+      "calls_external": ["ALTAUDIT"],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [],
+      "logic_lines": [
+        "CALL 'ALTAUDIT' USING LS-INPUT-AREA LS-OUTPUT-AREA"
+      ],
+      "error_handling": false
+    },
+    {
+      "name": "8000-ERROR",
+      "description": "Manejo centralizado de errores de liquidacion",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [
+        "IF WS-RETURN-CODE EQUAL ZEROS",
+        "    MOVE 8 TO WS-RETURN-CODE",
+        "END-IF"
+      ],
+      "logic_lines": [
+        "MOVE SQLCODE TO WS-SQLCODE-SAVE"
+      ],
+      "error_handling": true
+    },
+    {
+      "name": "9000-FIN",
+      "description": "Finalizacion del programa",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [],
+      "logic_lines": [
+        "MOVE WS-RETURN-CODE TO RETURN-CODE",
+        "STOP RUN"
+      ],
+      "error_handling": false
+    }
+  ],
+  "target_loc": 2800,
+  "target_cyclomatic": 10,
+  "target_coupling": 14,
+  "calls_external": ["SORT", "ALTAUDIT"],
+  "tables_accessed": ["PRET001", "PRET002"]
+}

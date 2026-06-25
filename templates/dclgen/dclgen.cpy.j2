@@ -1,0 +1,43 @@
+      *================================================================*
+      * DCLGEN TABLE({{ tbl.schema_name }}.{{ tbl.physical_name }})
+      *        LIBRARY(ALTAMIRA.DCLGEN({{ dclgen_name }}))
+      *        ACTION(REPLACE)
+      *        STRUCTURE(DCL-{{ tbl.physical_name }})
+      * ... IS A VALID DCLGEN COMMAND (SINTETICO)
+      *================================================================*
+           EXEC SQL DECLARE {{ tbl.schema_name }}.{{ tbl.physical_name }} TABLE
+           (
+{% for col in tbl.columns %}
+               {{ col.name | upper | truncate(28, False, '') }} {{ col.db2_type }}{% if col.length is not none %}({{ col.length }}{% if col.scale is not none %}, {{ col.scale }}{% endif %}){% endif %}{% if not col.nullable %} NOT NULL{% endif %}{% if col.primary_key %} WITH DEFAULT{% endif %}{% if not loop.last %},{% endif %}
+
+{% endfor %}
+           ) END-EXEC.
+      *
+       01  DCL-{{ tbl.physical_name | upper | truncate(8, False, '') }}.
+{% for col in tbl.columns %}
+{% if col.db2_type | upper in ['CHAR', 'VARCHAR'] %}
+           10  {{ col.name | upper | truncate(28, False, '') }}
+               PIC X({{ col.length or 1 }}).
+{% elif col.db2_type | upper in ['DATE'] %}
+           10  {{ col.name | upper | truncate(28, False, '') }}
+               PIC X(10).
+{% elif col.db2_type | upper in ['TIMESTAMP'] %}
+           10  {{ col.name | upper | truncate(28, False, '') }}
+               PIC X(26).
+{% elif col.db2_type | upper in ['DECIMAL', 'NUMERIC'] %}
+           10  {{ col.name | upper | truncate(28, False, '') }}
+               PIC S9({{ (col.length or 9) - (col.scale or 2) }})V9({{ col.scale or 2 }}) COMP-3.
+{% elif col.db2_type | upper in ['INTEGER', 'INT'] %}
+           10  {{ col.name | upper | truncate(28, False, '') }}
+               PIC S9(9) COMP.
+{% elif col.db2_type | upper in ['SMALLINT'] %}
+           10  {{ col.name | upper | truncate(28, False, '') }}
+               PIC S9(4) COMP.
+{% elif col.db2_type | upper in ['BIGINT'] %}
+           10  {{ col.name | upper | truncate(28, False, '') }}
+               PIC S9(18) COMP.
+{% else %}
+           10  {{ col.name | upper | truncate(28, False, '') }}
+               PIC X({{ col.length or 10 }}).
+{% endif %}
+{% endfor %}

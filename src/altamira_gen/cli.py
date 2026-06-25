@@ -7,6 +7,7 @@ import typer
 
 from altamira_gen.config import get_settings
 from altamira_gen.domain.models import ComplexityLevel, GenerationRequest, QuantityAllocation
+from altamira_gen.generation.phase5_service import Phase5Error, Phase5Service
 from altamira_gen.llm.factory import create_provider, provider_status
 from altamira_gen.planning.complexity_profiles import ComplexityProfileRepository
 from altamira_gen.planning.functional_planner import FunctionalPlanner
@@ -51,7 +52,8 @@ def generate(
         Path("./output"),
         "--output",
         "-o",
-        help="Directorio de salida para el paquete ZIP.",
+        help="Directorio de salida para el paquete ZIP (Fase 6+). "
+        "El workspace se genera siempre en runs/<run_id>/workspace/.",
     ),
     module_code: str | None = typer.Option(
         None,
@@ -63,8 +65,21 @@ def generate(
         "--blueprint-file",
         help="Ruta a un blueprint JSON existente para omitir la fase de planning LLM.",
     ),
+    semantic_fixtures: Path | None = typer.Option(
+        None,
+        "--semantic-fixtures",
+        help=(
+            "Directorio con fixtures JSON de modelos semánticos (PGM-NNN.json). "
+            "Si se proporciona, se renderiza el workspace completo sin llamar al LLM."
+        ),
+    ),
 ) -> None:
-    """Genera un paquete sintético Altamira .zip con artefactos coherentes."""
+    """Genera un paquete sintético Altamira .zip con artefactos coherentes.
+
+    Cuando se proporcionan --blueprint-file y --semantic-fixtures, la generación
+    es completamente determinística: no se realizan llamadas a ningún proveedor LLM.
+    El workspace queda en runs/<run_id>/workspace/.
+    """
     cfg = get_settings()
     effective_seed = seed if seed is not None else random.randint(0, 2**32 - 1)
 
@@ -76,6 +91,8 @@ def generate(
         typer.echo(f"[altamira-gen] Código de módulo: {module_code}")
     if blueprint_file is not None:
         typer.echo(f"[altamira-gen] Usando blueprint existente: {blueprint_file}")
+    if semantic_fixtures is not None:
+        typer.echo(f"[altamira-gen] Fixtures semánticos: {semantic_fixtures}")
 
     request = GenerationRequest(
         complexity=complexity,
@@ -86,7 +103,7 @@ def generate(
         module_code=module_code,
     )
 
-    # Deterministic allocation
+    # Asignación determinística de cantidades y nombres
     unit_catalog = FunctionalUnitCatalog()
     resolved_code = unit_catalog.resolve_module_code(unit, module_code)
 
@@ -97,10 +114,10 @@ def generate(
     allocation = QuantityAllocation(counts=counts, targets=targets, names=names)
 
     runs_dir = Path(cfg.altamira_gen_runs_dir)
-    planner = FunctionalPlanner(
-        llm_provider=None if blueprint_file is not None else create_provider(cfg),
-        runs_dir=runs_dir,
-    )
+
+    # El proveedor LLM no se instancia cuando se usa blueprint_file
+    llm_provider = None if blueprint_file is not None else create_provider(cfg)
+    planner = FunctionalPlanner(llm_provider=llm_provider, runs_dir=runs_dir)
 
     if blueprint_file is not None:
         blueprint = planner.load_blueprint_from_file(blueprint_file, request, allocation)
@@ -114,6 +131,33 @@ def generate(
     typer.echo(f"[altamira-gen] Programas: {num_progs}")
     typer.echo(f"[altamira-gen] Reglas: {len(blueprint.rules)}")
     typer.echo(f"[altamira-gen] Blueprint en: {runs_dir / run_id / 'blueprint.json'}")
+
+    # Fase 5: render del workspace cuando se proporcionan fixtures semánticos
+    if semantic_fixtures is not None:
+        run_dir = runs_dir / run_id
+        service = Phase5Service(
+            blueprint=blueprint,
+            run_dir=run_dir,
+            fixture_dir=semantic_fixtures,
+            seed=effective_seed,
+        )
+        try:
+            result = service.run()
+        except Phase5Error as exc:
+            typer.echo(f"[altamira-gen] ERROR Fase 5: {exc}", err=True)
+            raise typer.Exit(code=1) from exc
+        except Exception as exc:
+            typer.echo(f"[altamira-gen] ERROR inesperado en render: {exc}", err=True)
+            raise typer.Exit(code=1) from exc
+
+        typer.echo("[altamira-gen] Registry construido")
+        typer.echo(f"[altamira-gen] Modelos semánticos cargados: {result.semantic_models_loaded}")
+        typer.echo(f"[altamira-gen] Artefactos renderizados: {result.total_artifacts}")
+        for art_type, count in sorted(result.artifact_counts.items()):
+            typer.echo(f"[altamira-gen]   {art_type}: {count}")
+        typer.echo(f"[altamira-gen] Workspace: {result.workspace}")
+        typer.echo("[altamira-gen] Generación parcial Fase 5 completada")
+
     raise typer.Exit(code=0)
 
 

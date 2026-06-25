@@ -1,0 +1,132 @@
+{
+  "program_id": "PGM-003",
+  "physical_name": "PREP003",
+  "program_type": "SUBROUTINE",
+  "description": "Subrutina de validacion de capacidad crediticia del cliente",
+  "author": "ALTAMIRA-GEN",
+  "working_storage": [
+    {"level": 5, "name": "WS-RETURN-CODE", "pic": "S9(4) COMP", "value": "ZEROS"},
+    {"level": 5, "name": "WS-SQLCODE-SAVE", "pic": "S9(9) COMP", "value": "ZEROS"},
+    {"level": 5, "name": "WS-SCORE-CREDITICIO", "pic": "S9(4) COMP", "value": "ZEROS"},
+    {"level": 5, "name": "WS-DEUDA-TOTAL", "pic": "S9(13)V99 COMP-3", "value": "ZEROS"}
+  ],
+  "linkage_section": [
+    {"level": 1, "name": "LS-INPUT-AREA", "pic": null},
+    {"level": 5, "name": "LS-INPUT-KEY", "pic": "X(10)"},
+    {"level": 5, "name": "LS-INPUT-NRO-CLIENTE", "pic": "S9(9) COMP"},
+    {"level": 1, "name": "LS-OUTPUT-AREA", "pic": null},
+    {"level": 5, "name": "LS-OUTPUT-CODE", "pic": "S9(4) COMP"},
+    {"level": 5, "name": "LS-OUTPUT-MSG", "pic": "X(80)"},
+    {"level": 5, "name": "LS-OUTPUT-APROBADO", "pic": "X(1)"}
+  ],
+  "copybooks": ["PREC002"],
+  "dclgens": ["DPRET004"],
+  "paragraphs": [
+    {
+      "name": "0000-INICIO",
+      "description": "Inicializacion de la subrutina",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [],
+      "logic_lines": [
+        "MOVE ZEROS TO WS-RETURN-CODE",
+        "MOVE ZEROS TO WS-SQLCODE-SAVE",
+        "MOVE ZEROS TO WS-SCORE-CREDITICIO",
+        "MOVE ZEROS TO WS-DEUDA-TOTAL",
+        "PERFORM 1000-CALCULAR-SCORE",
+        "PERFORM 2000-EVALUAR-CAPACIDAD",
+        "PERFORM 9000-FIN"
+      ],
+      "error_handling": false
+    },
+    {
+      "name": "1000-CALCULAR-SCORE",
+      "description": "Calculo del score crediticio del cliente",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [
+        {
+          "label": "SQL-SEL-001",
+          "statement": "SELECT SCORE_CREDITICIO, DEUDA_TOTAL FROM DBOALT.PRET004 WHERE NRO_CLIENTE = :LS-INPUT-NRO-CLIENTE",
+          "host_vars": ["LS-INPUT-NRO-CLIENTE"],
+          "table_name": "DBOALT.PRET004",
+          "sql_type": "SELECT"
+        }
+      ],
+      "rule_ids": ["RN-007", "RN-008"],
+      "conditions": [
+        "IF SQLCODE NOT EQUAL ZERO",
+        "    PERFORM 8000-ERROR",
+        "END-IF",
+        "IF WS-SCORE-CREDITICIO < 500",
+        "    MOVE 'N' TO LS-OUTPUT-APROBADO",
+        "    PERFORM 9000-FIN",
+        "END-IF"
+      ],
+      "logic_lines": [
+        "MOVE SCORE-CREDITICIO TO WS-SCORE-CREDITICIO",
+        "MOVE DEUDA-TOTAL TO WS-DEUDA-TOTAL"
+      ],
+      "error_handling": true
+    },
+    {
+      "name": "2000-EVALUAR-CAPACIDAD",
+      "description": "Evaluacion de capacidad de pago segun reglas",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": ["RN-009", "RN-010"],
+      "conditions": [
+        "IF WS-DEUDA-TOTAL > 50000",
+        "    MOVE 'N' TO LS-OUTPUT-APROBADO",
+        "    MOVE 'DEUDA MAXIMA EXCEDIDA' TO LS-OUTPUT-MSG",
+        "ELSE",
+        "    MOVE 'S' TO LS-OUTPUT-APROBADO",
+        "    MOVE 'CAPACIDAD CREDITICIA OK' TO LS-OUTPUT-MSG",
+        "END-IF"
+      ],
+      "logic_lines": [],
+      "error_handling": false
+    },
+    {
+      "name": "8000-ERROR",
+      "description": "Manejo de errores de validacion",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [
+        "IF WS-RETURN-CODE EQUAL ZEROS",
+        "    MOVE 8 TO WS-RETURN-CODE",
+        "END-IF"
+      ],
+      "logic_lines": [
+        "MOVE SQLCODE TO WS-SQLCODE-SAVE",
+        "MOVE 'N' TO LS-OUTPUT-APROBADO",
+        "MOVE 'ERROR DE ACCESO A DATOS' TO LS-OUTPUT-MSG"
+      ],
+      "error_handling": true
+    },
+    {
+      "name": "9000-FIN",
+      "description": "Retorno al programa llamador",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [],
+      "logic_lines": [
+        "MOVE WS-RETURN-CODE TO LS-OUTPUT-CODE",
+        "GOBACK"
+      ],
+      "error_handling": false
+    }
+  ],
+  "target_loc": 1400,
+  "target_cyclomatic": 6,
+  "target_coupling": 7,
+  "calls_external": [],
+  "tables_accessed": ["PRET004"]
+}

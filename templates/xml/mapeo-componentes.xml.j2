@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mapeo-componentes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   run-id="{{ run_id }}"
+                   blueprint-id="{{ blueprint_id }}"
+                   version="1.0">
+  <unidad>{{ unit_name }}</unidad>
+  <modulo>{{ module_code }}</modulo>
+  <complejidad>{{ complexity }}</complejidad>
+  <componentes>
+{% for entry in entries %}
+    <componente
+        id="{{ entry.logical_id }}"
+        tipo="{{ entry.artifact_type }}"
+        nombre-fisico="{{ entry.physical_name }}"
+        ruta="{{ entry.relative_path }}"{% if entry.system_id %} sistema="{{ entry.system_id }}"{% endif %}>
+{% if entry.rule_ids %}
+      <reglas>
+{% for rid in entry.rule_ids %}
+        <regla>{{ rid }}</regla>
+{% endfor %}
+      </reglas>
+{% endif %}
+{% if entry.outgoing %}
+      <dependencias>
+{% for dep in entry.outgoing %}
+        <dependencia>{{ dep }}</dependencia>
+{% endfor %}
+      </dependencias>
+{% endif %}
+    </componente>
+{% endfor %}
+  </componentes>
+</mapeo-componentes>

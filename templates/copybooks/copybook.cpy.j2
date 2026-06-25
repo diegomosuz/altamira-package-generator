@@ -1,0 +1,17 @@
+      *================================================================*
+      * COPYBOOK: {{ cb.physical_name | upper | truncate(8, False, '') }}
+      * DESC    : {{ cb.description | truncate(50, True, '...') }}
+      * TIPO    : {{ cb.copybook_type }}
+      * GENERADO: ALTAMIRA-GEN (SINTETICO)
+      *================================================================*
+       01  {{ cb.physical_name | upper | truncate(8, False, '') }}-AREA.
+           05  {{ cb.physical_name | upper | truncate(8, False, '') }}-ID
+               PIC X(10).
+           05  {{ cb.physical_name | upper | truncate(8, False, '') }}-ESTADO
+               PIC X(2)  VALUE SPACES.
+           05  {{ cb.physical_name | upper | truncate(8, False, '') }}-FECHA
+               PIC 9(8)  VALUE ZEROS.
+           05  {{ cb.physical_name | upper | truncate(8, False, '') }}-IMPORTE
+               PIC S9(13)V99 COMP-3 VALUE ZEROS.
+           05  {{ cb.physical_name | upper | truncate(8, False, '') }}-FILLER
+               PIC X(58) VALUE SPACES.

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<validacion xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            id="{{ val_id }}"
+            version="1.0">
+  <regla-referencia>{{ rule.id }}</regla-referencia>
+  <nombre>{{ rule.name }}</nombre>
+  <descripcion>{{ rule.description }}</descripcion>
+  <condicion>
+    <expresion><![CDATA[{{ rule.condition.expression }}]]></expresion>
+{% for field in rule.condition.input_fields %}
+    <campo-entrada>{{ field }}</campo-entrada>
+{% endfor %}
+  </condicion>
+  <accion>
+    <descripcion>{{ rule.action.description }}</descripcion>
+{% if rule.action.error_code %}
+    <codigo-error>{{ rule.action.error_code }}</codigo-error>
+{% endif %}
+{% if rule.action.error_message %}
+    <mensaje-error><![CDATA[{{ rule.action.error_message }}]]></mensaje-error>
+{% endif %}
+  </accion>
+  <prioridad>{{ rule.priority }}</prioridad>
+{% if rule.regulation_id %}
+  <referencia-regulatoria>{{ rule.regulation_id }}</referencia-regulatoria>
+{% endif %}
+{% if rule.program_id %}
+  <programa>{{ rule.program_id }}</programa>
+{% endif %}
+{% if rule.paragraph %}
+  <parrafo>{{ rule.paragraph }}</parrafo>
+{% endif %}
+</validacion>

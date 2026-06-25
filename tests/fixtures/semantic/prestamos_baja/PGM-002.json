@@ -1,0 +1,106 @@
+{
+  "program_id": "PGM-002",
+  "physical_name": "PREP002",
+  "program_type": "BATCH",
+  "description": "Generacion mensual de extractos de cuenta de prestamos activos",
+  "author": "ALTAMIRA-GEN",
+  "working_storage": [
+    {"level": 5, "name": "WS-RETURN-CODE", "pic": "S9(4) COMP", "value": "ZEROS"},
+    {"level": 5, "name": "WS-SQLCODE-SAVE", "pic": "S9(9) COMP", "value": "ZEROS"},
+    {"level": 5, "name": "WS-MES-PROCESO", "pic": "9(6)", "value": "ZEROS"},
+    {"level": 5, "name": "WS-LINEAS-EXTRACTO", "pic": "S9(9) COMP", "value": "ZEROS"}
+  ],
+  "linkage_section": [],
+  "copybooks": ["PREC001"],
+  "dclgens": ["DPRET001", "DPRET003"],
+  "paragraphs": [
+    {
+      "name": "0000-INICIO",
+      "description": "Inicializacion del programa de extractos",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [],
+      "logic_lines": [
+        "MOVE ZEROS TO WS-RETURN-CODE",
+        "MOVE ZEROS TO WS-SQLCODE-SAVE",
+        "PERFORM 1000-GENERAR-EXTRACTOS",
+        "PERFORM 9000-FIN"
+      ],
+      "error_handling": false
+    },
+    {
+      "name": "1000-GENERAR-EXTRACTOS",
+      "description": "Generacion de lineas de extracto por prestamo activo",
+      "calls_internal": [],
+      "calls_external": ["ALTAUDIT"],
+      "sql_statements": [
+        {
+          "label": "SQL-SEL-001",
+          "statement": "SELECT ID_PRESTAMO, NRO_CLIENTE FROM DBOALT.PRET001 WHERE ESTADO_PRESTAMO = 'ACT'",
+          "host_vars": [],
+          "table_name": "DBOALT.PRET001",
+          "sql_type": "SELECT"
+        },
+        {
+          "label": "SQL-SEL-002",
+          "statement": "SELECT ID_MOVIMIENTO, TIPO_MOVIMIENTO, IMPORTE FROM DBOALT.PRET003 WHERE ID_PRESTAMO = :WS-ID-PREST AND ANIO_MES = :WS-MES-PROCESO",
+          "host_vars": ["WS-ID-PREST", "WS-MES-PROCESO"],
+          "table_name": "DBOALT.PRET003",
+          "sql_type": "SELECT"
+        }
+      ],
+      "rule_ids": ["RN-005", "RN-006"],
+      "conditions": [
+        "IF SQLCODE NOT EQUAL ZERO AND SQLCODE NOT EQUAL +100",
+        "    PERFORM 8000-ERROR",
+        "END-IF",
+        "PERFORM UNTIL SQLCODE EQUAL +100",
+        "    ADD 1 TO WS-LINEAS-EXTRACTO",
+        "    FETCH NEXT FROM CUR-MOVIMIENTOS INTO :WS-ID-MOV",
+        "END-PERFORM"
+      ],
+      "logic_lines": [
+        "CALL 'ALTAUDIT' USING LS-INPUT-AREA LS-OUTPUT-AREA"
+      ],
+      "error_handling": true
+    },
+    {
+      "name": "8000-ERROR",
+      "description": "Manejo de errores de generacion",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [
+        "IF WS-RETURN-CODE EQUAL ZEROS",
+        "    MOVE 8 TO WS-RETURN-CODE",
+        "END-IF"
+      ],
+      "logic_lines": [
+        "MOVE SQLCODE TO WS-SQLCODE-SAVE"
+      ],
+      "error_handling": true
+    },
+    {
+      "name": "9000-FIN",
+      "description": "Finalizacion del programa de extractos",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [],
+      "logic_lines": [
+        "MOVE WS-RETURN-CODE TO RETURN-CODE",
+        "STOP RUN"
+      ],
+      "error_handling": false
+    }
+  ],
+  "target_loc": 1900,
+  "target_cyclomatic": 7,
+  "target_coupling": 9,
+  "calls_external": ["ALTAUDIT"],
+  "tables_accessed": ["PRET001", "PRET003"]
+}

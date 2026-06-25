@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dialogo xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         id="{{ flow.id }}"
+         version="1.0">
+  <nombre>{{ flow.name }}</nombre>
+  <descripcion>{{ flow.description }}</descripcion>
+  <transaccion-id>{{ flow.transaction_id }}</transaccion-id>
+  <pasos>
+    <paso orden="1">
+      <accion>RECIBIR-MAPA</accion>
+{% if flow.bms_map_id %}
+      <mapa>{{ flow.bms_map_id }}</mapa>
+{% endif %}
+    </paso>
+    <paso orden="2">
+      <accion>PROCESAR</accion>
+{% if flow.dialog_program_id %}
+      <programa>{{ flow.dialog_program_id }}</programa>
+{% endif %}
+    </paso>
+    <paso orden="3">
+      <accion>ENVIAR-MAPA</accion>
+    </paso>
+  </pasos>
+</dialogo>

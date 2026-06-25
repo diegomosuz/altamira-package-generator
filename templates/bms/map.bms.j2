@@ -1,0 +1,36 @@
+{{ bms.physical_name | upper | truncate(8, False, '') }}     DFHMSD TYPE=MAP,                                               X
+               LANG=COBOL,                                             X
+               MODE=INOUT,                                             X
+               TIOAPFX=YES,                                            X
+               TERM=3270-2,                                            X
+               CTRL=FREEKB,                                            X
+               STORAGE=AUTO
+*
+{{ bms.map_name | upper | truncate(7, False, '') }}      DFHMDI SIZE=(24,80),                                           X
+               LINE=1,                                                 X
+               COLUMN=1
+*
+TITULO   DFHMDF POS=(1,1),                                             X
+               LENGTH=79,                                              X
+               ATTRB=(PROT,BRT),                                       X
+               INITIAL='{{ bms.description | upper | truncate(50, True, '') }}'
+*
+TRANID   DFHMDF POS=(1,72),                                            X
+               LENGTH=4,                                               X
+               ATTRB=(PROT,NORM),                                      X
+               INITIAL='{{ bms.transaction_id | upper }}'
+*
+CAMPO01  DFHMDF POS=(5,1),                                             X
+               LENGTH=10,                                              X
+               ATTRB=(UNPROT,NORM,IC)
+*
+CAMPO01O DFHMDF POS=(5,12),                                            X
+               LENGTH=30,                                              X
+               ATTRB=(PROT,NORM)
+*
+MENSAJE  DFHMDF POS=(24,1),                                            X
+               LENGTH=79,                                              X
+               ATTRB=(PROT,BRT)
+*
+         DFHMSD TYPE=FINAL
+         END
