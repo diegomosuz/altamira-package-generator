@@ -6,6 +6,7 @@ import typer
 
 from altamira_gen.config import get_settings
 from altamira_gen.domain.models import ComplexityLevel
+from altamira_gen.llm.factory import provider_status
 
 app = typer.Typer(
     name="altamira-gen",
@@ -109,27 +110,42 @@ def inspect(
 
 @app.command()
 def providers() -> None:
-    """Muestra la configuración activa de proveedores LLM sin exponer claves."""
-    cfg = get_settings()
+    """Muestra la configuración activa de proveedores LLM sin exponer claves.
 
-    typer.echo("=== Proveedores LLM configurados ===")
-    typer.echo(f"Proveedor activo : {cfg.llm_provider.value}")
-    typer.echo(f"Timeout          : {cfg.llm_timeout_seconds}s")
-    typer.echo(f"Reintentos máx.  : {cfg.llm_max_retries}")
+    No realiza llamadas reales a ninguna API.
+    """
+    cfg = get_settings()
+    status = provider_status(cfg)
+
+    openai_info = status["openai"]
+    pwc_info = status["pwc_gateway"]
+
+    typer.echo("=== Proveedores LLM — estado de configuración ===")
+    typer.echo(f"Proveedor activo : {status['active']}")
+    typer.echo(f"Timeout          : {status['timeout_seconds']}s")
+    typer.echo(f"Reintentos máx.  : {status['max_retries']}")
+
     typer.echo("")
     typer.echo("[OpenAI]")
-    typer.echo(f"  Modelo   : {cfg.openai_model}")
-    _show_key_status("  API Key  ", cfg.openai_api_key)
+    assert isinstance(openai_info, dict)
+    _ready_label = "lista" if openai_info["ready"] else "INCOMPLETA"
+    typer.echo(f"  Configuración  : {_ready_label}")
+    typer.echo(f"  Modelo         : {openai_info['model']}")
+    _show_key_status("  API Key       ", bool(openai_info["key_configured"]))
+
     typer.echo("")
     typer.echo("[PwC GenAI Gateway]")
-    typer.echo(f"  Modelo   : {cfg.pwc_genai_model}")
-    typer.echo(f"  Base URL : {cfg.pwc_genai_base_url or '(no configurada)'}")
-    _show_key_status("  API Key  ", cfg.pwc_genai_api_key)
+    assert isinstance(pwc_info, dict)
+    _pwc_ready_label = "lista" if pwc_info["ready"] else "INCOMPLETA"
+    typer.echo(f"  Configuración  : {_pwc_ready_label}")
+    typer.echo(f"  Modelo         : {pwc_info['model']}")
+    typer.echo(f"  Base URL       : {pwc_info['base_url_sanitized']}")
+    _show_key_status("  API Key       ", bool(pwc_info["key_configured"]))
 
 
-def _show_key_status(label: str, key: str) -> None:
+def _show_key_status(label: str, configured: bool) -> None:
     """Muestra si una clave está configurada sin revelar su valor."""
-    if key:
-        typer.echo(f"{label}: {'*' * 8} (configurada)")
+    if configured:
+        typer.echo(f"{label}: ******** (configurada)")
     else:
         typer.echo(f"{label}: (no configurada)")
