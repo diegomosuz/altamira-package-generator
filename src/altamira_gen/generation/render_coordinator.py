@@ -5,6 +5,7 @@ from pathlib import Path
 
 from altamira_gen.domain.blueprint import PackageBlueprint
 from altamira_gen.generation.semantic_builder import SemanticModelBuilder
+from altamira_gen.generation.semantic_model import ProgramSemanticModel
 from altamira_gen.registry.artifact_registry import ArtifactRegistry
 from altamira_gen.renderers.bms_renderer import render_bms
 from altamira_gen.renderers.cobol_renderer import render_cobol
@@ -50,10 +51,16 @@ class RenderCoordinator:
         self._seed = seed
         self._registry = ArtifactRegistry(blueprint)
         self._builder = SemanticModelBuilder(self._registry, fixture_dir)
+        self._built_models: dict[str, ProgramSemanticModel] = {}
 
     @property
     def registry(self) -> ArtifactRegistry:
         return self._registry
+
+    @property
+    def built_models(self) -> "dict[str, ProgramSemanticModel]":
+        """Modelos semánticos construidos durante render_all(), keyed por logical_id."""
+        return dict(self._built_models)
 
     def render_all(self) -> None:
         """Genera todos los artefactos del blueprint en el workspace."""
@@ -84,6 +91,7 @@ class RenderCoordinator:
     def _render_programs(self) -> None:
         for pgm_entry in self._registry.all_programs():
             semantic = self._builder.build(pgm_entry.logical_id)
+            self._built_models[pgm_entry.logical_id] = semantic
             out = self._ws / pgm_entry.relative_path
             render_cobol(semantic, out)
             log.debug("COBOL: %s", out.name)

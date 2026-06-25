@@ -10,6 +10,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from altamira_gen.domain.blueprint import PackageBlueprint
 from altamira_gen.generation.render_coordinator import RenderCoordinator
+from altamira_gen.generation.semantic_model import ProgramSemanticModel
 from altamira_gen.registry.artifact_entry import ArtifactType
 from altamira_gen.registry.artifact_registry import ArtifactRegistry
 
@@ -28,6 +29,7 @@ class Phase5Result:
     artifact_counts: dict[str, int] = field(default_factory=dict)
     semantic_models_loaded: int = 0
     total_artifacts: int = 0
+    built_models: dict[str, ProgramSemanticModel] = field(default_factory=dict)
 
 
 class Phase5Service:
@@ -84,6 +86,7 @@ class Phase5Service:
             artifact_counts=counts,
             semantic_models_loaded=num_programs,
             total_artifacts=total,
+            built_models=coord.built_models,
         )
 
     # ------------------------------------------------------------------

@@ -8,12 +8,14 @@ import typer
 from altamira_gen.config import get_settings
 from altamira_gen.domain.models import ComplexityLevel, GenerationRequest, QuantityAllocation
 from altamira_gen.generation.phase5_service import Phase5Error, Phase5Service
+from altamira_gen.generation.phase6_service import Phase6Service
 from altamira_gen.llm.factory import create_provider, provider_status
 from altamira_gen.planning.complexity_profiles import ComplexityProfileRepository
 from altamira_gen.planning.functional_planner import FunctionalPlanner
 from altamira_gen.planning.name_allocator import PhysicalNameAllocator
 from altamira_gen.planning.quantity_allocator import QuantityAllocator
 from altamira_gen.planning.unit_catalog import FunctionalUnitCatalog
+from altamira_gen.registry.artifact_registry import ArtifactRegistry
 
 app = typer.Typer(
     name="altamira-gen",
@@ -157,6 +159,35 @@ def generate(
             typer.echo(f"[altamira-gen]   {art_type}: {count}")
         typer.echo(f"[altamira-gen] Workspace: {result.workspace}")
         typer.echo("[altamira-gen] Generación parcial Fase 5 completada")
+
+        # Fase 6: métricas y expansión
+        try:
+            registry = ArtifactRegistry(blueprint)
+            phase6 = Phase6Service(
+                blueprint=blueprint,
+                registry=registry,
+                workspace=result.workspace,
+                profile=profile,
+                models=result.built_models,
+                seed=effective_seed,
+            )
+            metrics_result = phase6.run(run_dir)
+        except Exception as exc:
+            typer.echo(f"[altamira-gen] ERROR Fase 6: {exc}", err=True)
+            raise typer.Exit(code=1) from exc
+
+        total_loc = metrics_result.metrics.total_business_loc
+        med_cyc = metrics_result.metrics.median_cyclomatic
+        total_coup = metrics_result.metrics.total_coupling
+        typer.echo(
+            f"[altamira-gen] Métricas: LOC={total_loc}, "
+            f"ciclomática-med={med_cyc:.1f}, acoplamiento={total_coup}"
+        )
+        typer.echo(
+            f"[altamira-gen] Expansión: {metrics_result.iterations_run} iteración(es), "
+            f"en-rango={metrics_result.all_in_range}"
+        )
+        typer.echo(f"[altamira-gen] metrics.json: {metrics_result.metrics_path}")
 
     raise typer.Exit(code=0)
 
