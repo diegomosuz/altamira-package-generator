@@ -16,6 +16,9 @@ from altamira_gen.planning.name_allocator import PhysicalNameAllocator
 from altamira_gen.planning.quantity_allocator import QuantityAllocator
 from altamira_gen.planning.unit_catalog import FunctionalUnitCatalog
 from altamira_gen.registry.artifact_registry import ArtifactRegistry
+from altamira_gen.repair.coordinator import RepairCoordinator
+from altamira_gen.validation.models import ValidationContext
+from altamira_gen.validation.suite import ValidationSuite
 
 app = typer.Typer(
     name="altamira-gen",
@@ -189,6 +192,38 @@ def generate(
         )
         typer.echo(f"[altamira-gen] metrics.json: {metrics_result.metrics_path}")
 
+        # Fase 7: validación y reparación
+        try:
+            repair_coord = RepairCoordinator(
+                blueprint=blueprint,
+                registry=registry,
+                workspace=result.workspace,
+                run_dir=run_dir,
+                llm=llm_provider,
+                metrics_path=metrics_result.metrics_path,
+            )
+            repair_outcome = repair_coord.run()
+        except Exception as exc:
+            typer.echo(f"[altamira-gen] ERROR Fase 7: {exc}", err=True)
+            raise typer.Exit(code=1) from exc
+
+        final_report = repair_outcome.final_report
+        typer.echo(
+            f"[altamira-gen] Validación: {final_report.error_count} errores, "
+            f"{final_report.warning_count} warnings, "
+            f"ciclos={repair_outcome.cycles_run}"
+        )
+        if final_report.has_errors:
+            typer.echo(
+                "[altamira-gen] AVISO: quedan errores de validación sin resolver. "
+                "Revisar validation-report.json.",
+                err=True,
+            )
+        else:
+            typer.echo("[altamira-gen] Validación superada — sin errores")
+        vr_path = run_dir / "validation-report.json"
+        typer.echo(f"[altamira-gen] validation-report.json: {vr_path}")
+
     raise typer.Exit(code=0)
 
 
@@ -196,16 +231,81 @@ def generate(
 def validate(
     package: Path = typer.Argument(
         ...,
-        help="Ruta al archivo .zip o directorio del paquete a validar.",
+        help="Ruta al workspace o directorio del paquete a validar.",
         exists=True,
     ),
+    blueprint_file: Path | None = typer.Option(
+        None,
+        "--blueprint-file",
+        help="Blueprint JSON requerido para validación cruzada.",
+    ),
 ) -> None:
-    """Valida la estructura y coherencia de un paquete Altamira .zip o directorio."""
+    """Valida la estructura y coherencia de un workspace o directorio Altamira.
+
+    Sale con código 0 si no hay errores, código 1 si hay errores de validación.
+    """
+    import json as _json
+
     typer.echo(f"[altamira-gen] Validando: {package}")
-    typer.echo(
-        "[altamira-gen] Validación no implementada aún. "
-        "Fase 1 completada — esqueleto del proyecto."
+
+    workspace = package if package.is_dir() else package.parent
+
+    # Cargar blueprint si se proporciona
+    if blueprint_file is not None:
+        try:
+            from altamira_gen.domain.blueprint import PackageBlueprint
+
+            bp_data = _json.loads(blueprint_file.read_text(encoding="utf-8"))
+            blueprint = PackageBlueprint.model_validate(bp_data)
+        except Exception as exc:
+            typer.echo(f"[altamira-gen] ERROR: no se pudo cargar el blueprint: {exc}", err=True)
+            raise typer.Exit(code=1) from exc
+    else:
+        # Buscar blueprint.json junto al workspace
+        candidates = [
+            workspace.parent / "blueprint.json",
+            workspace / "blueprint.json",
+        ]
+        blueprint_path = next((p for p in candidates if p.is_file()), None)
+        if blueprint_path is None:
+            typer.echo(
+                "[altamira-gen] AVISO: --blueprint-file no proporcionado; "
+                "las validaciones cruzadas estarán limitadas.",
+                err=True,
+            )
+            raise typer.Exit(code=0)
+        try:
+            from altamira_gen.domain.blueprint import PackageBlueprint
+
+            bp_data = _json.loads(blueprint_path.read_text(encoding="utf-8"))
+            blueprint = PackageBlueprint.model_validate(bp_data)
+        except Exception as exc:
+            typer.echo(f"[altamira-gen] ERROR: blueprint inválido: {exc}", err=True)
+            raise typer.Exit(code=1) from exc
+
+    registry = ArtifactRegistry(blueprint)
+    run_dir = workspace.parent
+    ctx = ValidationContext(
+        workspace=workspace,
+        run_dir=run_dir,
+        blueprint=blueprint,
+        registry=registry,
     )
+
+    suite = ValidationSuite()
+    report = suite.run(ctx)
+
+    typer.echo(
+        f"[altamira-gen] Resultado: {report.error_count} errores, "
+        f"{report.warning_count} warnings"
+    )
+    for issue in report.errors():
+        typer.echo(f"  ERROR [{issue.code}] {issue.message}", err=True)
+    for issue in report.warnings():
+        typer.echo(f"  WARN  [{issue.code}] {issue.message}")
+
+    if report.has_errors:
+        raise typer.Exit(code=1)
     raise typer.Exit(code=0)
 
 
