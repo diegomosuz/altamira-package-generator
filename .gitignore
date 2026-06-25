@@ -1,11 +1,26 @@
+# Secretos — nunca commitear
 .env
+
+# Entorno virtual Python
 .venv/
+
+# Caché de Python y herramientas
 __pycache__/
+*.py[cod]
+*.egg-info/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+
+# Build
 dist/
 build/
+
+# Directorios de ejecución en tiempo de ejecución
 output/
+runs/
 workspace/
+.cache/
+
+# Paquetes generados
 *.zip

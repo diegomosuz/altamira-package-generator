@@ -1,0 +1,19 @@
+services:
+  altamira-gen:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: altamira-gen:latest
+    # Cargar variables de entorno desde .env (no se incluye en la imagen)
+    env_file:
+      - .env
+    volumes:
+      # Paquetes generados
+      - ./output:/app/output
+      # Directorio de ejecuciones (blueprints, métricas, reportes)
+      - ./runs:/app/runs
+      # Caché LLM opcional
+      - ./.cache:/app/.cache
+    # Sobreescribir el comando desde docker compose run / docker compose exec
+    # Ejemplo: docker compose run altamira-gen generate --complexity MEDIA --unit "Préstamos"
+    command: ["--help"]
