@@ -1,12 +1,18 @@
 """Interfaz de línea de comandos de Altamira Gen."""
 
+import random
 from pathlib import Path
 
 import typer
 
 from altamira_gen.config import get_settings
-from altamira_gen.domain.models import ComplexityLevel
-from altamira_gen.llm.factory import provider_status
+from altamira_gen.domain.models import ComplexityLevel, GenerationRequest, QuantityAllocation
+from altamira_gen.llm.factory import create_provider, provider_status
+from altamira_gen.planning.complexity_profiles import ComplexityProfileRepository
+from altamira_gen.planning.functional_planner import FunctionalPlanner
+from altamira_gen.planning.name_allocator import PhysicalNameAllocator
+from altamira_gen.planning.quantity_allocator import QuantityAllocator
+from altamira_gen.planning.unit_catalog import FunctionalUnitCatalog
 
 app = typer.Typer(
     name="altamira-gen",
@@ -59,18 +65,55 @@ def generate(
     ),
 ) -> None:
     """Genera un paquete sintético Altamira .zip con artefactos coherentes."""
+    cfg = get_settings()
+    effective_seed = seed if seed is not None else random.randint(0, 2**32 - 1)
+
     typer.echo(
         f"[altamira-gen] Generación iniciada — unidad={unit!r}, "
-        f"complejidad={complexity.value}, proveedor={provider}, seed={seed}"
+        f"complejidad={complexity.value}, proveedor={provider}, seed={effective_seed}"
     )
     if module_code is not None:
         typer.echo(f"[altamira-gen] Código de módulo: {module_code}")
     if blueprint_file is not None:
         typer.echo(f"[altamira-gen] Usando blueprint existente: {blueprint_file}")
-    typer.echo(
-        "[altamira-gen] Generación no implementada aún. "
-        "Fase 1 completada — esqueleto del proyecto."
+
+    request = GenerationRequest(
+        complexity=complexity,
+        unit=unit,
+        provider=provider,
+        seed=effective_seed,
+        output_dir=str(output),
+        module_code=module_code,
     )
+
+    # Deterministic allocation
+    unit_catalog = FunctionalUnitCatalog()
+    resolved_code = unit_catalog.resolve_module_code(unit, module_code)
+
+    profile_repo = ComplexityProfileRepository()
+    profile = profile_repo.get(complexity)
+    counts, targets = QuantityAllocator(profile, effective_seed).allocate()
+    names = PhysicalNameAllocator(resolved_code).allocate(counts)
+    allocation = QuantityAllocation(counts=counts, targets=targets, names=names)
+
+    runs_dir = Path(cfg.altamira_gen_runs_dir)
+    planner = FunctionalPlanner(
+        llm_provider=None if blueprint_file is not None else create_provider(cfg),
+        runs_dir=runs_dir,
+    )
+
+    if blueprint_file is not None:
+        blueprint = planner.load_blueprint_from_file(blueprint_file, request, allocation)
+    else:
+        blueprint = planner.create_blueprint(request, allocation)
+
+    run_id = blueprint.run_id
+    typer.echo(f"[altamira-gen] run_id={run_id}")
+    typer.echo(f"[altamira-gen] Sistemas: {len(blueprint.systems)}")
+    num_progs = blueprint.counts.total_programs if blueprint.counts else 0
+    typer.echo(f"[altamira-gen] Programas: {num_progs}")
+    typer.echo(f"[altamira-gen] Reglas: {len(blueprint.rules)}")
+    typer.echo(f"[altamira-gen] Blueprint en: {runs_dir / run_id / 'blueprint.json'}")
     raise typer.Exit(code=0)
 
 

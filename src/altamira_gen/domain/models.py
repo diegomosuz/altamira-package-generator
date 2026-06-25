@@ -231,3 +231,36 @@ class AllocatedNames(BaseModel):
     @property
     def all_copybooks(self) -> list[str]:
         return [name for sys_copies in self.copybooks_by_system for name in sys_copies]
+
+
+# ---------------------------------------------------------------------------
+# Asignación completa (counts + targets + nombres)
+# ---------------------------------------------------------------------------
+
+
+class QuantityAllocation(BaseModel):
+    """Resultado completo de la asignación determinística para un run."""
+
+    counts: ArtifactCounts
+    targets: MetricTargets
+    names: AllocatedNames
+
+
+# ---------------------------------------------------------------------------
+# Problemas de validación
+# ---------------------------------------------------------------------------
+
+
+class IssueSeverity(StrEnum):
+    ERROR = "ERROR"
+    WARNING = "WARNING"
+
+
+class ValidationIssue(BaseModel):
+    """Problema detectado durante la validación de un blueprint o paquete."""
+
+    code: str = Field(min_length=1)
+    severity: IssueSeverity
+    field: str | None = None
+    message: str = Field(min_length=1)
+    component: str | None = None

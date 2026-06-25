@@ -1,0 +1,635 @@
+{
+  "id": "bp-cuentas-media-001",
+  "run_id": "run-cuentas-media-001",
+  "complexity": "MEDIA",
+  "unit_name": "Cuentas",
+  "module_code": "CUE",
+  "systems": [
+    {
+      "id": "SYS-001",
+      "physical_name": "CUES01",
+      "description": "Sistema de gestión de cuentas corrientes y cajas de ahorro",
+      "programs": [
+        {
+          "id": "PGM-001",
+          "physical_name": "CUEP001",
+          "program_type": "BATCH",
+          "description": "Proceso de cierre diario y acreditación de intereses en cuentas",
+          "target_loc": 5200,
+          "target_cyclomatic": 18,
+          "target_coupling": 28,
+          "copybook_ids": ["CPB-001", "CPB-002", "CPB-003"],
+          "table_ids": ["TAB-001", "TAB-002"],
+          "calls_internal": [],
+          "calls_external": ["SORT", "ALTAUDIT"],
+          "rule_ids": ["RN-001", "RN-002", "RN-003"]
+        },
+        {
+          "id": "PGM-002",
+          "physical_name": "CUEP002",
+          "program_type": "ONLINE",
+          "description": "Transacción de consulta de saldo y movimientos de cuenta",
+          "target_loc": 3100,
+          "target_cyclomatic": 12,
+          "target_coupling": 16,
+          "copybook_ids": ["CPB-001"],
+          "table_ids": ["TAB-001", "TAB-003"],
+          "calls_internal": [],
+          "calls_external": ["ALTSECUR"],
+          "rule_ids": ["RN-004", "RN-005"]
+        },
+        {
+          "id": "PGM-003",
+          "physical_name": "CUEP003",
+          "program_type": "ONLINE",
+          "description": "Transacción de acreditación de depósitos en cuenta",
+          "target_loc": 3600,
+          "target_cyclomatic": 14,
+          "target_coupling": 18,
+          "copybook_ids": ["CPB-001", "CPB-002"],
+          "table_ids": ["TAB-001", "TAB-003", "TAB-004"],
+          "calls_internal": [],
+          "calls_external": ["ALTSECUR", "ALTAUDIT"],
+          "rule_ids": ["RN-006", "RN-007"]
+        },
+        {
+          "id": "PGM-004",
+          "physical_name": "CUEP004",
+          "program_type": "SUBROUTINE",
+          "description": "Subrutina de validación de límites de transacción por canal",
+          "target_loc": 2400,
+          "target_cyclomatic": 9,
+          "target_coupling": 12,
+          "copybook_ids": ["CPB-002"],
+          "table_ids": ["TAB-005"],
+          "calls_internal": [],
+          "calls_external": [],
+          "rule_ids": ["RN-008"]
+        }
+      ],
+      "copybooks": [
+        {
+          "id": "CPB-001",
+          "physical_name": "CUEC001",
+          "description": "Área de trabajo compartida del sistema de cuentas",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-002",
+          "physical_name": "CUEC002",
+          "description": "Layout del registro de movimiento de cuenta",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-003",
+          "physical_name": "CUEC003",
+          "description": "Área de comunicación con módulo de intereses",
+          "copybook_type": "LINKAGE"
+        }
+      ],
+      "tables": [
+        {
+          "id": "TAB-001",
+          "physical_name": "CUET001",
+          "schema_name": "DBOALT",
+          "description": "Cabecera de cuenta corriente y caja de ahorro",
+          "columns": [
+            {"name": "NRO_CUENTA", "db2_type": "CHAR", "length": 22, "precision": null, "scale": null, "nullable": false, "primary_key": true, "description": "Número de cuenta en formato CBU"},
+            {"name": "NRO_CLIENTE", "db2_type": "INTEGER", "length": null, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Titular de la cuenta"},
+            {"name": "TIPO_CUENTA", "db2_type": "CHAR", "length": 2, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "CC cuenta corriente CA caja de ahorro"},
+            {"name": "MONEDA", "db2_type": "CHAR", "length": 3, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Código ISO 4217 de moneda"},
+            {"name": "SALDO_ACTUAL", "db2_type": "DECIMAL", "length": 18, "precision": null, "scale": 2, "nullable": false, "primary_key": false, "description": "Saldo contable actual"},
+            {"name": "SALDO_DISPONIBLE", "db2_type": "DECIMAL", "length": 18, "precision": null, "scale": 2, "nullable": false, "primary_key": false, "description": "Saldo disponible para operar"},
+            {"name": "FEC_APERTURA", "db2_type": "DATE", "length": null, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Fecha de apertura de la cuenta"},
+            {"name": "COD_ESTADO", "db2_type": "CHAR", "length": 2, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Estado: AC activa BL bloqueada CE cerrada"}
+          ],
+          "primary_keys": ["NRO_CUENTA"],
+          "indexes": []
+        },
+        {
+          "id": "TAB-002",
+          "physical_name": "CUET002",
+          "schema_name": "DBOALT",
+          "description": "Acumuladores de intereses por período de cuentas",
+          "columns": [
+            {"name": "NRO_CUENTA", "db2_type": "CHAR", "length": 22, "precision": null, "scale": null, "nullable": false, "primary_key": true, "description": "Referencia a la cuenta"},
+            {"name": "PERIODO", "db2_type": "CHAR", "length": 6, "precision": null, "scale": null, "nullable": false, "primary_key": true, "description": "Período AAAAMM"},
+            {"name": "INTERES_ACUMULADO", "db2_type": "DECIMAL", "length": 18, "precision": null, "scale": 2, "nullable": false, "primary_key": false, "description": "Interés acumulado en el período"},
+            {"name": "TASA_APLICADA", "db2_type": "DECIMAL", "length": 7, "precision": null, "scale": 4, "nullable": false, "primary_key": false, "description": "Tasa de interés aplicada en el período"}
+          ],
+          "primary_keys": ["NRO_CUENTA", "PERIODO"],
+          "indexes": []
+        },
+        {
+          "id": "TAB-003",
+          "physical_name": "CUET003",
+          "schema_name": "DBOALT",
+          "description": "Movimientos de débito y crédito en cuentas",
+          "columns": [
+            {"name": "ID_MOVIMIENTO", "db2_type": "INTEGER", "length": null, "precision": null, "scale": null, "nullable": false, "primary_key": true, "description": "Identificador único del movimiento"},
+            {"name": "NRO_CUENTA", "db2_type": "CHAR", "length": 22, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Cuenta afectada"},
+            {"name": "FEC_HORA_MOV", "db2_type": "TIMESTAMP", "length": null, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Fecha y hora del movimiento"},
+            {"name": "IMPORTE", "db2_type": "DECIMAL", "length": 18, "precision": null, "scale": 2, "nullable": false, "primary_key": false, "description": "Importe del movimiento"},
+            {"name": "TIPO_MOVIMIENTO", "db2_type": "CHAR", "length": 1, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "D débito C crédito"},
+            {"name": "COD_CONCEPTO", "db2_type": "CHAR", "length": 4, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Código de concepto contable"}
+          ],
+          "primary_keys": ["ID_MOVIMIENTO"],
+          "indexes": []
+        },
+        {
+          "id": "TAB-004",
+          "physical_name": "CUET004",
+          "schema_name": "DBOALT",
+          "description": "Retenciones y embargos sobre cuentas",
+          "columns": [
+            {"name": "ID_RETENCION", "db2_type": "INTEGER", "length": null, "precision": null, "scale": null, "nullable": false, "primary_key": true, "description": "Identificador de la retención"},
+            {"name": "NRO_CUENTA", "db2_type": "CHAR", "length": 22, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Cuenta afectada"},
+            {"name": "IMPORTE_RETENIDO", "db2_type": "DECIMAL", "length": 18, "precision": null, "scale": 2, "nullable": false, "primary_key": false, "description": "Importe retenido"},
+            {"name": "MOTIVO", "db2_type": "VARCHAR", "length": 100, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Motivo de la retención o embargo"},
+            {"name": "FEC_VENCIMIENTO", "db2_type": "DATE", "length": null, "precision": null, "scale": null, "nullable": true, "primary_key": false, "description": "Fecha de vencimiento de la retención"}
+          ],
+          "primary_keys": ["ID_RETENCION"],
+          "indexes": []
+        },
+        {
+          "id": "TAB-005",
+          "physical_name": "CUET005",
+          "schema_name": "DBOALT",
+          "description": "Límites de transacción por canal y tipo de cuenta",
+          "columns": [
+            {"name": "COD_CANAL", "db2_type": "CHAR", "length": 3, "precision": null, "scale": null, "nullable": false, "primary_key": true, "description": "Canal: ATM cajero WEB banca HOL home"},
+            {"name": "TIPO_CUENTA", "db2_type": "CHAR", "length": 2, "precision": null, "scale": null, "nullable": false, "primary_key": true, "description": "CC o CA"},
+            {"name": "LIMITE_DIARIO", "db2_type": "DECIMAL", "length": 18, "precision": null, "scale": 2, "nullable": false, "primary_key": false, "description": "Límite máximo diario de transacción"},
+            {"name": "LIMITE_POR_TRANSACCION", "db2_type": "DECIMAL", "length": 18, "precision": null, "scale": 2, "nullable": false, "primary_key": false, "description": "Límite máximo por transacción individual"}
+          ],
+          "primary_keys": ["COD_CANAL", "TIPO_CUENTA"],
+          "indexes": []
+        }
+      ]
+    },
+    {
+      "id": "SYS-002",
+      "physical_name": "CUES02",
+      "description": "Sistema de control de fraude y cumplimiento normativo de cuentas",
+      "programs": [
+        {
+          "id": "PGM-005",
+          "physical_name": "CUEP005",
+          "program_type": "BATCH",
+          "description": "Análisis nocturno de patrones de fraude en movimientos de cuentas",
+          "target_loc": 6800,
+          "target_cyclomatic": 24,
+          "target_coupling": 35,
+          "copybook_ids": ["CPB-004", "CPB-005"],
+          "table_ids": ["TAB-003", "TAB-006"],
+          "calls_internal": [],
+          "calls_external": ["SORT", "ALTAUDIT", "ALTCRYPT"],
+          "rule_ids": ["RN-009", "RN-010", "RN-011"]
+        },
+        {
+          "id": "PGM-006",
+          "physical_name": "CUEP006",
+          "program_type": "BATCH",
+          "description": "Generación de reportes de cumplimiento anti-lavado de dinero",
+          "target_loc": 4500,
+          "target_cyclomatic": 16,
+          "target_coupling": 22,
+          "copybook_ids": ["CPB-004"],
+          "table_ids": ["TAB-007", "TAB-008"],
+          "calls_internal": [],
+          "calls_external": ["ALTAUDIT"],
+          "rule_ids": ["RN-012", "RN-013"]
+        },
+        {
+          "id": "PGM-007",
+          "physical_name": "CUEP007",
+          "program_type": "BATCH",
+          "description": "Bloqueo preventivo de cuentas con actividad sospechosa detectada",
+          "target_loc": 3200,
+          "target_cyclomatic": 11,
+          "target_coupling": 15,
+          "copybook_ids": ["CPB-004", "CPB-005"],
+          "table_ids": ["TAB-001", "TAB-006"],
+          "calls_internal": [],
+          "calls_external": ["ALTAUDIT", "ALTSECUR"],
+          "rule_ids": ["RN-014", "RN-015"]
+        },
+        {
+          "id": "PGM-008",
+          "physical_name": "CUEP008",
+          "program_type": "SUBROUTINE",
+          "description": "Subrutina de evaluación de riesgo de operación por perfil de cliente",
+          "target_loc": 2100,
+          "target_cyclomatic": 8,
+          "target_coupling": 10,
+          "copybook_ids": ["CPB-005"],
+          "table_ids": ["TAB-006"],
+          "calls_internal": [],
+          "calls_external": [],
+          "rule_ids": ["RN-016"]
+        }
+      ],
+      "copybooks": [
+        {
+          "id": "CPB-004",
+          "physical_name": "CUEC004",
+          "description": "Área de trabajo del sistema de cumplimiento y fraude",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-005",
+          "physical_name": "CUEC005",
+          "description": "Layout de registro de alerta de fraude",
+          "copybook_type": "WORKING_STORAGE"
+        }
+      ],
+      "tables": [
+        {
+          "id": "TAB-006",
+          "physical_name": "CUET006",
+          "schema_name": "DBOALT",
+          "description": "Alertas de fraude y actividad sospechosa generadas por el sistema",
+          "columns": [
+            {"name": "ID_ALERTA", "db2_type": "INTEGER", "length": null, "precision": null, "scale": null, "nullable": false, "primary_key": true, "description": "Identificador único de la alerta"},
+            {"name": "NRO_CUENTA", "db2_type": "CHAR", "length": 22, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Cuenta alertada"},
+            {"name": "TIPO_ALERTA", "db2_type": "CHAR", "length": 4, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Código de tipo de alerta de fraude"},
+            {"name": "NIVEL_RIESGO", "db2_type": "SMALLINT", "length": null, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Nivel de riesgo: 1 bajo 2 medio 3 alto"},
+            {"name": "FEC_HORA_DETECCION", "db2_type": "TIMESTAMP", "length": null, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Fecha y hora de detección de la alerta"},
+            {"name": "COD_ESTADO_ALERTA", "db2_type": "CHAR", "length": 2, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Estado: PE pendiente RE revisada CE cerrada"}
+          ],
+          "primary_keys": ["ID_ALERTA"],
+          "indexes": []
+        },
+        {
+          "id": "TAB-007",
+          "physical_name": "CUET007",
+          "schema_name": "DBOALT",
+          "description": "Operaciones reportables por umbral para cumplimiento AML",
+          "columns": [
+            {"name": "ID_OPERACION", "db2_type": "INTEGER", "length": null, "precision": null, "scale": null, "nullable": false, "primary_key": true, "description": "Identificador de la operación reportable"},
+            {"name": "NRO_CUENTA", "db2_type": "CHAR", "length": 22, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Cuenta involucrada"},
+            {"name": "IMPORTE", "db2_type": "DECIMAL", "length": 18, "precision": null, "scale": 2, "nullable": false, "primary_key": false, "description": "Importe de la operación reportable"},
+            {"name": "FEC_OPERACION", "db2_type": "DATE", "length": null, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Fecha de la operación"},
+            {"name": "REPORTADA", "db2_type": "CHAR", "length": 1, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "S ya reportada N pendiente"}
+          ],
+          "primary_keys": ["ID_OPERACION"],
+          "indexes": []
+        },
+        {
+          "id": "TAB-008",
+          "physical_name": "CUET008",
+          "schema_name": "DBOALT",
+          "description": "Perfiles de riesgo de clientes para análisis AML",
+          "columns": [
+            {"name": "NRO_CLIENTE", "db2_type": "INTEGER", "length": null, "precision": null, "scale": null, "nullable": false, "primary_key": true, "description": "Identificador del cliente"},
+            {"name": "NIVEL_RIESGO_AML", "db2_type": "SMALLINT", "length": null, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Nivel de riesgo AML: 1 bajo 2 medio 3 alto 4 muy alto"},
+            {"name": "FEC_ULTIMA_REVISION", "db2_type": "DATE", "length": null, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Fecha de la última revisión del perfil"},
+            {"name": "MOTIVO_RIESGO", "db2_type": "VARCHAR", "length": 200, "precision": null, "scale": null, "nullable": true, "primary_key": false, "description": "Descripción del motivo de categorización de riesgo"}
+          ],
+          "primary_keys": ["NRO_CLIENTE"],
+          "indexes": []
+        }
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "id": "JOB-001",
+      "physical_name": "CUEJ001",
+      "description": "Job de cierre diario y acreditación de intereses en cuentas",
+      "step_program_ids": ["PGM-001"]
+    },
+    {
+      "id": "JOB-002",
+      "physical_name": "CUEJ002",
+      "description": "Job nocturno de análisis y detección de fraude",
+      "step_program_ids": ["PGM-005"]
+    },
+    {
+      "id": "JOB-003",
+      "physical_name": "CUEJ003",
+      "description": "Job mensual de reportes AML y bloqueo preventivo",
+      "step_program_ids": ["PGM-006", "PGM-007"]
+    }
+  ],
+  "procs": [
+    {
+      "id": "PRC-001",
+      "physical_name": "CUER001",
+      "description": "Proc JCL reutilizable para procesamiento de cuentas",
+      "parameters": ["CUENTA", "FECHA"]
+    }
+  ],
+  "bms_maps": [
+    {
+      "id": "BMS-001",
+      "physical_name": "CUEM001",
+      "map_name": "CUEM001",
+      "description": "Mapa BMS para consulta de saldo de cuenta",
+      "transaction_id": "CU01"
+    },
+    {
+      "id": "BMS-002",
+      "physical_name": "CUEM002",
+      "map_name": "CUEM002",
+      "description": "Mapa BMS para ingreso de depósito",
+      "transaction_id": "CU02"
+    }
+  ],
+  "batch_flows": [
+    {
+      "id": "BFL-001",
+      "name": "Cierre diario de cuentas y acreditación de intereses",
+      "description": "Calcula y acredita intereses en cuentas de ahorro al cierre del día",
+      "job_id": "JOB-001",
+      "step_program_ids": ["PGM-001"],
+      "frequency": "DAILY"
+    },
+    {
+      "id": "BFL-002",
+      "name": "Análisis nocturno de fraude en movimientos",
+      "description": "Analiza patrones anómalos en movimientos del día para detectar fraude",
+      "job_id": "JOB-002",
+      "step_program_ids": ["PGM-005"],
+      "frequency": "DAILY"
+    },
+    {
+      "id": "BFL-003",
+      "name": "Reportes mensuales AML y bloqueos preventivos",
+      "description": "Genera reportes de cumplimiento AML y aplica bloqueos preventivos",
+      "job_id": "JOB-003",
+      "step_program_ids": ["PGM-006", "PGM-007"],
+      "frequency": "MONTHLY"
+    }
+  ],
+  "online_flows": [
+    {
+      "id": "OFL-001",
+      "name": "Consulta de saldo y movimientos",
+      "description": "Permite al operador o cliente consultar saldo y últimos movimientos",
+      "transaction_id": "CU01",
+      "bms_map_id": "BMS-001",
+      "dialog_program_id": "PGM-002"
+    },
+    {
+      "id": "OFL-002",
+      "name": "Acreditación de depósito en cuenta",
+      "description": "Procesa el ingreso de efectivo o cheque en la cuenta seleccionada",
+      "transaction_id": "CU02",
+      "bms_map_id": "BMS-002",
+      "dialog_program_id": "PGM-003"
+    }
+  ],
+  "rules": [
+    {
+      "id": "RN-001",
+      "name": "Exclusión de cuentas bloqueadas del proceso de intereses",
+      "description": "Las cuentas con estado BL bloqueadas no deben recibir acreditación de intereses en el proceso de cierre diario",
+      "condition": {"expression": "COD-ESTADO = 'BL'", "input_fields": ["COD-ESTADO"]},
+      "action": {
+        "description": "Excluir cuenta del cálculo de intereses y registrar en log de exclusiones",
+        "output_fields": [], "error_code": null, "error_message": null
+      },
+      "priority": 1, "input_data": ["NRO-CUENTA", "COD-ESTADO"], "parameters": {},
+      "regulation_id": null, "program_id": "PGM-001", "paragraph": "FILTRAR-CUENTAS-BLOQUEADAS",
+      "xml_validation_id": null, "table_parameter_id": null,
+      "test_cases": [{"scenario": "Cuenta activa AC", "expected": "Incluida en intereses"}, {"scenario": "Cuenta bloqueada BL", "expected": "Excluida del proceso"}]
+    },
+    {
+      "id": "RN-002",
+      "name": "Cálculo de tasa de interés según tipo y moneda de cuenta",
+      "description": "La tasa de interés diaria se obtiene de la tabla paramétrica según el tipo de cuenta y la moneda de la operación",
+      "condition": {"expression": "TASA-DIARIA-APLICABLE = TASA-TIPO-MONEDA FROM TAB-PARAMETROS", "input_fields": ["TIPO-CUENTA", "MONEDA"]},
+      "action": {
+        "description": "Aplicar tasa correspondiente al tipo de cuenta y moneda para el cálculo de interés del día",
+        "output_fields": ["TASA-DIARIA-APLICABLE"], "error_code": null, "error_message": null
+      },
+      "priority": 2, "input_data": ["TIPO-CUENTA", "MONEDA"], "parameters": {},
+      "regulation_id": "LEY-AR-24452", "program_id": "PGM-001", "paragraph": "OBTENER-TASA-INTERES",
+      "xml_validation_id": null, "table_parameter_id": "PARM-RN-002",
+      "test_cases": [{"scenario": "Caja de ahorro en pesos", "expected": "Tasa CA-ARS aplicada"}, {"scenario": "Cuenta corriente en dólares", "expected": "Tasa CC-USD aplicada"}]
+    },
+    {
+      "id": "RN-003",
+      "name": "Límite mínimo de saldo para acreditación de intereses",
+      "description": "Una cuenta solo recibe intereses si su saldo promedio del período es mayor o igual al mínimo establecido en parámetros del sistema",
+      "condition": {"expression": "SALDO-PROMEDIO-PERIODO < SALDO-MINIMO-INTERES", "input_fields": ["SALDO-PROMEDIO-PERIODO", "SALDO-MINIMO-INTERES"]},
+      "action": {
+        "description": "Omitir la acreditación de intereses para la cuenta sin generar error ni alerta",
+        "output_fields": [], "error_code": null, "error_message": null
+      },
+      "priority": 3, "input_data": ["NRO-CUENTA", "SALDO-PROMEDIO-PERIODO"], "parameters": {"SALDO_MINIMO_DEFAULT": "1000"},
+      "regulation_id": null, "program_id": "PGM-001", "paragraph": "VALIDAR-SALDO-MINIMO",
+      "xml_validation_id": null, "table_parameter_id": "PARM-RN-003",
+      "test_cases": [{"scenario": "Saldo promedio de 5000", "expected": "Intereses acreditados"}, {"scenario": "Saldo promedio de 500", "expected": "Sin acreditación de intereses"}]
+    },
+    {
+      "id": "RN-004",
+      "name": "Validación de cuenta activa antes de consulta online",
+      "description": "Solo las cuentas con estado AC activas pueden ser consultadas desde la transacción online de saldo y movimientos",
+      "condition": {"expression": "COD-ESTADO NOT = 'AC'", "input_fields": ["COD-ESTADO"]},
+      "action": {
+        "description": "Retornar mensaje de error CUE-004 indicando que la cuenta no está disponible para operación",
+        "output_fields": [], "error_code": "CUE-004", "error_message": "La cuenta no está disponible para operaciones"
+      },
+      "priority": 4, "input_data": ["NRO-CUENTA"], "parameters": {},
+      "regulation_id": null, "program_id": "PGM-002", "paragraph": "VALIDAR-ESTADO-CUENTA",
+      "xml_validation_id": "XML-RN-004", "table_parameter_id": null,
+      "test_cases": [{"scenario": "Cuenta activa AC", "expected": "Consulta permitida"}, {"scenario": "Cuenta cerrada CE", "expected": "Error CUE-004"}]
+    },
+    {
+      "id": "RN-005",
+      "name": "Autorización de perfil de usuario para consulta de saldo",
+      "description": "El usuario que realiza la consulta de saldo debe tener el perfil de autorización CUE-CONS habilitado en el sistema de seguridad",
+      "condition": {"expression": "PERFIL-USUARIO NOT CONTAINS 'CUE-CONS'", "input_fields": ["PERFIL-USUARIO"]},
+      "action": {
+        "description": "Rechazar la consulta con código de seguridad CUE-005 y registrar el intento en log de auditoría",
+        "output_fields": [], "error_code": "CUE-005", "error_message": "Perfil de usuario no autorizado para la operación"
+      },
+      "priority": 5, "input_data": ["COD-USUARIO", "PERFIL-USUARIO"], "parameters": {},
+      "regulation_id": "ISO-27001-2022", "program_id": "PGM-002", "paragraph": "VALIDAR-PERFIL-USUARIO",
+      "xml_validation_id": null, "table_parameter_id": null,
+      "test_cases": [{"scenario": "Usuario con perfil CUE-CONS", "expected": "Consulta autorizada"}, {"scenario": "Usuario sin perfil CUE-CONS", "expected": "Error CUE-005"}]
+    },
+    {
+      "id": "RN-006",
+      "name": "Validación de saldo disponible antes del débito por depósito",
+      "description": "Un depósito de cheque no acredita inmediatamente si el cheque está sujeto a clearing; el saldo disponible no se modifica hasta la acreditación definitiva",
+      "condition": {"expression": "TIPO-DOCUMENTO = 'CHQ' AND DIAS-CLEARING > 0", "input_fields": ["TIPO-DOCUMENTO", "DIAS-CLEARING"]},
+      "action": {
+        "description": "Acreditar solo en saldo contable y diferir el saldo disponible según los días de clearing del cheque",
+        "output_fields": ["SALDO-ACTUAL", "SALDO-DISPONIBLE"], "error_code": null, "error_message": null
+      },
+      "priority": 6, "input_data": ["TIPO-DOCUMENTO", "IMPORTE", "DIAS-CLEARING"], "parameters": {},
+      "regulation_id": "LEY-AR-24452", "program_id": "PGM-003", "paragraph": "PROCESAR-DEPOSITO-CHEQUE",
+      "xml_validation_id": null, "table_parameter_id": null,
+      "test_cases": [{"scenario": "Depósito de efectivo", "expected": "Saldo disponible e inmediato"}, {"scenario": "Cheque con clearing de 2 días", "expected": "Solo saldo contable acreditado"}]
+    },
+    {
+      "id": "RN-007",
+      "name": "Límite máximo de depósito por canal y tipo de cuenta",
+      "description": "El importe del depósito no puede superar el límite máximo diario configurado en la tabla de límites para el canal y tipo de cuenta",
+      "condition": {"expression": "IMPORTE > LIMITE-DIARIO-CANAL-TIPO", "input_fields": ["IMPORTE", "LIMITE-DIARIO-CANAL-TIPO"]},
+      "action": {
+        "description": "Rechazar el depósito con código CUE-007 e informar el límite máximo vigente para el canal",
+        "output_fields": [], "error_code": "CUE-007", "error_message": "El importe supera el límite máximo de depósito para el canal"
+      },
+      "priority": 7, "input_data": ["IMPORTE", "COD-CANAL", "TIPO-CUENTA"], "parameters": {},
+      "regulation_id": null, "program_id": "PGM-003", "paragraph": "VALIDAR-LIMITE-DEPOSITO",
+      "xml_validation_id": null, "table_parameter_id": "PARM-RN-007",
+      "test_cases": [{"scenario": "Depósito dentro del límite ATM", "expected": "Depósito procesado"}, {"scenario": "Depósito supera límite ATM", "expected": "Error CUE-007"}]
+    },
+    {
+      "id": "RN-008",
+      "name": "Límite de transacción individual por canal y tipo de cuenta",
+      "description": "El importe de cualquier transacción individual no puede superar el límite por operación configurado en la tabla de límites según canal y tipo de cuenta",
+      "condition": {"expression": "IMPORTE-TRANSACCION > LIMITE-POR-TRANSACCION", "input_fields": ["IMPORTE-TRANSACCION", "LIMITE-POR-TRANSACCION"]},
+      "action": {
+        "description": "Rechazar la transacción con código CUE-008 sin procesar ningún débito o crédito",
+        "output_fields": [], "error_code": "CUE-008", "error_message": "El importe supera el límite individual de transacción"
+      },
+      "priority": 8, "input_data": ["IMPORTE-TRANSACCION", "COD-CANAL", "TIPO-CUENTA"], "parameters": {},
+      "regulation_id": null, "program_id": "PGM-004", "paragraph": "VALIDAR-LIMITE-INDIVIDUAL",
+      "xml_validation_id": null, "table_parameter_id": "PARM-RN-008",
+      "test_cases": [{"scenario": "Transacción dentro del límite", "expected": "Transacción permitida"}, {"scenario": "Transacción supera límite individual", "expected": "Error CUE-008"}]
+    },
+    {
+      "id": "RN-009",
+      "name": "Detección de operaciones frecuentes en ventana temporal de fraude",
+      "description": "Más de cinco operaciones de débito en menos de diez minutos en la misma cuenta generan una alerta de fraude de nivel alto",
+      "condition": {"expression": "CANT-OP-10MIN > 5", "input_fields": ["CANT-OP-10MIN", "NRO-CUENTA"]},
+      "action": {
+        "description": "Generar alerta de fraude nivel 3 en TAB-006 y notificar al sistema de seguridad para revisión",
+        "output_fields": ["ID-ALERTA"], "error_code": null, "error_message": null
+      },
+      "priority": 9, "input_data": ["NRO-CUENTA", "CANT-OP-10MIN"], "parameters": {"MAX_OP_10MIN": "5"},
+      "regulation_id": "PCI-DSS-4", "program_id": "PGM-005", "paragraph": "DETECTAR-OPERACIONES-FRECUENTES",
+      "xml_validation_id": "XML-RN-009", "table_parameter_id": null,
+      "test_cases": [{"scenario": "3 operaciones en 10 minutos", "expected": "Sin alerta"}, {"scenario": "6 operaciones en 10 minutos", "expected": "Alerta nivel 3 generada"}]
+    },
+    {
+      "id": "RN-010",
+      "name": "Alerta por movimiento de gran monto fuera del patrón habitual",
+      "description": "Un débito que supera cinco veces el promedio mensual de operaciones del cliente genera una alerta de fraude de nivel dos para revisión",
+      "condition": {"expression": "IMPORTE-DEBITO > PROMEDIO-MENSUAL-CLIENTE * 5", "input_fields": ["IMPORTE-DEBITO", "PROMEDIO-MENSUAL-CLIENTE"]},
+      "action": {
+        "description": "Insertar alerta de nivel 2 en TAB-006 con el importe y el desvío detectado para revisión manual",
+        "output_fields": ["ID-ALERTA"], "error_code": null, "error_message": null
+      },
+      "priority": 10, "input_data": ["IMPORTE-DEBITO", "NRO-CUENTA"], "parameters": {"FACTOR_DESVIO": "5"},
+      "regulation_id": "FATF-R10", "program_id": "PGM-005", "paragraph": "DETECTAR-MONTO-ANOMALO",
+      "xml_validation_id": null, "table_parameter_id": null,
+      "test_cases": [{"scenario": "Débito dentro del patrón habitual", "expected": "Sin alerta"}, {"scenario": "Débito supera 5 veces el promedio", "expected": "Alerta nivel 2 generada"}]
+    },
+    {
+      "id": "RN-011",
+      "name": "Exclusión de alertas ya revisadas del análisis diario",
+      "description": "Las alertas de fraude con estado RE revisadas no deben ser procesadas nuevamente en el análisis nocturno del mismo período",
+      "condition": {"expression": "COD-ESTADO-ALERTA = 'RE'", "input_fields": ["COD-ESTADO-ALERTA"]},
+      "action": {
+        "description": "Omitir la alerta del procesamiento nocturno sin registrar evento adicional",
+        "output_fields": [], "error_code": null, "error_message": null
+      },
+      "priority": 11, "input_data": ["ID-ALERTA", "COD-ESTADO-ALERTA"], "parameters": {},
+      "regulation_id": null, "program_id": "PGM-005", "paragraph": "FILTRAR-ALERTAS-REVISADAS",
+      "xml_validation_id": null, "table_parameter_id": null,
+      "test_cases": [{"scenario": "Alerta pendiente PE", "expected": "Incluida en análisis"}, {"scenario": "Alerta revisada RE", "expected": "Excluida del análisis"}]
+    },
+    {
+      "id": "RN-012",
+      "name": "Umbral de reporte obligatorio AML por operación en efectivo",
+      "description": "Todo movimiento de acreditación en efectivo superior a doscientos cuarenta mil pesos debe ser reportado al sistema de cumplimiento AML",
+      "condition": {"expression": "IMP-EFECTIVO > 240000 AND TIPO-MOVIMIENTO = 'C'", "input_fields": ["IMP-EFECTIVO", "TIPO-MOVIMIENTO"]},
+      "action": {
+        "description": "Registrar operación en TAB-007 como reportable e iniciar flujo de reporte a cumplimiento",
+        "output_fields": ["ID-OPERACION-REPORTABLE"], "error_code": null, "error_message": null
+      },
+      "priority": 12, "input_data": ["IMPORTE", "TIPO-MOVIMIENTO", "NRO-CUENTA"], "parameters": {"UMBRAL_AML": "240000"},
+      "regulation_id": "LEY-AR-25246", "program_id": "PGM-006", "paragraph": "EVALUAR-UMBRAL-AML",
+      "xml_validation_id": "XML-RN-012", "table_parameter_id": "PARM-RN-012",
+      "test_cases": [{"scenario": "Depósito de 100000 en efectivo", "expected": "Sin reporte AML"}, {"scenario": "Depósito de 300000 en efectivo", "expected": "Operación reportable registrada"}]
+    },
+    {
+      "id": "RN-013",
+      "name": "Acumulación de operaciones fraccionadas para análisis AML",
+      "description": "La suma de depósitos en efectivo de un mismo cliente en el día que supere el umbral AML debe reportarse aunque individualmente no lo superen",
+      "condition": {"expression": "SUMA-EFECTIVO-DIARIO > UMBRAL-AML-DIARIO", "input_fields": ["SUMA-EFECTIVO-DIARIO", "UMBRAL-AML-DIARIO"]},
+      "action": {
+        "description": "Marcar todas las operaciones del cliente en el día como reportables y consolidar en un solo reporte AML",
+        "output_fields": [], "error_code": null, "error_message": null
+      },
+      "priority": 13, "input_data": ["NRO-CLIENTE", "SUMA-EFECTIVO-DIARIO"], "parameters": {},
+      "regulation_id": "FATF-R10", "program_id": "PGM-006", "paragraph": "DETECTAR-FRACCIONAMIENTO",
+      "xml_validation_id": null, "table_parameter_id": null,
+      "test_cases": [{"scenario": "Tres depósitos de 50000 cada uno", "expected": "Operaciones fraccionadas reportadas"}, {"scenario": "Un depósito de 100000", "expected": "Sin reporte AML"}]
+    },
+    {
+      "id": "RN-014",
+      "name": "Bloqueo preventivo de cuenta con alerta de nivel alto",
+      "description": "Una cuenta con una alerta de fraude de nivel tres pendiente de revisión debe ser bloqueada preventivamente hasta la resolución manual del operador",
+      "condition": {"expression": "NIVEL-RIESGO = 3 AND COD-ESTADO-ALERTA = 'PE'", "input_fields": ["NIVEL-RIESGO", "COD-ESTADO-ALERTA"]},
+      "action": {
+        "description": "Actualizar COD-ESTADO de la cuenta a BL bloqueada y registrar evento en log de auditoría con referencia a la alerta",
+        "output_fields": ["COD-ESTADO"], "error_code": null, "error_message": null
+      },
+      "priority": 14, "input_data": ["NRO-CUENTA", "ID-ALERTA", "NIVEL-RIESGO"], "parameters": {},
+      "regulation_id": "PCI-DSS-4", "program_id": "PGM-007", "paragraph": "BLOQUEAR-CUENTA-ALERTA",
+      "xml_validation_id": "XML-RN-014", "table_parameter_id": null,
+      "test_cases": [{"scenario": "Alerta nivel 2 pendiente", "expected": "Cuenta no bloqueada"}, {"scenario": "Alerta nivel 3 pendiente", "expected": "Cuenta bloqueada preventivamente"}]
+    },
+    {
+      "id": "RN-015",
+      "name": "Notificación al cliente por bloqueo preventivo de cuenta",
+      "description": "Cuando una cuenta es bloqueada preventivamente por alerta de fraude debe generarse una notificación automática al cliente titular de la cuenta",
+      "condition": {"expression": "BLOQUEO-APLICADO = 'S'", "input_fields": ["BLOQUEO-APLICADO"]},
+      "action": {
+        "description": "Generar registro de notificación al cliente en log de comunicaciones indicando el motivo de seguridad",
+        "output_fields": ["ID-NOTIFICACION"], "error_code": null, "error_message": null
+      },
+      "priority": 15, "input_data": ["NRO-CUENTA", "NRO-CLIENTE"], "parameters": {},
+      "regulation_id": "ISO-27001-2022", "program_id": "PGM-007", "paragraph": "NOTIFICAR-BLOQUEO-CLIENTE",
+      "xml_validation_id": null, "table_parameter_id": null,
+      "test_cases": [{"scenario": "Bloqueo aplicado exitosamente", "expected": "Notificación generada"}, {"scenario": "Sin bloqueo", "expected": "Sin notificación"}]
+    },
+    {
+      "id": "RN-016",
+      "name": "Evaluación del nivel de riesgo AML del cliente para operación",
+      "description": "Las operaciones de clientes con nivel de riesgo AML cuatro muy alto requieren revisión manual antes de procesarse en el sistema de cuentas",
+      "condition": {"expression": "NIVEL-RIESGO-AML = 4", "input_fields": ["NIVEL-RIESGO-AML"]},
+      "action": {
+        "description": "Suspender la operación y derivar a la cola de revisión manual del área de cumplimiento con prioridad alta",
+        "output_fields": [], "error_code": "CUE-016", "error_message": "Operación retenida por nivel de riesgo AML muy alto"
+      },
+      "priority": 16, "input_data": ["NRO-CLIENTE", "NIVEL-RIESGO-AML"], "parameters": {},
+      "regulation_id": "FATF-R16", "program_id": "PGM-008", "paragraph": "EVALUAR-RIESGO-AML-CLIENTE",
+      "xml_validation_id": null, "table_parameter_id": null,
+      "test_cases": [{"scenario": "Cliente con riesgo AML nivel 2", "expected": "Operación procesada"}, {"scenario": "Cliente con riesgo AML nivel 4", "expected": "Operación retenida para revisión"}]
+    }
+  ],
+  "external_dependencies": [
+    {"name": "ALTAUDIT", "dep_type": "PROGRAM", "description": "Módulo de auditoría Altamira"},
+    {"name": "ALTCRYPT", "dep_type": "PROGRAM", "description": "Módulo de encriptación Altamira"},
+    {"name": "ALTSECUR", "dep_type": "PROGRAM", "description": "Módulo de seguridad Altamira"},
+    {"name": "SORT", "dep_type": "PROGRAM", "description": "IBM DFSORT para ordenamiento"}
+  ],
+  "counts": {
+    "num_systems": 2,
+    "programs_per_system": [4, 4],
+    "copybooks_per_system": [3, 2],
+    "num_tables": 8,
+    "num_jobs": 3,
+    "num_procs": 1,
+    "num_bms_maps": 2,
+    "num_online_flows": 2,
+    "num_batch_flows": 3,
+    "num_rules": 16
+  },
+  "metric_targets": {
+    "loc_by_program": [5200, 3100, 3600, 2400, 6800, 4500, 3200, 2100],
+    "cyclomatic_by_program": [18, 12, 14, 9, 24, 16, 11, 8],
+    "coupling_by_program": [28, 16, 18, 12, 35, 22, 15, 10]
+  },
+  "catalog_hashes": {},
+  "blueprint_hash": "",
+  "created_at": "2026-06-25T00:00:00+00:00"
+}

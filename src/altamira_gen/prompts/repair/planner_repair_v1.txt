@@ -1,0 +1,20 @@
+Corrige exclusivamente los problemas de validación detectados en el blueprint semántico de Altamira.
+
+PROBLEMAS DETECTADOS:
+{{ issues_json }}
+
+BLUEPRINT CON ERRORES:
+{{ current_response_json }}
+
+IDENTIFICADORES VÁLIDOS (usa solo estos):
+{{ logical_ids_summary }}
+
+REGULACIONES VÁLIDAS (usa solo estas o null):
+{{ regulations_json }}
+
+INSTRUCCIONES:
+1. Resuelve ÚNICAMENTE los problemas listados.
+2. Mantén todos los IDs, cantidades y estructura sin cambios.
+3. No cambies el alcance funcional ni inventes nuevos IDs o regulaciones.
+4. Las descripciones de reglas deben ser concretas (mínimo 20 caracteres, sin frases vagas).
+5. Devuelve EXCLUSIVAMENTE el JSON corregido en el mismo formato, sin texto adicional.

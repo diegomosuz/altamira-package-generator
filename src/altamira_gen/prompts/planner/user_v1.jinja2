@@ -1,0 +1,115 @@
+Diseña el blueprint funcional de un paquete sintético Altamira.
+
+## UNIDAD FUNCIONAL
+- Nombre: {{ unit_name }}
+- Código de módulo (no modificar): {{ module_code }}
+- Complejidad: {{ complexity }}
+
+## CANTIDADES EXACTAS (no modificar en la respuesta)
+- Sistemas: {{ num_systems }}
+- Programas totales: {{ total_programs }}
+- Reglas de negocio: {{ num_rules }}
+- Tablas DB2: {{ num_tables }}
+- Jobs JCL: {{ num_jobs }}
+- Procs JCL: {{ num_procs }}
+- Mapas BMS: {{ num_bms_maps }}
+- Flujos batch: {{ num_batch_flows }}
+- Flujos online: {{ num_online_flows }}
+
+## IDENTIFICADORES LÓGICOS PREASIGNADOS
+Usa EXCLUSIVAMENTE estos IDs. No inventes ni omitas ninguno.
+
+### Sistemas y programas asignados
+{% for sys_id, prog_ids in systems_with_programs %}
+- {{ sys_id }}: {{ prog_ids | join(', ') }}
+{% endfor %}
+
+### Reglas de negocio
+{{ rule_ids | join(', ') }}
+
+### Tablas
+{{ table_ids | join(', ') }}
+
+### Jobs
+{{ job_ids | join(', ') }}
+{% if proc_ids %}
+
+### Procs
+{{ proc_ids | join(', ') }}
+{% endif %}
+{% if bms_ids %}
+
+### Mapas BMS
+{{ bms_ids | join(', ') }}
+{% endif %}
+{% if batch_flow_ids %}
+
+### Flujos batch
+{{ batch_flow_ids | join(', ') }}
+{% endif %}
+{% if online_flow_ids %}
+
+### Flujos online
+{{ online_flow_ids | join(', ') }}
+{% endif %}
+
+## REGULACIONES PERMITIDAS (usa solo estas o null)
+{% for reg in regulations %}
+- {{ reg.id }}: {{ reg.title }}
+{% endfor %}
+
+## PROGRAMAS EXTERNOS PERMITIDOS EN calls_external
+{% for ext in external_programs %}
+- {{ ext }}
+{% endfor %}
+
+## PERFIL DE COMPLEJIDAD
+- LOC por programa: {{ loc_range.min }}–{{ loc_range.max }}
+- Ciclomática por programa: {{ cyclomatic_range.min }}–{{ cyclomatic_range.max }}
+- Acoplamiento por programa: {{ coupling_range.min }}–{{ coupling_range.max }}
+
+## SCHEMA REQUERIDO
+Devuelve EXCLUSIVAMENTE el siguiente JSON sin texto adicional:
+
+{
+  "systems": [{"id": "SYS-NNN", "functional_name": "...", "purpose": "..."}],
+  "programs": [
+    {
+      "id": "PGM-NNN", "program_type": "BATCH|ONLINE|SUBROUTINE",
+      "functional_name": "...", "purpose": "...",
+      "table_ids": ["TAB-NNN"], "calls_external": ["SORT"], "rule_ids": ["RN-NNN"]
+    }
+  ],
+  "rules": [
+    {
+      "id": "RN-NNN", "program_id": "PGM-NNN", "paragraph": "NOMBRE-PARRAFO",
+      "name": "...", "description": "...",
+      "condition_expression": "...", "condition_input_fields": ["CAMPO"],
+      "action_description": "...", "action_error_code": "COD-NNN",
+      "action_error_message": "...", "regulation_id": "ID o null",
+      "requires_table_parameter": false, "requires_xml_validation": false,
+      "test_cases": [{"scenario": "...", "expected": "..."}]
+    }
+  ],
+  "tables": [
+    {
+      "id": "TAB-NNN", "description": "...",
+      "columns": [
+        {"name": "COL", "db2_type": "INTEGER", "nullable": false, "primary_key": true, "description": "..."}
+      ],
+      "primary_keys": ["COL"]
+    }
+  ],
+  "batch_flows": [
+    {
+      "id": "BFL-NNN", "name": "...", "description": "...",
+      "job_id": "JOB-NNN", "step_program_ids": ["PGM-NNN"], "frequency": "DAILY"
+    }
+  ],
+  "online_flows": [
+    {
+      "id": "OFL-NNN", "name": "...", "description": "...",
+      "dialog_program_id": "PGM-NNN", "bms_map_id": "BMS-NNN o null"
+    }
+  ]
+}

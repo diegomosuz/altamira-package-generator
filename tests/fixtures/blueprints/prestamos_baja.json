@@ -1,0 +1,466 @@
+{
+  "id": "bp-prestamos-baja-001",
+  "run_id": "run-prestamos-baja-001",
+  "complexity": "BAJA",
+  "unit_name": "Préstamos",
+  "module_code": "PRE",
+  "systems": [
+    {
+      "id": "SYS-001",
+      "physical_name": "PRES01",
+      "description": "Sistema de gestión de préstamos personales y comerciales",
+      "programs": [
+        {
+          "id": "PGM-001",
+          "physical_name": "PREP001",
+          "program_type": "BATCH",
+          "description": "Procesamiento diario de liquidación y cobro de cuotas de préstamos",
+          "target_loc": 2800,
+          "target_cyclomatic": 10,
+          "target_coupling": 14,
+          "copybook_ids": ["CPB-001", "CPB-002"],
+          "table_ids": ["TAB-001", "TAB-002"],
+          "calls_internal": [],
+          "calls_external": ["SORT", "ALTAUDIT"],
+          "rule_ids": ["RN-001", "RN-002", "RN-003", "RN-004"]
+        },
+        {
+          "id": "PGM-002",
+          "physical_name": "PREP002",
+          "program_type": "BATCH",
+          "description": "Generación mensual de extractos de cuenta de préstamos activos",
+          "target_loc": 1900,
+          "target_cyclomatic": 7,
+          "target_coupling": 9,
+          "copybook_ids": ["CPB-001"],
+          "table_ids": ["TAB-001", "TAB-003"],
+          "calls_internal": [],
+          "calls_external": ["ALTAUDIT"],
+          "rule_ids": ["RN-005", "RN-006"]
+        },
+        {
+          "id": "PGM-003",
+          "physical_name": "PREP003",
+          "program_type": "SUBROUTINE",
+          "description": "Subrutina de validación de capacidad crediticia del cliente",
+          "target_loc": 1400,
+          "target_cyclomatic": 6,
+          "target_coupling": 7,
+          "copybook_ids": ["CPB-002"],
+          "table_ids": ["TAB-004"],
+          "calls_internal": [],
+          "calls_external": [],
+          "rule_ids": ["RN-007", "RN-008", "RN-009", "RN-010"]
+        }
+      ],
+      "copybooks": [
+        {
+          "id": "CPB-001",
+          "physical_name": "PREC001",
+          "description": "Área de trabajo compartida del sistema de préstamos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-002",
+          "physical_name": "PREC002",
+          "description": "Layout de registro de cabecera de préstamo",
+          "copybook_type": "WORKING_STORAGE"
+        }
+      ],
+      "tables": [
+        {
+          "id": "TAB-001",
+          "physical_name": "PRET001",
+          "schema_name": "DBOALT",
+          "description": "Cabecera del préstamo con datos maestros de la operación",
+          "columns": [
+            {"name": "ID_PRESTAMO", "db2_type": "INTEGER", "length": null, "precision": null, "scale": null, "nullable": false, "primary_key": true, "description": "Identificador único del préstamo"},
+            {"name": "NRO_CLIENTE", "db2_type": "INTEGER", "length": null, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Número de cliente bancario"},
+            {"name": "IMPORTE_ORIGINAL", "db2_type": "DECIMAL", "length": 15, "precision": null, "scale": 2, "nullable": false, "primary_key": false, "description": "Importe original del préstamo"},
+            {"name": "TASA_NOMINAL_ANUAL", "db2_type": "DECIMAL", "length": 7, "precision": null, "scale": 4, "nullable": false, "primary_key": false, "description": "Tasa de interés nominal anual"},
+            {"name": "CANT_CUOTAS", "db2_type": "SMALLINT", "length": null, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Cantidad total de cuotas pactadas"},
+            {"name": "FEC_OTORGAMIENTO", "db2_type": "DATE", "length": null, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Fecha de otorgamiento del préstamo"},
+            {"name": "COD_ESTADO", "db2_type": "CHAR", "length": 2, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Estado: AC activo VI vencido CA cancelado"}
+          ],
+          "primary_keys": ["ID_PRESTAMO"],
+          "indexes": []
+        },
+        {
+          "id": "TAB-002",
+          "physical_name": "PRET002",
+          "schema_name": "DBOALT",
+          "description": "Detalle de cuotas del préstamo con importes y fechas",
+          "columns": [
+            {"name": "ID_PRESTAMO", "db2_type": "INTEGER", "length": null, "precision": null, "scale": null, "nullable": false, "primary_key": true, "description": "Referencia al préstamo"},
+            {"name": "NRO_CUOTA", "db2_type": "SMALLINT", "length": null, "precision": null, "scale": null, "nullable": false, "primary_key": true, "description": "Número secuencial de la cuota"},
+            {"name": "FEC_VENCIMIENTO", "db2_type": "DATE", "length": null, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Fecha de vencimiento de la cuota"},
+            {"name": "IMP_CAPITAL", "db2_type": "DECIMAL", "length": 15, "precision": null, "scale": 2, "nullable": false, "primary_key": false, "description": "Importe de capital de la cuota"},
+            {"name": "IMP_INTERES", "db2_type": "DECIMAL", "length": 15, "precision": null, "scale": 2, "nullable": false, "primary_key": false, "description": "Importe de interés de la cuota"},
+            {"name": "COD_ESTADO_CUOTA", "db2_type": "CHAR", "length": 1, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Estado: P pendiente C cobrada V vencida"}
+          ],
+          "primary_keys": ["ID_PRESTAMO", "NRO_CUOTA"],
+          "indexes": []
+        },
+        {
+          "id": "TAB-003",
+          "physical_name": "PRET003",
+          "schema_name": "DBOALT",
+          "description": "Movimientos de cobro y pago de cuotas de préstamos",
+          "columns": [
+            {"name": "ID_MOVIMIENTO", "db2_type": "INTEGER", "length": null, "precision": null, "scale": null, "nullable": false, "primary_key": true, "description": "Identificador único del movimiento"},
+            {"name": "ID_PRESTAMO", "db2_type": "INTEGER", "length": null, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Referencia al préstamo"},
+            {"name": "FEC_MOVIMIENTO", "db2_type": "DATE", "length": null, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Fecha del movimiento"},
+            {"name": "IMP_COBRADO", "db2_type": "DECIMAL", "length": 15, "precision": null, "scale": 2, "nullable": false, "primary_key": false, "description": "Importe cobrado en el movimiento"},
+            {"name": "COD_CANAL", "db2_type": "CHAR", "length": 3, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Canal de cobro: VEN ventanilla DEB débito AUT automático"}
+          ],
+          "primary_keys": ["ID_MOVIMIENTO"],
+          "indexes": []
+        },
+        {
+          "id": "TAB-004",
+          "physical_name": "PRET004",
+          "schema_name": "DBOALT",
+          "description": "Tabla paramétrica de límites y configuración del sistema de préstamos",
+          "columns": [
+            {"name": "COD_PARAMETRO", "db2_type": "CHAR", "length": 10, "precision": null, "scale": null, "nullable": false, "primary_key": true, "description": "Código identificador del parámetro"},
+            {"name": "VALOR_PARAMETRO", "db2_type": "VARCHAR", "length": 100, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Valor actual del parámetro"},
+            {"name": "DESCRIPCION", "db2_type": "VARCHAR", "length": 200, "precision": null, "scale": null, "nullable": true, "primary_key": false, "description": "Descripción del parámetro"}
+          ],
+          "primary_keys": ["COD_PARAMETRO"],
+          "indexes": []
+        }
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "id": "JOB-001",
+      "physical_name": "PREJ001",
+      "description": "Job de liquidación y cobro diario de cuotas de préstamos",
+      "step_program_ids": ["PGM-001"]
+    },
+    {
+      "id": "JOB-002",
+      "physical_name": "PREJ002",
+      "description": "Job mensual de generación de extractos de préstamos",
+      "step_program_ids": ["PGM-002"]
+    }
+  ],
+  "procs": [],
+  "bms_maps": [],
+  "batch_flows": [
+    {
+      "id": "BFL-001",
+      "name": "Liquidación diaria de cuotas de préstamos",
+      "description": "Procesa el cobro y actualización de estado de cuotas vencidas",
+      "job_id": "JOB-001",
+      "step_program_ids": ["PGM-001"],
+      "frequency": "DAILY"
+    },
+    {
+      "id": "BFL-002",
+      "name": "Generación mensual de extractos",
+      "description": "Produce extractos informativos para cada préstamo activo del mes",
+      "job_id": "JOB-002",
+      "step_program_ids": ["PGM-002"],
+      "frequency": "MONTHLY"
+    }
+  ],
+  "online_flows": [],
+  "rules": [
+    {
+      "id": "RN-001",
+      "name": "Validación de importe máximo de préstamo",
+      "description": "El importe solicitado no puede exceder el límite máximo permitido para la categoría del cliente según tabla paramétrica",
+      "condition": {
+        "expression": "IMPORTE-SOLICITADO > LIMITE-MAX-CATEGORIA",
+        "input_fields": ["IMPORTE-SOLICITADO", "LIMITE-MAX-CATEGORIA"]
+      },
+      "action": {
+        "description": "Rechazar la solicitud e informar el código de error PRE-001 al sistema llamador",
+        "output_fields": [],
+        "error_code": "PRE-001",
+        "error_message": "El importe supera el límite máximo permitido para la categoría"
+      },
+      "priority": 1,
+      "input_data": ["IMPORTE-SOLICITADO", "CATEGORIA-CLIENTE"],
+      "parameters": {"LIMITE_DEFAULT": "500000"},
+      "regulation_id": "LEY-AR-25065",
+      "program_id": "PGM-001",
+      "paragraph": "VALIDAR-IMPORTE-MAX",
+      "xml_validation_id": null,
+      "table_parameter_id": "PARM-RN-001",
+      "test_cases": [
+        {"scenario": "Importe dentro del límite", "expected": "Solicitud aprobada"},
+        {"scenario": "Importe supera límite de categoría A", "expected": "Rechazado PRE-001"}
+      ]
+    },
+    {
+      "id": "RN-002",
+      "name": "Validación de tasa de interés dentro del rango regulatorio",
+      "description": "La tasa de interés nominal anual no puede superar el tope máximo establecido por el Banco Central según normativa vigente",
+      "condition": {
+        "expression": "TASA-NOMINAL-ANUAL > TOPE-MAXIMO-BCRA",
+        "input_fields": ["TASA-NOMINAL-ANUAL", "TOPE-MAXIMO-BCRA"]
+      },
+      "action": {
+        "description": "Rechazar operación y generar alerta regulatoria con código PRE-002",
+        "output_fields": [],
+        "error_code": "PRE-002",
+        "error_message": "La tasa supera el tope regulatorio máximo vigente"
+      },
+      "priority": 2,
+      "input_data": ["TASA-NOMINAL-ANUAL"],
+      "parameters": {},
+      "regulation_id": "LEY-AR-25065",
+      "program_id": "PGM-001",
+      "paragraph": "VALIDAR-TASA-BCRA",
+      "xml_validation_id": null,
+      "table_parameter_id": null,
+      "test_cases": [
+        {"scenario": "Tasa dentro del tope regulatorio", "expected": "Aprobado"},
+        {"scenario": "Tasa supera tope BCRA", "expected": "Rechazado PRE-002"}
+      ]
+    },
+    {
+      "id": "RN-003",
+      "name": "Verificación de cuota no vencida antes del cobro",
+      "description": "Una cuota solo puede ser cobrada si su fecha de vencimiento es igual o anterior a la fecha de proceso del sistema",
+      "condition": {
+        "expression": "FEC-VENCIMIENTO > FECHA-PROCESO",
+        "input_fields": ["FEC-VENCIMIENTO", "FECHA-PROCESO"]
+      },
+      "action": {
+        "description": "Omitir la cuota del proceso de cobro del día sin generar error",
+        "output_fields": [],
+        "error_code": null,
+        "error_message": null
+      },
+      "priority": 3,
+      "input_data": ["FEC-VENCIMIENTO", "FECHA-PROCESO"],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-001",
+      "paragraph": "FILTRAR-CUOTAS-VIGENTES",
+      "xml_validation_id": null,
+      "table_parameter_id": null,
+      "test_cases": [
+        {"scenario": "Cuota con vencimiento igual a hoy", "expected": "Incluida en cobro"},
+        {"scenario": "Cuota con vencimiento futuro", "expected": "Omitida del proceso"}
+      ]
+    },
+    {
+      "id": "RN-004",
+      "name": "Actualización de estado de cuota a cobrada",
+      "description": "Cuando el cobro de una cuota se acredita correctamente el estado debe actualizarse a cobrada en el mismo proceso",
+      "condition": {
+        "expression": "IMP-COBRADO >= IMP-CAPITAL + IMP-INTERES",
+        "input_fields": ["IMP-COBRADO", "IMP-CAPITAL", "IMP-INTERES"]
+      },
+      "action": {
+        "description": "Actualizar COD-ESTADO-CUOTA a C y registrar movimiento de cobro en PRET003",
+        "output_fields": ["COD-ESTADO-CUOTA"],
+        "error_code": null,
+        "error_message": null
+      },
+      "priority": 4,
+      "input_data": ["IMP-COBRADO", "IMP-CAPITAL", "IMP-INTERES"],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-001",
+      "paragraph": "REGISTRAR-COBRO-CUOTA",
+      "xml_validation_id": null,
+      "table_parameter_id": null,
+      "test_cases": [
+        {"scenario": "Cobro total de capital e interés", "expected": "Estado actualizado a C"},
+        {"scenario": "Cobro parcial", "expected": "Estado permanece en P"}
+      ]
+    },
+    {
+      "id": "RN-005",
+      "name": "Validación de préstamo activo para generación de extracto",
+      "description": "Solo los préstamos con estado AC activo deben incluirse en la generación del extracto mensual",
+      "condition": {
+        "expression": "COD-ESTADO NOT = 'AC'",
+        "input_fields": ["COD-ESTADO"]
+      },
+      "action": {
+        "description": "Excluir el préstamo del lote de extractos sin error ni registro de auditoría",
+        "output_fields": [],
+        "error_code": null,
+        "error_message": null
+      },
+      "priority": 5,
+      "input_data": ["COD-ESTADO"],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-002",
+      "paragraph": "FILTRAR-PRESTAMOS-ACTIVOS",
+      "xml_validation_id": null,
+      "table_parameter_id": null,
+      "test_cases": [
+        {"scenario": "Préstamo activo AC", "expected": "Incluido en extracto"},
+        {"scenario": "Préstamo cancelado CA", "expected": "Excluido del extracto"}
+      ]
+    },
+    {
+      "id": "RN-006",
+      "name": "Cálculo del saldo capital pendiente en extracto",
+      "description": "El saldo de capital pendiente del extracto se calcula sumando el capital de todas las cuotas en estado P pendiente",
+      "condition": {
+        "expression": "COD-ESTADO-CUOTA = 'P'",
+        "input_fields": ["COD-ESTADO-CUOTA", "IMP-CAPITAL"]
+      },
+      "action": {
+        "description": "Acumular IMP-CAPITAL al saldo pendiente total del préstamo para el extracto",
+        "output_fields": ["SALDO-CAPITAL-PENDIENTE"],
+        "error_code": null,
+        "error_message": null
+      },
+      "priority": 6,
+      "input_data": ["COD-ESTADO-CUOTA", "IMP-CAPITAL"],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-002",
+      "paragraph": "CALCULAR-SALDO-PENDIENTE",
+      "xml_validation_id": null,
+      "table_parameter_id": null,
+      "test_cases": [
+        {"scenario": "Cuota pendiente", "expected": "Capital acumulado en saldo"},
+        {"scenario": "Cuota cobrada", "expected": "Capital no acumulado"}
+      ]
+    },
+    {
+      "id": "RN-007",
+      "name": "Validación de relación cuota-ingreso para aprobación crediticia",
+      "description": "La cuota mensual calculada no puede superar el treinta por ciento del ingreso mensual declarado por el cliente",
+      "condition": {
+        "expression": "CUOTA-MENSUAL > INGRESO-MENSUAL * 0.30",
+        "input_fields": ["CUOTA-MENSUAL", "INGRESO-MENSUAL"]
+      },
+      "action": {
+        "description": "Rechazar la evaluación crediticia con código PRE-007 por exceso de relación cuota-ingreso",
+        "output_fields": [],
+        "error_code": "PRE-007",
+        "error_message": "La cuota supera el 30% del ingreso mensual declarado"
+      },
+      "priority": 7,
+      "input_data": ["CUOTA-MENSUAL", "INGRESO-MENSUAL"],
+      "parameters": {"PORCENTAJE_MAXIMO": "0.30"},
+      "regulation_id": null,
+      "program_id": "PGM-003",
+      "paragraph": "VALIDAR-RELACION-CUOTA-ING",
+      "xml_validation_id": null,
+      "table_parameter_id": "PARM-RN-007",
+      "test_cases": [
+        {"scenario": "Cuota igual al 25% del ingreso", "expected": "Aprobado"},
+        {"scenario": "Cuota igual al 35% del ingreso", "expected": "Rechazado PRE-007"}
+      ]
+    },
+    {
+      "id": "RN-008",
+      "name": "Verificación de ausencia de préstamos vencidos previos",
+      "description": "Un cliente no puede recibir un nuevo préstamo si tiene al menos una cuota en estado V vencida en cualquier operación anterior",
+      "condition": {
+        "expression": "CANT-CUOTAS-VENCIDAS > 0",
+        "input_fields": ["CANT-CUOTAS-VENCIDAS"]
+      },
+      "action": {
+        "description": "Rechazar la evaluación crediticia con código PRE-008 por antecedente de mora",
+        "output_fields": [],
+        "error_code": "PRE-008",
+        "error_message": "El cliente registra cuotas vencidas en operaciones anteriores"
+      },
+      "priority": 8,
+      "input_data": ["NRO-CLIENTE"],
+      "parameters": {},
+      "regulation_id": "BCBS-189",
+      "program_id": "PGM-003",
+      "paragraph": "VERIFICAR-ANTECEDENTES-MORA",
+      "xml_validation_id": "XML-RN-008",
+      "table_parameter_id": null,
+      "test_cases": [
+        {"scenario": "Cliente sin mora histórica", "expected": "Evaluación continúa"},
+        {"scenario": "Cliente con una cuota vencida", "expected": "Rechazado PRE-008"}
+      ]
+    },
+    {
+      "id": "RN-009",
+      "name": "Validación de plazo máximo del préstamo según producto",
+      "description": "La cantidad de cuotas solicitadas no puede superar el plazo máximo establecido en la tabla paramétrica para el tipo de producto de préstamo",
+      "condition": {
+        "expression": "CANT-CUOTAS-SOLICITADAS > PLAZO-MAXIMO-PRODUCTO",
+        "input_fields": ["CANT-CUOTAS-SOLICITADAS", "PLAZO-MAXIMO-PRODUCTO"]
+      },
+      "action": {
+        "description": "Rechazar la solicitud con código PRE-009 e indicar el plazo máximo permitido",
+        "output_fields": [],
+        "error_code": "PRE-009",
+        "error_message": "El plazo solicitado excede el máximo permitido para el producto"
+      },
+      "priority": 9,
+      "input_data": ["CANT-CUOTAS-SOLICITADAS", "COD-PRODUCTO"],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-003",
+      "paragraph": "VALIDAR-PLAZO-MAXIMO",
+      "xml_validation_id": null,
+      "table_parameter_id": "PARM-RN-009",
+      "test_cases": [
+        {"scenario": "Plazo de 24 cuotas para producto con máximo 36", "expected": "Aprobado"},
+        {"scenario": "Plazo de 60 cuotas para producto con máximo 48", "expected": "Rechazado PRE-009"}
+      ]
+    },
+    {
+      "id": "RN-010",
+      "name": "Límite de operaciones de préstamo simultáneas por cliente",
+      "description": "Un cliente no puede tener más de tres préstamos personales activos en forma simultánea según política interna del banco",
+      "condition": {
+        "expression": "CANT-PRESTAMOS-ACTIVOS >= 3",
+        "input_fields": ["CANT-PRESTAMOS-ACTIVOS"]
+      },
+      "action": {
+        "description": "Rechazar la nueva solicitud con código PRE-010 por límite de operaciones alcanzado",
+        "output_fields": [],
+        "error_code": "PRE-010",
+        "error_message": "El cliente alcanzó el límite máximo de préstamos activos simultáneos"
+      },
+      "priority": 10,
+      "input_data": ["NRO-CLIENTE"],
+      "parameters": {"MAX_PRESTAMOS": "3"},
+      "regulation_id": null,
+      "program_id": "PGM-003",
+      "paragraph": "VALIDAR-LIMITE-PRESTAMOS",
+      "xml_validation_id": null,
+      "table_parameter_id": "PARM-RN-010",
+      "test_cases": [
+        {"scenario": "Cliente con 2 préstamos activos", "expected": "Solicitud admitida"},
+        {"scenario": "Cliente con 3 préstamos activos", "expected": "Rechazado PRE-010"}
+      ]
+    }
+  ],
+  "external_dependencies": [
+    {"name": "ALTAUDIT", "dep_type": "PROGRAM", "description": "Módulo de auditoría Altamira"},
+    {"name": "SORT", "dep_type": "PROGRAM", "description": "IBM DFSORT para ordenamiento"}
+  ],
+  "counts": {
+    "num_systems": 1,
+    "programs_per_system": [3],
+    "copybooks_per_system": [2],
+    "num_tables": 4,
+    "num_jobs": 2,
+    "num_procs": 0,
+    "num_bms_maps": 0,
+    "num_online_flows": 0,
+    "num_batch_flows": 2,
+    "num_rules": 10
+  },
+  "metric_targets": {
+    "loc_by_program": [2800, 1900, 1400],
+    "cyclomatic_by_program": [10, 7, 6],
+    "coupling_by_program": [14, 9, 7]
+  },
+  "catalog_hashes": {},
+  "blueprint_hash": "",
+  "created_at": "2026-06-25T00:00:00+00:00"
+}

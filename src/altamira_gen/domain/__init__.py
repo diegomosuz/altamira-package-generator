@@ -29,8 +29,11 @@ from altamira_gen.domain.models import (
     GenerationResult,
     GenerationStatus,
     IntRange,
+    IssueSeverity,
     MetricTargets,
+    QuantityAllocation,
     RegulationRef,
+    ValidationIssue,
 )
 
 __all__ = [
@@ -50,6 +53,7 @@ __all__ = [
     "GenerationStatus",
     "IndexDefinition",
     "IntRange",
+    "IssueSeverity",
     "JobDefinition",
     "MetricTargets",
     "OnlineFlow",
@@ -57,9 +61,11 @@ __all__ = [
     "ProcDefinition",
     "ProgramBlueprint",
     "ProgramType",
+    "QuantityAllocation",
     "RegulationRef",
     "RuleAction",
     "RuleCondition",
     "SystemBlueprint",
     "TableDefinition",
+    "ValidationIssue",
 ]

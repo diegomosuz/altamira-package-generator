@@ -2,13 +2,49 @@
 
 from pathlib import Path
 from typing import Any
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 from typer.testing import CliRunner
 
 from altamira_gen.cli import app
+from altamira_gen.domain.blueprint import PackageBlueprint
+from altamira_gen.domain.models import ArtifactCounts, ComplexityLevel
 
 runner = CliRunner()
+
+# ---------------------------------------------------------------------------
+# Helper: blueprint falso mínimo para mockear FunctionalPlanner
+# ---------------------------------------------------------------------------
+
+_FAKE_COUNTS = ArtifactCounts(
+    num_systems=1,
+    programs_per_system=[2],
+    copybooks_per_system=[1],
+    num_tables=2,
+    num_jobs=1,
+    num_procs=0,
+    num_bms_maps=0,
+    num_online_flows=0,
+    num_batch_flows=1,
+    num_rules=3,
+)
+
+_FAKE_BLUEPRINT = PackageBlueprint(
+    id="bp-test-cli-001",
+    run_id="run-test-cli-001",
+    complexity=ComplexityLevel.BAJA,
+    unit_name="Préstamos",
+    module_code="PRE",
+    counts=_FAKE_COUNTS,
+)
+
+
+def _patch_planner(blueprint: PackageBlueprint = _FAKE_BLUEPRINT):
+    """Patch FunctionalPlanner en el módulo cli para evitar llamadas LLM."""
+    mock_planner = MagicMock()
+    mock_planner.create_blueprint.return_value = blueprint
+    mock_planner.load_blueprint_from_file.return_value = blueprint
+    return patch("altamira_gen.cli.FunctionalPlanner", return_value=mock_planner)
 
 
 # ---------------------------------------------------------------------------
@@ -27,7 +63,8 @@ def test_generate_requires_unit() -> None:
 
 
 def test_generate_baja_success() -> None:
-    result = runner.invoke(app, ["generate", "--complexity", "BAJA", "--unit", "Préstamos"])
+    with _patch_planner():
+        result = runner.invoke(app, ["generate", "--complexity", "BAJA", "--unit", "Préstamos"])
     assert result.exit_code == 0
     assert "Generación iniciada" in result.output
     assert "BAJA" in result.output
@@ -36,17 +73,24 @@ def test_generate_baja_success() -> None:
 
 def test_generate_all_complexity_levels() -> None:
     for level in ["BAJA", "MEDIA", "ALTA", "MUY_ALTA"]:
-        result = runner.invoke(
-            app, ["generate", "--complexity", level, "--unit", "Cuentas"]
+        bp = PackageBlueprint(
+            id="bp-test", run_id="run-test",
+            complexity=ComplexityLevel(level), unit_name="Cuentas", module_code="CUE",
+            counts=_FAKE_COUNTS,
         )
+        with _patch_planner(bp):
+            result = runner.invoke(
+                app, ["generate", "--complexity", level, "--unit", "Cuentas"]
+            )
         assert result.exit_code == 0, f"Falló para complejidad {level}: {result.output}"
         assert level in result.output
 
 
 def test_generate_with_seed() -> None:
-    result = runner.invoke(
-        app, ["generate", "--complexity", "MEDIA", "--unit", "Cajas", "--seed", "42"]
-    )
+    with _patch_planner():
+        result = runner.invoke(
+            app, ["generate", "--complexity", "MEDIA", "--unit", "Cajas", "--seed", "42"]
+        )
     assert result.exit_code == 0
     assert "seed=42" in result.output
 
@@ -59,37 +103,42 @@ def test_generate_invalid_complexity() -> None:
 
 
 def test_generate_with_module_code() -> None:
-    result = runner.invoke(
-        app,
-        ["generate", "--complexity", "BAJA", "--unit", "Préstamos", "--module-code", "PRE"],
-    )
+    with _patch_planner():
+        result = runner.invoke(
+            app,
+            ["generate", "--complexity", "BAJA", "--unit", "Préstamos", "--module-code", "PRE"],
+        )
     assert result.exit_code == 0
     assert "PRE" in result.output
 
 
 def test_generate_with_blueprint_file(tmp_path: Path) -> None:
-    bp = tmp_path / "blueprint.json"
-    bp.write_text("{}")
-    result = runner.invoke(
-        app,
-        [
-            "generate",
-            "--complexity",
-            "BAJA",
-            "--unit",
-            "Préstamos",
-            "--blueprint-file",
-            str(bp),
-        ],
+    # Usa el fixture real para que PackageBlueprint.model_validate_json no falle
+    fixture = (
+        Path(__file__).parents[1] / "fixtures" / "blueprints" / "prestamos_baja.json"
     )
+    with _patch_planner():
+        result = runner.invoke(
+            app,
+            [
+                "generate",
+                "--complexity",
+                "BAJA",
+                "--unit",
+                "Préstamos",
+                "--blueprint-file",
+                str(fixture),
+            ],
+        )
     assert result.exit_code == 0
     assert "blueprint" in result.output.lower()
 
 
 def test_generate_does_not_expose_seed_as_key() -> None:
-    result = runner.invoke(
-        app, ["generate", "--complexity", "BAJA", "--unit", "Test", "--seed", "99999"]
-    )
+    with _patch_planner():
+        result = runner.invoke(
+            app, ["generate", "--complexity", "BAJA", "--unit", "Test", "--seed", "99999"]
+        )
     assert result.exit_code == 0
     assert "sk-" not in result.output
 
