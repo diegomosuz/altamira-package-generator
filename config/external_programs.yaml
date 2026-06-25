@@ -1,0 +1,67 @@
+# Catálogo de programas externos que pueden referenciarse en sentencias CALL
+# Solo estos nombres son válidos en calls_external de ProgramBlueprint.
+# type: UTILITY | CICS | DB2 | SORT | MQ | VSAM | CUSTOM
+programs:
+  - name: SORT
+    type: UTILITY
+    description: IBM DFSORT — ordenamiento de datasets secuenciales
+
+  - name: IDCAMS
+    type: UTILITY
+    description: Access Method Services — gestión de datasets VSAM y catálogos
+
+  - name: IEBGENER
+    type: UTILITY
+    description: Genera copias de datasets secuenciales
+
+  - name: IEBCOPY
+    type: UTILITY
+    description: Copia y comprime bibliotecas particionadas (PDS/PDSE)
+
+  - name: IKJEFT01
+    type: UTILITY
+    description: TSO batch executor — ejecuta comandos TSO en batch
+
+  - name: DFHCOMMAREA
+    type: CICS
+    description: Área de comunicación CICS para transacciones online
+
+  - name: DFHEIBLK
+    type: CICS
+    description: Bloque de información EIB de CICS
+
+  - name: DSNTIAR
+    type: DB2
+    description: Rutina IBM DB2 para formatear mensajes de error SQL
+
+  - name: DSNHADDR
+    type: DB2
+    description: Rutina DB2 para obtener dirección de SQLCA
+
+  - name: CSQBSTOP
+    type: MQ
+    description: IBM MQ — finalización de conexión desde batch
+
+  - name: CSQBPUT1
+    type: MQ
+    description: IBM MQ — escritura de mensaje en cola desde batch
+
+  - name: CSQBGET1
+    type: MQ
+    description: IBM MQ — lectura de mensaje de cola desde batch
+
+  - name: ALTGENER
+    type: CUSTOM
+    description: Generador de secuencias Altamira — asignación de números internos
+
+  - name: ALTAUDIT
+    type: CUSTOM
+    description: Módulo de auditoría Altamira — registro de eventos de negocio
+
+  - name: ALTCRYPT
+    type: CUSTOM
+    description: Módulo de encriptación Altamira — cifrado de datos sensibles
+
+  - name: ALTSECUR
+    type: CUSTOM
+    description: Módulo de seguridad Altamira — validación de permisos de operación

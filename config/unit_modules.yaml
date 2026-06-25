@@ -1,0 +1,83 @@
+# Catálogo de unidades funcionales bancarias
+# module_code: exactamente 3 caracteres [A-Z0-9], único por unidad.
+# Usado para construir nombres físicos de artefactos (programas, copybooks, tablas, jobs).
+units:
+  - name: Préstamos
+    module_code: PRE
+    description: Gestión de préstamos personales, líneas de crédito y amortizaciones
+    domain: Banca Retail
+
+  - name: Cuentas
+    module_code: CUE
+    description: Administración de cuentas corrientes, cajas de ahorro y depósitos
+    domain: Banca Retail
+
+  - name: Cajas
+    module_code: CAJ
+    description: Operaciones de caja, efectivo, cobranzas y pagos en ventanilla
+    domain: Banca Retail
+
+  - name: Tarjetas
+    module_code: TAR
+    description: Tarjetas de crédito y débito, liquidación y gestión de consumos
+    domain: Banca Retail
+
+  - name: Inversiones
+    module_code: INV
+    description: Fondos comunes de inversión, plazos fijos y títulos valores
+    domain: Banca Privada
+
+  - name: Seguros
+    module_code: SEG
+    description: Seguros de vida, bienes y cobertura de créditos
+    domain: Banca Retail
+
+  - name: Pagos
+    module_code: PAG
+    description: Pagos de servicios, transferencias y débitos automáticos
+    domain: Medios de Pago
+
+  - name: Tesorería
+    module_code: TES
+    description: Gestión de liquidez, posición de caja y operaciones interbancarias
+    domain: Banca Mayorista
+
+  - name: Créditos
+    module_code: CRE
+    description: Análisis y otorgamiento de créditos corporativos y pymes
+    domain: Banca Corporativa
+
+  - name: Compliance
+    module_code: COM
+    description: Prevención de lavado de dinero, control de sanciones y reportes regulatorios
+    domain: Riesgo y Control
+
+  - name: Riesgos
+    module_code: RIE
+    description: Gestión de riesgo de crédito, mercado y operacional
+    domain: Riesgo y Control
+
+  - name: Operaciones
+    module_code: OPE
+    description: Back office, liquidación de operaciones y conciliación
+    domain: Operaciones
+
+  - name: Hipotecas
+    module_code: HIP
+    description: Préstamos hipotecarios, escrituración y gestión de garantías inmobiliarias
+    domain: Banca Retail
+
+  - name: Comercio Exterior
+    module_code: CEX
+    description: Cartas de crédito, garantías internacionales y operaciones de comercio exterior
+    domain: Banca Corporativa
+
+  - name: Recursos Humanos
+    module_code: RRH
+    description: Liquidación de sueldos, gestión de personal y beneficios
+    domain: Soporte Corporativo
+
+  - name: Contabilidad
+    module_code: CON
+    description: Contabilidad general, cierre contable e informes regulatorios financieros
+    domain: Finanzas

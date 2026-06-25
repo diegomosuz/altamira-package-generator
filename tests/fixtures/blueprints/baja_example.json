@@ -1,0 +1,251 @@
+{
+  "id": "bp-fixture-baja-001",
+  "run_id": "run-fixture-001",
+  "complexity": "BAJA",
+  "unit_name": "Préstamos",
+  "module_code": "PRE",
+  "systems": [
+    {
+      "id": "sys-001",
+      "physical_name": "PRES01",
+      "description": "Sistema de gestión de préstamos personales",
+      "programs": [
+        {
+          "id": "prog-001",
+          "physical_name": "PREP001",
+          "program_type": "BATCH",
+          "description": "Proceso principal de liquidación de préstamos",
+          "target_loc": 2500,
+          "target_cyclomatic": 8,
+          "target_coupling": 10,
+          "copybook_ids": ["cb-001", "cb-002"],
+          "table_ids": ["table-001", "table-002"],
+          "calls_internal": [],
+          "calls_external": ["SORT"],
+          "rule_ids": ["RN-001", "RN-002"]
+        },
+        {
+          "id": "prog-002",
+          "physical_name": "PREP002",
+          "program_type": "ONLINE",
+          "description": "Consulta online de saldo de préstamos",
+          "target_loc": 1200,
+          "target_cyclomatic": 4,
+          "target_coupling": 6,
+          "copybook_ids": ["cb-001"],
+          "table_ids": ["table-001"],
+          "calls_internal": [],
+          "calls_external": [],
+          "rule_ids": ["RN-003"]
+        }
+      ],
+      "copybooks": [
+        {
+          "id": "cb-001",
+          "physical_name": "PREC001",
+          "description": "Copybook de área de comunicación préstamos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "cb-002",
+          "physical_name": "PREC002",
+          "description": "Copybook de tablas de préstamos",
+          "copybook_type": "WORKING_STORAGE"
+        }
+      ],
+      "tables": [
+        {
+          "id": "table-001",
+          "physical_name": "PRET001",
+          "schema_name": "DBOALT",
+          "description": "Tabla de cabecera de préstamos",
+          "columns": [
+            {
+              "name": "ID_PRESTAMO",
+              "db2_type": "INTEGER",
+              "nullable": false,
+              "primary_key": true,
+              "description": "Identificador único del préstamo"
+            },
+            {
+              "name": "NRO_CLIENTE",
+              "db2_type": "INTEGER",
+              "nullable": false,
+              "primary_key": false,
+              "description": "Número de cliente"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 15,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe del préstamo"
+            },
+            {
+              "name": "FEC_OTORGAMIENTO",
+              "db2_type": "DATE",
+              "nullable": false,
+              "primary_key": false,
+              "description": "Fecha de otorgamiento"
+            }
+          ],
+          "primary_keys": ["ID_PRESTAMO"],
+          "indexes": []
+        },
+        {
+          "id": "table-002",
+          "physical_name": "PRET002",
+          "schema_name": "DBOALT",
+          "description": "Tabla de cuotas de préstamos",
+          "columns": [
+            {
+              "name": "ID_PRESTAMO",
+              "db2_type": "INTEGER",
+              "nullable": false,
+              "primary_key": true,
+              "description": "Identificador del préstamo"
+            },
+            {
+              "name": "NRO_CUOTA",
+              "db2_type": "SMALLINT",
+              "nullable": false,
+              "primary_key": true,
+              "description": "Número de cuota"
+            },
+            {
+              "name": "IMPORTE_CUOTA",
+              "db2_type": "DECIMAL",
+              "length": 12,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe de la cuota"
+            }
+          ],
+          "primary_keys": ["ID_PRESTAMO", "NRO_CUOTA"],
+          "indexes": []
+        }
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "id": "job-001",
+      "physical_name": "PREJ001",
+      "description": "Job de liquidación diaria de préstamos",
+      "step_program_ids": ["prog-001"]
+    }
+  ],
+  "procs": [],
+  "bms_maps": [],
+  "batch_flows": [
+    {
+      "id": "bf-001",
+      "name": "Liquidación diaria",
+      "description": "Flujo de liquidación diaria de cuotas",
+      "job_id": "job-001",
+      "step_program_ids": ["prog-001"],
+      "frequency": "DAILY"
+    }
+  ],
+  "online_flows": [],
+  "rules": [
+    {
+      "id": "RN-001",
+      "name": "Validación saldo disponible",
+      "description": "Verifica que el cliente tiene saldo disponible para otorgar el préstamo",
+      "condition": {
+        "expression": "SALDO-DISPONIBLE >= IMPORTE-SOLICITADO",
+        "input_fields": ["SALDO-DISPONIBLE", "IMPORTE-SOLICITADO"]
+      },
+      "action": {
+        "description": "Rechazar otorgamiento si saldo insuficiente",
+        "error_code": "PRE-001",
+        "error_message": "Saldo insuficiente para otorgar préstamo"
+      },
+      "priority": 1,
+      "input_data": ["SALDO-DISPONIBLE", "IMPORTE-SOLICITADO"],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "prog-001",
+      "paragraph": "VALIDAR-SALDO",
+      "xml_validation_id": null,
+      "table_parameter_id": null,
+      "test_cases": []
+    },
+    {
+      "id": "RN-002",
+      "name": "Límite máximo de préstamo",
+      "description": "El importe no puede superar el límite máximo configurado por categoría de cliente",
+      "condition": {
+        "expression": "IMPORTE-SOLICITADO <= LIMITE-MAXIMO",
+        "input_fields": ["IMPORTE-SOLICITADO", "LIMITE-MAXIMO"]
+      },
+      "action": {
+        "description": "Rechazar si supera límite",
+        "error_code": "PRE-002",
+        "error_message": "Importe supera límite máximo para esta categoría"
+      },
+      "priority": 2,
+      "input_data": ["IMPORTE-SOLICITADO", "CATEGORIA-CLIENTE"],
+      "parameters": {"LIMITE-DEFAULT": "500000"},
+      "regulation_id": null,
+      "program_id": "prog-001",
+      "paragraph": "VALIDAR-LIMITE",
+      "xml_validation_id": null,
+      "table_parameter_id": null,
+      "test_cases": []
+    },
+    {
+      "id": "RN-003",
+      "name": "Autorización consulta online",
+      "description": "Solo el titular o apoderado puede consultar el saldo del préstamo",
+      "condition": {
+        "expression": "COD-USUARIO = COD-TITULAR OR COD-USUARIO = COD-APODERADO",
+        "input_fields": ["COD-USUARIO", "COD-TITULAR", "COD-APODERADO"]
+      },
+      "action": {
+        "description": "Mostrar saldo si autorizado, rechazar si no",
+        "error_code": "PRE-010",
+        "error_message": "Usuario no autorizado para consultar este préstamo"
+      },
+      "priority": 1,
+      "input_data": ["COD-USUARIO", "ID-PRESTAMO"],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "prog-002",
+      "paragraph": "VALIDAR-AUTORIZACION",
+      "xml_validation_id": null,
+      "table_parameter_id": null,
+      "test_cases": []
+    }
+  ],
+  "external_dependencies": [
+    {
+      "name": "SORT",
+      "dep_type": "PROGRAM",
+      "description": "IBM DFSORT — ordenamiento de cuotas vencidas"
+    }
+  ],
+  "counts": {
+    "num_systems": 1,
+    "programs_per_system": [2],
+    "copybooks_per_system": [2],
+    "num_tables": 2,
+    "num_jobs": 1,
+    "num_procs": 0,
+    "num_bms_maps": 0,
+    "num_online_flows": 0,
+    "num_batch_flows": 1,
+    "num_rules": 3
+  },
+  "metric_targets": {
+    "loc_by_program": [2500, 1200],
+    "cyclomatic_by_program": [8, 4],
+    "coupling_by_program": [10, 6]
+  },
+  "catalog_hashes": {},
+  "blueprint_hash": ""
+}

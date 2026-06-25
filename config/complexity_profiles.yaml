@@ -1,0 +1,206 @@
+# Perfiles de complejidad canónicos — SPEC_DECISIONS.md §1
+# Todos los rangos son inclusivos. El QuantityAllocator elige valores dentro de cada rango.
+profiles:
+  BAJA:
+    level: BAJA
+    loc_system:
+      min: 2000
+      max: 14045
+    coupling_component:
+      min: 5
+      max: 51
+    package_score:
+      min: 1
+      max: 20
+    rules:
+      min: 8
+      max: 12
+    systems:
+      min: 1
+      max: 1
+    programs_per_system:
+      min: 2
+      max: 4
+    copybooks_per_system:
+      min: 2
+      max: 5
+    tables:
+      min: 2
+      max: 5
+    jobs:
+      min: 1
+      max: 2
+    procs:
+      min: 0
+      max: 1
+    bms_maps:
+      min: 0
+      max: 2
+    online_flows:
+      min: 0
+      max: 2
+    batch_flows:
+      min: 1
+      max: 2
+    loc_per_program:
+      min: 500
+      max: 4000
+    cyclomatic_per_program:
+      min: 2
+      max: 15
+    coupling_per_program:
+      min: 2
+      max: 20
+
+  MEDIA:
+    level: MEDIA
+    loc_system:
+      min: 14046
+      max: 54847
+    coupling_component:
+      min: 52
+      max: 277
+    package_score:
+      min: 21
+      max: 40
+    rules:
+      min: 13
+      max: 20
+    systems:
+      min: 1
+      max: 2
+    programs_per_system:
+      min: 4
+      max: 8
+    copybooks_per_system:
+      min: 4
+      max: 10
+    tables:
+      min: 5
+      max: 15
+    jobs:
+      min: 2
+      max: 5
+    procs:
+      min: 1
+      max: 3
+    bms_maps:
+      min: 1
+      max: 5
+    online_flows:
+      min: 1
+      max: 5
+    batch_flows:
+      min: 2
+      max: 5
+    loc_per_program:
+      min: 2000
+      max: 8000
+    cyclomatic_per_program:
+      min: 10
+      max: 40
+    coupling_per_program:
+      min: 10
+      max: 60
+
+  ALTA:
+    level: ALTA
+    loc_system:
+      min: 54848
+      max: 248547
+    coupling_component:
+      min: 278
+      max: 1317
+    package_score:
+      min: 41
+      max: 60
+    rules:
+      min: 21
+      max: 30
+    systems:
+      min: 2
+      max: 4
+    programs_per_system:
+      min: 8
+      max: 20
+    copybooks_per_system:
+      min: 8
+      max: 20
+    tables:
+      min: 15
+      max: 40
+    jobs:
+      min: 5
+      max: 15
+    procs:
+      min: 3
+      max: 8
+    bms_maps:
+      min: 5
+      max: 15
+    online_flows:
+      min: 5
+      max: 15
+    batch_flows:
+      min: 5
+      max: 15
+    loc_per_program:
+      min: 4000
+      max: 20000
+    cyclomatic_per_program:
+      min: 30
+      max: 100
+    coupling_per_program:
+      min: 40
+      max: 200
+
+  MUY_ALTA:
+    level: MUY_ALTA
+    loc_system:
+      min: 248548
+      max: 600000
+    coupling_component:
+      min: 1318
+      max: 5000
+    package_score:
+      min: 61
+      max: 100
+    rules:
+      min: 31
+      max: 40
+    systems:
+      min: 4
+      max: 8
+    programs_per_system:
+      min: 20
+      max: 50
+    copybooks_per_system:
+      min: 15
+      max: 40
+    tables:
+      min: 40
+      max: 100
+    jobs:
+      min: 15
+      max: 40
+    procs:
+      min: 8
+      max: 20
+    bms_maps:
+      min: 15
+      max: 40
+    online_flows:
+      min: 15
+      max: 40
+    batch_flows:
+      min: 15
+      max: 40
+    loc_per_program:
+      min: 8000
+      max: 30000
+    cyclomatic_per_program:
+      min: 80
+      max: 300
+    coupling_per_program:
+      min: 100
+      max: 500
