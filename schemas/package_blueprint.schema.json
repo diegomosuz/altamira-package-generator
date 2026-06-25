@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "package_blueprint.schema.json",
+  "title": "PackageBlueprint",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "unit",
+    "module_code",
+    "requested_complexity",
+    "systems",
+    "business_rules",
+    "tables",
+    "warnings"
+  ],
+  "properties": {
+    "unit": {"type": "string", "minLength": 1},
+    "module_code": {"type": "string", "pattern": "^[A-Z0-9]{3}$"},
+    "requested_complexity": {
+      "type": "string",
+      "enum": ["BAJA", "MEDIA", "ALTA", "MUY_ALTA"]
+    },
+    "systems": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/system"}
+    },
+    "business_rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/businessRule"}
+    },
+    "tables": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/table"}
+    },
+    "warnings": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "$defs": {
+    "system": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["logical_id", "name", "purpose", "programs"],
+      "properties": {
+        "logical_id": {"type": "string", "pattern": "^SYS-[0-9]{3}$"},
+        "name": {"type": "string"},
+        "purpose": {"type": "string"},
+        "programs": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/program"}
+        }
+      }
+    },
+    "program": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "logical_id",
+        "type",
+        "purpose",
+        "target_loc",
+        "target_cyclomatic",
+        "target_coupling",
+        "rule_ids",
+        "called_program_ids",
+        "table_ids"
+      ],
+      "properties": {
+        "logical_id": {"type": "string", "pattern": "^PGM-[0-9]{3}$"},
+        "type": {
+          "type": "string",
+          "enum": ["ONLINE", "BATCH", "SERVICIO", "ACCESO_DATOS"]
+        },
+        "purpose": {"type": "string"},
+        "target_loc": {"type": "integer", "minimum": 1},
+        "target_cyclomatic": {"type": "integer", "minimum": 1},
+        "target_coupling": {"type": "integer", "minimum": 0},
+        "rule_ids": {"type": "array", "items": {"type": "string"}},
+        "called_program_ids": {"type": "array", "items": {"type": "string"}},
+        "table_ids": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "businessRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "description",
+        "condition",
+        "action",
+        "program_id",
+        "requires_parameter_table"
+      ],
+      "properties": {
+        "id": {"type": "string", "pattern": "^RN-[0-9]{3}$"},
+        "name": {"type": "string"},
+        "description": {"type": "string"},
+        "condition": {"type": "string"},
+        "action": {"type": "string"},
+        "program_id": {"type": "string", "pattern": "^PGM-[0-9]{3}$"},
+        "regulation_id": {"type": ["string", "null"]},
+        "requires_parameter_table": {"type": "boolean"}
+      }
+    },
+    "table": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["logical_id", "purpose", "columns"],
+      "properties": {
+        "logical_id": {"type": "string", "pattern": "^TBL-[0-9]{3}$"},
+        "purpose": {"type": "string"},
+        "columns": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "data_type", "nullable"],
+            "properties": {
+              "name": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"},
+              "data_type": {"type": "string"},
+              "nullable": {"type": "boolean"}
+            }
+          }
+        }
+      }
+    }
+  }
+}
