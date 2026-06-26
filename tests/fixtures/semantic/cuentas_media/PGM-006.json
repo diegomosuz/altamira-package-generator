@@ -1,6 +1,6 @@
 {
   "program_id": "PGM-006",
-  "physical_name": "ARPCUE006",
+  "physical_name": "ARPCTA006",
   "program_type": "BATCH",
   "description": "Generacion de reportes de cumplimiento anti-lavado de dinero",
   "author": "ALTAMIRA-GEN",
@@ -50,11 +50,11 @@
   ],
   "linkage_section": [],
   "copybooks": [
-    "ARCCUE004"
+    "ARCCTA004"
   ],
   "dclgens": [
-    "ARDCUE007",
-    "ARDCUE008"
+    "ARDCTA007",
+    "ARDCTA008"
   ],
   "paragraphs": [
     {
@@ -83,9 +83,9 @@
       "sql_statements": [
         {
           "label": "SQL-SEL-001",
-          "statement": "SELECT ID_OPERACION, NRO_CUENTA, IMPORTE FROM DBOALT.CUET007 WHERE REPORTADA = 'N'",
+          "statement": "SELECT ID_OPERACION, NRO_CUENTA, IMPORTE FROM DBOALT.CTAT007 WHERE REPORTADA = 'N'",
           "host_vars": [],
-          "table_name": "DBOALT.CUET007",
+          "table_name": "DBOALT.CTAT007",
           "sql_type": "SELECT"
         }
       ],
@@ -114,11 +114,11 @@
       "sql_statements": [
         {
           "label": "SQL-UPD-001",
-          "statement": "UPDATE DBOALT.CUET007 SET REPORTADA = 'S' WHERE NRO_CUENTA = :WS-NRO-CUENTA",
+          "statement": "UPDATE DBOALT.CTAT007 SET REPORTADA = 'S' WHERE NRO_CUENTA = :WS-NRO-CUENTA",
           "host_vars": [
             "WS-NRO-CUENTA"
           ],
-          "table_name": "DBOALT.CUET007",
+          "table_name": "DBOALT.CTAT007",
           "sql_type": "UPDATE"
         }
       ],
@@ -143,11 +143,11 @@
       "sql_statements": [
         {
           "label": "SQL-SEL-002",
-          "statement": "SELECT NIVEL_RIESGO_AML FROM DBOALT.CUET008 WHERE NRO_CLIENTE = :WS-NRO-CLIENTE",
+          "statement": "SELECT NIVEL_RIESGO_AML FROM DBOALT.CTAT008 WHERE NRO_CLIENTE = :WS-NRO-CLIENTE",
           "host_vars": [
             "WS-NRO-CLIENTE"
           ],
-          "table_name": "DBOALT.CUET008",
+          "table_name": "DBOALT.CTAT008",
           "sql_type": "SELECT"
         }
       ],
@@ -201,7 +201,7 @@
     "ALTAUDIT"
   ],
   "tables_accessed": [
-    "CUET007",
-    "CUET008"
+    "CTAT007",
+    "CTAT008"
   ]
 }

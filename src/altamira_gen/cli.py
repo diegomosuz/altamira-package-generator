@@ -515,8 +515,15 @@ def smoke_test(
     results = runner.run(profile_list)
 
     # Mostrar resultados por perfil
+    from altamira_gen.smoke.runner import STATUS_PASS, STATUS_REDUCED_ONLY
+
     for r in results:
-        icon = "OK" if r.status == "PASS" else "FAIL"
+        if r.status == STATUS_PASS:
+            icon = "OK"
+        elif r.status == STATUS_REDUCED_ONLY:
+            icon = "REDUCED_ONLY"
+        else:
+            icon = r.status
         typer.echo(
             f"[smoke-test] [{icon}] {r.profile} — "
             f"{r.total_programs} programas, "
@@ -534,13 +541,17 @@ def smoke_test(
                 f"  {pm.physical_name}: LOC={pm.loc}[{loc_tag}] "
                 f"cyc={pm.cyclomatic}[{cyc_tag}] coup={pm.coupling}"
             )
+        for reason in r.fail_reasons[:3]:
+            typer.echo(f"  MOTIVO: {reason}")
         for msg in r.error_messages:
             typer.echo(f"  ERROR: {msg}", err=True)
 
     report_path = write_report(results, effective_report_dir)
     typer.echo(f"[smoke-test] Reporte: {report_path}")
 
-    overall_pass = all(r.status == "PASS" for r in results)
+    # overall_pass: todos los full-scale son PASS y hay al menos uno
+    full_scale = [r for r in results if not r.reduced_scale]
+    overall_pass = len(full_scale) > 0 and all(r.status == STATUS_PASS for r in full_scale)
     if overall_pass:
         typer.echo("[smoke-test] RESULTADO GLOBAL: PASS")
         raise typer.Exit(code=0)

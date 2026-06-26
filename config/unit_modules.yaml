@@ -8,7 +8,7 @@ units:
     domain: Banca Retail
 
   - name: Cuentas
-    module_code: CUE
+    module_code: CTA
     description: Administración de cuentas corrientes, cajas de ahorro y depósitos
     domain: Banca Retail
 
@@ -17,8 +17,8 @@ units:
     description: Operaciones de caja, efectivo, cobranzas y pagos en ventanilla
     domain: Banca Retail
 
-  - name: Tarjetas
-    module_code: TAR
+  - name: Tarjetas de Crédito
+    module_code: TCR
     description: Tarjetas de crédito y débito, liquidación y gestión de consumos
     domain: Banca Retail
 

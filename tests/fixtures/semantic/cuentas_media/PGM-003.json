@@ -1,6 +1,6 @@
 {
   "program_id": "PGM-003",
-  "physical_name": "ARPCUE003",
+  "physical_name": "ARPCTA003",
   "program_type": "ONLINE",
   "description": "Transaccion de acreditacion de depositos en cuenta",
   "author": "ALTAMIRA-GEN",
@@ -44,13 +44,13 @@
   ],
   "linkage_section": [],
   "copybooks": [
-    "ARCCUE001",
-    "ARCCUE002"
+    "ARCCTA001",
+    "ARCCTA002"
   ],
   "dclgens": [
-    "ARDCUE001",
-    "ARDCUE003",
-    "ARDCUE004"
+    "ARDCTA001",
+    "ARDCTA003",
+    "ARDCTA004"
   ],
   "paragraphs": [
     {
@@ -102,22 +102,22 @@
       "sql_statements": [
         {
           "label": "SQL-INS-001",
-          "statement": "INSERT INTO DBOALT.CUET003 (NRO_CUENTA, IMPORTE, TIPO_MOVIMIENTO) VALUES (:WS-NRO-CUENTA, :WS-IMPORTE, 'C')",
+          "statement": "INSERT INTO DBOALT.CTAT003 (NRO_CUENTA, IMPORTE, TIPO_MOVIMIENTO) VALUES (:WS-NRO-CUENTA, :WS-IMPORTE, 'C')",
           "host_vars": [
             "WS-NRO-CUENTA",
             "WS-IMPORTE"
           ],
-          "table_name": "DBOALT.CUET003",
+          "table_name": "DBOALT.CTAT003",
           "sql_type": "INSERT"
         },
         {
           "label": "SQL-UPD-001",
-          "statement": "UPDATE DBOALT.CUET001 SET SALDO_ACTUAL = SALDO_ACTUAL + :WS-IMPORTE WHERE NRO_CUENTA = :WS-NRO-CUENTA",
+          "statement": "UPDATE DBOALT.CTAT001 SET SALDO_ACTUAL = SALDO_ACTUAL + :WS-IMPORTE WHERE NRO_CUENTA = :WS-NRO-CUENTA",
           "host_vars": [
             "WS-IMPORTE",
             "WS-NRO-CUENTA"
           ],
-          "table_name": "DBOALT.CUET001",
+          "table_name": "DBOALT.CTAT001",
           "sql_type": "UPDATE"
         }
       ],
@@ -160,11 +160,11 @@
       "sql_statements": [
         {
           "label": "SQL-SEL-001",
-          "statement": "SELECT ID_RETENCION FROM DBOALT.CUET004 WHERE NRO_CUENTA = :WS-NRO-CUENTA",
+          "statement": "SELECT ID_RETENCION FROM DBOALT.CTAT004 WHERE NRO_CUENTA = :WS-NRO-CUENTA",
           "host_vars": [
             "WS-NRO-CUENTA"
           ],
-          "table_name": "DBOALT.CUET004",
+          "table_name": "DBOALT.CTAT004",
           "sql_type": "SELECT"
         }
       ],
@@ -219,8 +219,8 @@
     "ALTAUDIT"
   ],
   "tables_accessed": [
-    "CUET001",
-    "CUET003",
-    "CUET004"
+    "CTAT001",
+    "CTAT003",
+    "CTAT004"
   ]
 }

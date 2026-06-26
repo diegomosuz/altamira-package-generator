@@ -1,6 +1,6 @@
 {
   "program_id": "PGM-004",
-  "physical_name": "ARPCUE004",
+  "physical_name": "ARPCTA004",
   "program_type": "SUBROUTINE",
   "description": "Subrutina de validacion de limites de transaccion por canal",
   "author": "ALTAMIRA-GEN",
@@ -53,10 +53,10 @@
     }
   ],
   "copybooks": [
-    "ARCCUE002"
+    "ARCCTA002"
   ],
   "dclgens": [
-    "ARDCUE005"
+    "ARDCTA005"
   ],
   "paragraphs": [
     {
@@ -83,12 +83,12 @@
       "sql_statements": [
         {
           "label": "SQL-SEL-001",
-          "statement": "SELECT LIMITE_DIARIO, LIMITE_POR_TRANSACCION FROM DBOALT.CUET005 WHERE COD_CANAL = :LS-COD-CANAL AND TIPO_CUENTA = :LS-TIPO-CUENTA",
+          "statement": "SELECT LIMITE_DIARIO, LIMITE_POR_TRANSACCION FROM DBOALT.CTAT005 WHERE COD_CANAL = :LS-COD-CANAL AND TIPO_CUENTA = :LS-TIPO-CUENTA",
           "host_vars": [
             "LS-COD-CANAL",
             "LS-TIPO-CUENTA"
           ],
-          "table_name": "DBOALT.CUET005",
+          "table_name": "DBOALT.CTAT005",
           "sql_type": "SELECT"
         }
       ],
@@ -162,6 +162,6 @@
   "target_coupling": 12,
   "calls_external": [],
   "tables_accessed": [
-    "CUET005"
+    "CTAT005"
   ]
 }

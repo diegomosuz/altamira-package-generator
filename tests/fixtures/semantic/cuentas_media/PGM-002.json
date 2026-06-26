@@ -1,6 +1,6 @@
 {
   "program_id": "PGM-002",
-  "physical_name": "ARPCUE002",
+  "physical_name": "ARPCTA002",
   "program_type": "ONLINE",
   "description": "Transaccion de consulta de saldo y movimientos de cuenta",
   "author": "ALTAMIRA-GEN",
@@ -38,11 +38,11 @@
   ],
   "linkage_section": [],
   "copybooks": [
-    "ARCCUE001"
+    "ARCCTA001"
   ],
   "dclgens": [
-    "ARDCUE001",
-    "ARDCUE003"
+    "ARDCTA001",
+    "ARDCTA003"
   ],
   "paragraphs": [
     {
@@ -72,11 +72,11 @@
       "sql_statements": [
         {
           "label": "SQL-SEL-001",
-          "statement": "SELECT COD_ESTADO FROM DBOALT.CUET001 WHERE NRO_CUENTA = :WS-NRO-CUENTA",
+          "statement": "SELECT COD_ESTADO FROM DBOALT.CTAT001 WHERE NRO_CUENTA = :WS-NRO-CUENTA",
           "host_vars": [
             "WS-NRO-CUENTA"
           ],
-          "table_name": "DBOALT.CUET001",
+          "table_name": "DBOALT.CTAT001",
           "sql_type": "SELECT"
         }
       ],
@@ -103,20 +103,20 @@
       "sql_statements": [
         {
           "label": "SQL-SEL-002",
-          "statement": "SELECT SALDO_ACTUAL FROM DBOALT.CUET001 WHERE NRO_CUENTA = :WS-NRO-CUENTA",
+          "statement": "SELECT SALDO_ACTUAL FROM DBOALT.CTAT001 WHERE NRO_CUENTA = :WS-NRO-CUENTA",
           "host_vars": [
             "WS-NRO-CUENTA"
           ],
-          "table_name": "DBOALT.CUET001",
+          "table_name": "DBOALT.CTAT001",
           "sql_type": "SELECT"
         },
         {
           "label": "SQL-SEL-003",
-          "statement": "SELECT ID_MOVIMIENTO, IMPORTE FROM DBOALT.CUET003 WHERE NRO_CUENTA = :WS-NRO-CUENTA",
+          "statement": "SELECT ID_MOVIMIENTO, IMPORTE FROM DBOALT.CTAT003 WHERE NRO_CUENTA = :WS-NRO-CUENTA",
           "host_vars": [
             "WS-NRO-CUENTA"
           ],
-          "table_name": "DBOALT.CUET003",
+          "table_name": "DBOALT.CTAT003",
           "sql_type": "SELECT"
         }
       ],
@@ -170,7 +170,7 @@
     "ALTSECUR"
   ],
   "tables_accessed": [
-    "CUET001",
-    "CUET003"
+    "CTAT001",
+    "CTAT003"
   ]
 }

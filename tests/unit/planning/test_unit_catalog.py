@@ -26,7 +26,7 @@ def test_catalog_includes_prestamos() -> None:
 def test_catalog_includes_all_expected_units() -> None:
     cat = FunctionalUnitCatalog()
     expected_names = [
-        "Préstamos", "Cuentas", "Cajas", "Tarjetas", "Inversiones",
+        "Préstamos", "Cuentas", "Cajas", "Tarjetas de Crédito", "Inversiones",
         "Seguros", "Pagos", "Tesorería", "Créditos", "Compliance",
         "Riesgos", "Operaciones", "Hipotecas", "Comercio Exterior",
         "Recursos Humanos", "Contabilidad",

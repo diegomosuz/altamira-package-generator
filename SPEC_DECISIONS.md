@@ -58,3 +58,23 @@ Sólo se permiten referencias incluidas en un catálogo local versionado y revis
 
 ## 7. Métricas
 Las métricas válidas son las calculadas sobre los artefactos finales. Los objetivos del blueprint son sólo metas de generación.
+
+## 8. Incompatibilidad de acoplamiento en smoke tests a escala reducida
+
+El modelo de acoplamiento definido en §14 de CLAUDE.md cuenta destinos únicos (CALLs, tablas DB2, colas MQ, datasets). Este modelo es correcto y reproducible.
+
+Sin embargo, los smoke tests de ALTA y MUY_ALTA ejecutan pipelines reducidas (3-4 programas) por tiempo y recursos. A esta escala, la suma de acoplamientos por sistema no puede alcanzar los rangos mínimos de `coupling_component`:
+
+| Perfil   | coupling_component min | Programas fixture | Max alcanzable |
+|----------|----------------------|-------------------|----------------|
+| ALTA     | 278                  | 4                 | ~40            |
+| MUY_ALTA | 1318                 | 3                 | ~27            |
+
+A escala completa:
+- MEDIA: 4-8 programas × 10 couplings = 40-80 ✓ dentro de [52, 277]
+- ALTA: 8-20 programas × 10 couplings = 80-200 (parcial; llegar a 278 requiere ≥28 programas)
+- MUY_ALTA: 20-50 programas × 10 couplings = 200-500 (parcial; 1318 requiere ≥132 programas únicos)
+
+**Decisión:** Los perfiles ALTA y MUY_ALTA siempre producen `status=REDUCED_ONLY` en smoke tests porque no se puede ejecutar la pipeline completa a escala real. Nunca se fabrican métricas para simular cumplimiento. El SPEC marca FAIL en lugar de PASS para cualquier condición incumplida real.
+
+Para certificar ALTA y MUY_ALTA se requieren fixtures de blueprint a escala completa y ejecución de Fases 5-8 completas. Los tests lentos (`@pytest.mark.slow`) son el punto de entrada para esto una vez disponibles los fixtures.

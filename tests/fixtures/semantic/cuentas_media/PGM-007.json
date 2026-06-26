@@ -1,6 +1,6 @@
 {
   "program_id": "PGM-007",
-  "physical_name": "ARPCUE007",
+  "physical_name": "ARPCTA007",
   "program_type": "BATCH",
   "description": "Bloqueo preventivo de cuentas con actividad sospechosa detectada",
   "author": "ALTAMIRA-GEN",
@@ -50,12 +50,12 @@
   ],
   "linkage_section": [],
   "copybooks": [
-    "ARCCUE004",
-    "ARCCUE005"
+    "ARCCTA004",
+    "ARCCTA005"
   ],
   "dclgens": [
-    "ARDCUE001",
-    "ARDCUE006"
+    "ARDCTA001",
+    "ARDCTA006"
   ],
   "paragraphs": [
     {
@@ -84,9 +84,9 @@
       "sql_statements": [
         {
           "label": "SQL-SEL-001",
-          "statement": "SELECT NRO_CUENTA, NIVEL_RIESGO, COD_ESTADO_ALERTA FROM DBOALT.CUET006 WHERE COD_ESTADO_ALERTA = 'PE'",
+          "statement": "SELECT NRO_CUENTA, NIVEL_RIESGO, COD_ESTADO_ALERTA FROM DBOALT.CTAT006 WHERE COD_ESTADO_ALERTA = 'PE'",
           "host_vars": [],
-          "table_name": "DBOALT.CUET006",
+          "table_name": "DBOALT.CTAT006",
           "sql_type": "SELECT"
         }
       ],
@@ -118,11 +118,11 @@
       "sql_statements": [
         {
           "label": "SQL-UPD-001",
-          "statement": "UPDATE DBOALT.CUET001 SET COD_ESTADO = 'BL' WHERE NRO_CUENTA = :WS-NRO-CUENTA",
+          "statement": "UPDATE DBOALT.CTAT001 SET COD_ESTADO = 'BL' WHERE NRO_CUENTA = :WS-NRO-CUENTA",
           "host_vars": [
             "WS-NRO-CUENTA"
           ],
-          "table_name": "DBOALT.CUET001",
+          "table_name": "DBOALT.CTAT001",
           "sql_type": "UPDATE"
         }
       ],
@@ -199,7 +199,7 @@
     "ALTSECUR"
   ],
   "tables_accessed": [
-    "CUET001",
-    "CUET006"
+    "CTAT001",
+    "CTAT006"
   ]
 }

@@ -1,6 +1,6 @@
 {
   "program_id": "PGM-005",
-  "physical_name": "ARPCUE005",
+  "physical_name": "ARPCTA005",
   "program_type": "BATCH",
   "description": "Analisis nocturno de patrones de fraude en movimientos de cuentas",
   "author": "ALTAMIRA-GEN",
@@ -56,12 +56,12 @@
   ],
   "linkage_section": [],
   "copybooks": [
-    "ARCCUE004",
-    "ARCCUE005"
+    "ARCCTA004",
+    "ARCCTA005"
   ],
   "dclgens": [
-    "ARDCUE003",
-    "ARDCUE006"
+    "ARDCTA003",
+    "ARDCTA006"
   ],
   "paragraphs": [
     {
@@ -90,9 +90,9 @@
       "sql_statements": [
         {
           "label": "SQL-SEL-001",
-          "statement": "SELECT NRO_CUENTA, IMPORTE, TIPO_MOVIMIENTO FROM DBOALT.CUET003 WHERE TIPO_MOVIMIENTO = 'D'",
+          "statement": "SELECT NRO_CUENTA, IMPORTE, TIPO_MOVIMIENTO FROM DBOALT.CTAT003 WHERE TIPO_MOVIMIENTO = 'D'",
           "host_vars": [],
-          "table_name": "DBOALT.CUET003",
+          "table_name": "DBOALT.CTAT003",
           "sql_type": "SELECT"
         }
       ],
@@ -125,11 +125,11 @@
       "sql_statements": [
         {
           "label": "SQL-INS-001",
-          "statement": "INSERT INTO DBOALT.CUET006 (NRO_CUENTA, TIPO_ALERTA, NIVEL_RIESGO) VALUES (:WS-NRO-CUENTA, 'FREQ', 3)",
+          "statement": "INSERT INTO DBOALT.CTAT006 (NRO_CUENTA, TIPO_ALERTA, NIVEL_RIESGO) VALUES (:WS-NRO-CUENTA, 'FREQ', 3)",
           "host_vars": [
             "WS-NRO-CUENTA"
           ],
-          "table_name": "DBOALT.CUET006",
+          "table_name": "DBOALT.CTAT006",
           "sql_type": "INSERT"
         }
       ],
@@ -233,7 +233,7 @@
     "ALTCRYPT"
   ],
   "tables_accessed": [
-    "CUET003",
-    "CUET006"
+    "CTAT003",
+    "CTAT006"
   ]
 }

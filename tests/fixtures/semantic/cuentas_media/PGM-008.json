@@ -1,6 +1,6 @@
 {
   "program_id": "PGM-008",
-  "physical_name": "ARPCUE008",
+  "physical_name": "ARPCTA008",
   "program_type": "SUBROUTINE",
   "description": "Subrutina de evaluacion de riesgo AML por perfil de cliente",
   "author": "ALTAMIRA-GEN",
@@ -37,10 +37,10 @@
     }
   ],
   "copybooks": [
-    "ARCCUE005"
+    "ARCCTA005"
   ],
   "dclgens": [
-    "ARDCUE006"
+    "ARDCTA006"
   ],
   "paragraphs": [
     {
@@ -67,11 +67,11 @@
       "sql_statements": [
         {
           "label": "SQL-SEL-001",
-          "statement": "SELECT NIVEL_RIESGO_AML FROM DBOALT.CUET006 WHERE ID_ALERTA = :LS-NRO-CLIENTE",
+          "statement": "SELECT NIVEL_RIESGO_AML FROM DBOALT.CTAT006 WHERE ID_ALERTA = :LS-NRO-CLIENTE",
           "host_vars": [
             "LS-NRO-CLIENTE"
           ],
-          "table_name": "DBOALT.CUET006",
+          "table_name": "DBOALT.CTAT006",
           "sql_type": "SELECT"
         }
       ],
@@ -143,6 +143,6 @@
   "target_coupling": 10,
   "calls_external": [],
   "tables_accessed": [
-    "CUET006"
+    "CTAT006"
   ]
 }

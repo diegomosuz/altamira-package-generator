@@ -3,16 +3,16 @@
   "run_id": "run-cuentas-media-001",
   "complexity": "MEDIA",
   "unit_name": "Cuentas",
-  "module_code": "CUE",
+  "module_code": "CTA",
   "systems": [
     {
       "id": "SYS-001",
-      "physical_name": "CUES01",
+      "physical_name": "CTAS01",
       "description": "Sistema de gestión de cuentas corrientes y cajas de ahorro",
       "programs": [
         {
           "id": "PGM-001",
-          "physical_name": "ARPCUE001",
+          "physical_name": "ARPCTA001",
           "program_type": "BATCH",
           "description": "Proceso de cierre diario y acreditación de intereses en cuentas",
           "target_loc": 5200,
@@ -40,7 +40,7 @@
         },
         {
           "id": "PGM-002",
-          "physical_name": "ARPCUE002",
+          "physical_name": "ARPCTA002",
           "program_type": "ONLINE",
           "description": "Transacción de consulta de saldo y movimientos de cuenta",
           "target_loc": 3100,
@@ -64,7 +64,7 @@
         },
         {
           "id": "PGM-003",
-          "physical_name": "ARPCUE003",
+          "physical_name": "ARPCTA003",
           "program_type": "ONLINE",
           "description": "Transacción de acreditación de depósitos en cuenta",
           "target_loc": 3600,
@@ -91,7 +91,7 @@
         },
         {
           "id": "PGM-004",
-          "physical_name": "ARPCUE004",
+          "physical_name": "ARPCTA004",
           "program_type": "SUBROUTINE",
           "description": "Subrutina de validación de límites de transacción por canal",
           "target_loc": 2400,
@@ -113,19 +113,19 @@
       "copybooks": [
         {
           "id": "CPB-001",
-          "physical_name": "ARCCUE001",
+          "physical_name": "ARCCTA001",
           "description": "Área de trabajo compartida del sistema de cuentas",
           "copybook_type": "WORKING_STORAGE"
         },
         {
           "id": "CPB-002",
-          "physical_name": "ARCCUE002",
+          "physical_name": "ARCCTA002",
           "description": "Layout del registro de movimiento de cuenta",
           "copybook_type": "WORKING_STORAGE"
         },
         {
           "id": "CPB-003",
-          "physical_name": "ARCCUE003",
+          "physical_name": "ARCCTA003",
           "description": "Área de comunicación con módulo de intereses",
           "copybook_type": "LINKAGE"
         }
@@ -133,7 +133,7 @@
       "tables": [
         {
           "id": "TAB-001",
-          "physical_name": "CUET001",
+          "physical_name": "CTAT001",
           "schema_name": "DBOALT",
           "description": "Cabecera de cuenta corriente y caja de ahorro",
           "columns": [
@@ -225,7 +225,7 @@
         },
         {
           "id": "TAB-002",
-          "physical_name": "CUET002",
+          "physical_name": "CTAT002",
           "schema_name": "DBOALT",
           "description": "Acumuladores de intereses por período de cuentas",
           "columns": [
@@ -278,7 +278,7 @@
         },
         {
           "id": "TAB-003",
-          "physical_name": "CUET003",
+          "physical_name": "CTAT003",
           "schema_name": "DBOALT",
           "description": "Movimientos de débito y crédito en cuentas",
           "columns": [
@@ -350,7 +350,7 @@
         },
         {
           "id": "TAB-004",
-          "physical_name": "CUET004",
+          "physical_name": "CTAT004",
           "schema_name": "DBOALT",
           "description": "Retenciones y embargos sobre cuentas",
           "columns": [
@@ -412,7 +412,7 @@
         },
         {
           "id": "TAB-005",
-          "physical_name": "CUET005",
+          "physical_name": "CTAT005",
           "schema_name": "DBOALT",
           "description": "Límites de transacción por canal y tipo de cuenta",
           "columns": [
@@ -467,12 +467,12 @@
     },
     {
       "id": "SYS-002",
-      "physical_name": "CUES02",
+      "physical_name": "CTAS02",
       "description": "Sistema de control de fraude y cumplimiento normativo de cuentas",
       "programs": [
         {
           "id": "PGM-005",
-          "physical_name": "ARPCUE005",
+          "physical_name": "ARPCTA005",
           "program_type": "BATCH",
           "description": "Análisis nocturno de patrones de fraude en movimientos de cuentas",
           "target_loc": 6800,
@@ -500,7 +500,7 @@
         },
         {
           "id": "PGM-006",
-          "physical_name": "ARPCUE006",
+          "physical_name": "ARPCTA006",
           "program_type": "BATCH",
           "description": "Generación de reportes de cumplimiento anti-lavado de dinero",
           "target_loc": 4500,
@@ -524,7 +524,7 @@
         },
         {
           "id": "PGM-007",
-          "physical_name": "ARPCUE007",
+          "physical_name": "ARPCTA007",
           "program_type": "BATCH",
           "description": "Bloqueo preventivo de cuentas con actividad sospechosa detectada",
           "target_loc": 3200,
@@ -550,7 +550,7 @@
         },
         {
           "id": "PGM-008",
-          "physical_name": "ARPCUE008",
+          "physical_name": "ARPCTA008",
           "program_type": "SUBROUTINE",
           "description": "Subrutina de evaluación de riesgo de operación por perfil de cliente",
           "target_loc": 2100,
@@ -572,13 +572,13 @@
       "copybooks": [
         {
           "id": "CPB-004",
-          "physical_name": "ARCCUE004",
+          "physical_name": "ARCCTA004",
           "description": "Área de trabajo del sistema de cumplimiento y fraude",
           "copybook_type": "WORKING_STORAGE"
         },
         {
           "id": "CPB-005",
-          "physical_name": "ARCCUE005",
+          "physical_name": "ARCCTA005",
           "description": "Layout de registro de alerta de fraude",
           "copybook_type": "WORKING_STORAGE"
         }
@@ -586,7 +586,7 @@
       "tables": [
         {
           "id": "TAB-006",
-          "physical_name": "CUET006",
+          "physical_name": "CTAT006",
           "schema_name": "DBOALT",
           "description": "Alertas de fraude y actividad sospechosa generadas por el sistema",
           "columns": [
@@ -658,7 +658,7 @@
         },
         {
           "id": "TAB-007",
-          "physical_name": "CUET007",
+          "physical_name": "CTAT007",
           "schema_name": "DBOALT",
           "description": "Operaciones reportables por umbral para cumplimiento AML",
           "columns": [
@@ -720,7 +720,7 @@
         },
         {
           "id": "TAB-008",
-          "physical_name": "CUET008",
+          "physical_name": "CTAT008",
           "schema_name": "DBOALT",
           "description": "Perfiles de riesgo de clientes para análisis AML",
           "columns": [
@@ -776,7 +776,7 @@
   "jobs": [
     {
       "id": "JOB-001",
-      "physical_name": "ARJCUE001",
+      "physical_name": "ARJCTA001",
       "description": "Job de cierre diario y acreditación de intereses en cuentas",
       "step_program_ids": [
         "PGM-001"
@@ -784,7 +784,7 @@
     },
     {
       "id": "JOB-002",
-      "physical_name": "ARJCUE002",
+      "physical_name": "ARJCTA002",
       "description": "Job nocturno de análisis y detección de fraude",
       "step_program_ids": [
         "PGM-005"
@@ -792,7 +792,7 @@
     },
     {
       "id": "JOB-003",
-      "physical_name": "ARJCUE003",
+      "physical_name": "ARJCTA003",
       "description": "Job mensual de reportes AML y bloqueo preventivo",
       "step_program_ids": [
         "PGM-006",
@@ -803,7 +803,7 @@
   "procs": [
     {
       "id": "PRC-001",
-      "physical_name": "ARRCUE001",
+      "physical_name": "ARRCTA001",
       "description": "Proc JCL reutilizable para procesamiento de cuentas",
       "parameters": [
         "CUENTA",
@@ -814,17 +814,17 @@
   "bms_maps": [
     {
       "id": "BMS-001",
-      "physical_name": "ARMCUE001",
-      "map_name": "ARMCUE001",
+      "physical_name": "ARMCTA001",
+      "map_name": "ARMCTA001",
       "description": "Mapa BMS para consulta de saldo de cuenta",
-      "transaction_id": "CU01"
+      "transaction_id": "CT01"
     },
     {
       "id": "BMS-002",
-      "physical_name": "ARMCUE002",
-      "map_name": "ARMCUE002",
+      "physical_name": "ARMCTA002",
+      "map_name": "ARMCTA002",
       "description": "Mapa BMS para ingreso de depósito",
-      "transaction_id": "CU02"
+      "transaction_id": "CT02"
     }
   ],
   "batch_flows": [
@@ -865,7 +865,7 @@
       "id": "OFL-001",
       "name": "Consulta de saldo y movimientos",
       "description": "Permite al operador o cliente consultar saldo y últimos movimientos",
-      "transaction_id": "CU01",
+      "transaction_id": "CT01",
       "bms_map_id": "BMS-001",
       "dialog_program_id": "PGM-002"
     },
@@ -873,7 +873,7 @@
       "id": "OFL-002",
       "name": "Acreditación de depósito en cuenta",
       "description": "Procesa el ingreso de efectivo o cheque en la cuenta seleccionada",
-      "transaction_id": "CU02",
+      "transaction_id": "CT02",
       "bms_map_id": "BMS-002",
       "dialog_program_id": "PGM-003"
     }
@@ -904,7 +904,7 @@
       "regulation_id": null,
       "program_id": "PGM-001",
       "paragraph": "FILTRAR-CUENTAS-BLOQUEADAS",
-      "xml_validation_id": "VAL-AR-CUE-001",
+      "xml_validation_id": "VAL-AR-CTA-001",
       "table_parameter_id": null,
       "test_cases": [
         {
@@ -945,7 +945,7 @@
       "regulation_id": "LEY-AR-24452",
       "program_id": "PGM-001",
       "paragraph": "OBTENER-TASA-INTERES",
-      "xml_validation_id": "VAL-AR-CUE-002",
+      "xml_validation_id": "VAL-AR-CTA-002",
       "table_parameter_id": "PARM-RN-002",
       "test_cases": [
         {
@@ -986,7 +986,7 @@
       "regulation_id": null,
       "program_id": "PGM-001",
       "paragraph": "VALIDAR-SALDO-MINIMO",
-      "xml_validation_id": "VAL-AR-CUE-003",
+      "xml_validation_id": "VAL-AR-CTA-003",
       "table_parameter_id": "PARM-RN-003",
       "test_cases": [
         {
@@ -1010,9 +1010,9 @@
         ]
       },
       "action": {
-        "description": "Retornar mensaje de error CUE-004 indicando que la cuenta no está disponible para operación",
+        "description": "Retornar mensaje de error CTA-004 indicando que la cuenta no está disponible para operación",
         "output_fields": [],
-        "error_code": "CUE-004",
+        "error_code": "CTA-004",
         "error_message": "La cuenta no está disponible para operaciones"
       },
       "priority": 4,
@@ -1023,7 +1023,7 @@
       "regulation_id": null,
       "program_id": "PGM-002",
       "paragraph": "VALIDAR-ESTADO-CUENTA",
-      "xml_validation_id": "VAL-AR-CUE-004",
+      "xml_validation_id": "VAL-AR-CTA-004",
       "table_parameter_id": null,
       "test_cases": [
         {
@@ -1032,24 +1032,24 @@
         },
         {
           "scenario": "Cuenta cerrada CE",
-          "expected": "Error CUE-004"
+          "expected": "Error CTA-004"
         }
       ]
     },
     {
       "id": "RN-005",
       "name": "Autorización de perfil de usuario para consulta de saldo",
-      "description": "El usuario que realiza la consulta de saldo debe tener el perfil de autorización CUE-CONS habilitado en el sistema de seguridad",
+      "description": "El usuario que realiza la consulta de saldo debe tener el perfil de autorización CTA-CONS habilitado en el sistema de seguridad",
       "condition": {
-        "expression": "PERFIL-USUARIO NOT CONTAINS 'CUE-CONS'",
+        "expression": "PERFIL-USUARIO NOT CONTAINS 'CTA-CONS'",
         "input_fields": [
           "PERFIL-USUARIO"
         ]
       },
       "action": {
-        "description": "Rechazar la consulta con código de seguridad CUE-005 y registrar el intento en log de auditoría",
+        "description": "Rechazar la consulta con código de seguridad CTA-005 y registrar el intento en log de auditoría",
         "output_fields": [],
-        "error_code": "CUE-005",
+        "error_code": "CTA-005",
         "error_message": "Perfil de usuario no autorizado para la operación"
       },
       "priority": 5,
@@ -1061,16 +1061,16 @@
       "regulation_id": "ISO-27001-2022",
       "program_id": "PGM-002",
       "paragraph": "VALIDAR-PERFIL-USUARIO",
-      "xml_validation_id": "VAL-AR-CUE-005",
+      "xml_validation_id": "VAL-AR-CTA-005",
       "table_parameter_id": null,
       "test_cases": [
         {
-          "scenario": "Usuario con perfil CUE-CONS",
+          "scenario": "Usuario con perfil CTA-CONS",
           "expected": "Consulta autorizada"
         },
         {
-          "scenario": "Usuario sin perfil CUE-CONS",
-          "expected": "Error CUE-005"
+          "scenario": "Usuario sin perfil CTA-CONS",
+          "expected": "Error CTA-005"
         }
       ]
     },
@@ -1104,7 +1104,7 @@
       "regulation_id": "LEY-AR-24452",
       "program_id": "PGM-003",
       "paragraph": "PROCESAR-DEPOSITO-CHEQUE",
-      "xml_validation_id": "VAL-AR-CUE-006",
+      "xml_validation_id": "VAL-AR-CTA-006",
       "table_parameter_id": null,
       "test_cases": [
         {
@@ -1129,9 +1129,9 @@
         ]
       },
       "action": {
-        "description": "Rechazar el depósito con código CUE-007 e informar el límite máximo vigente para el canal",
+        "description": "Rechazar el depósito con código CTA-007 e informar el límite máximo vigente para el canal",
         "output_fields": [],
-        "error_code": "CUE-007",
+        "error_code": "CTA-007",
         "error_message": "El importe supera el límite máximo de depósito para el canal"
       },
       "priority": 7,
@@ -1144,7 +1144,7 @@
       "regulation_id": null,
       "program_id": "PGM-003",
       "paragraph": "VALIDAR-LIMITE-DEPOSITO",
-      "xml_validation_id": "VAL-AR-CUE-007",
+      "xml_validation_id": "VAL-AR-CTA-007",
       "table_parameter_id": "PARM-RN-007",
       "test_cases": [
         {
@@ -1153,7 +1153,7 @@
         },
         {
           "scenario": "Depósito supera límite ATM",
-          "expected": "Error CUE-007"
+          "expected": "Error CTA-007"
         }
       ]
     },
@@ -1169,9 +1169,9 @@
         ]
       },
       "action": {
-        "description": "Rechazar la transacción con código CUE-008 sin procesar ningún débito o crédito",
+        "description": "Rechazar la transacción con código CTA-008 sin procesar ningún débito o crédito",
         "output_fields": [],
-        "error_code": "CUE-008",
+        "error_code": "CTA-008",
         "error_message": "El importe supera el límite individual de transacción"
       },
       "priority": 8,
@@ -1184,7 +1184,7 @@
       "regulation_id": null,
       "program_id": "PGM-004",
       "paragraph": "VALIDAR-LIMITE-INDIVIDUAL",
-      "xml_validation_id": "VAL-AR-CUE-008",
+      "xml_validation_id": "VAL-AR-CTA-008",
       "table_parameter_id": "PARM-RN-008",
       "test_cases": [
         {
@@ -1193,7 +1193,7 @@
         },
         {
           "scenario": "Transacción supera límite individual",
-          "expected": "Error CUE-008"
+          "expected": "Error CTA-008"
         }
       ]
     },
@@ -1227,7 +1227,7 @@
       "regulation_id": "PCI-DSS-4",
       "program_id": "PGM-005",
       "paragraph": "DETECTAR-OPERACIONES-FRECUENTES",
-      "xml_validation_id": "VAL-AR-CUE-009",
+      "xml_validation_id": "VAL-AR-CTA-009",
       "table_parameter_id": null,
       "test_cases": [
         {
@@ -1270,7 +1270,7 @@
       "regulation_id": "FATF-R10",
       "program_id": "PGM-005",
       "paragraph": "DETECTAR-MONTO-ANOMALO",
-      "xml_validation_id": "VAL-AR-CUE-010",
+      "xml_validation_id": "VAL-AR-CTA-010",
       "table_parameter_id": null,
       "test_cases": [
         {
@@ -1308,7 +1308,7 @@
       "regulation_id": null,
       "program_id": "PGM-005",
       "paragraph": "FILTRAR-ALERTAS-REVISADAS",
-      "xml_validation_id": "VAL-AR-CUE-011",
+      "xml_validation_id": "VAL-AR-CTA-011",
       "table_parameter_id": null,
       "test_cases": [
         {
@@ -1352,7 +1352,7 @@
       "regulation_id": "LEY-AR-25246",
       "program_id": "PGM-006",
       "paragraph": "EVALUAR-UMBRAL-AML",
-      "xml_validation_id": "VAL-AR-CUE-012",
+      "xml_validation_id": "VAL-AR-CTA-012",
       "table_parameter_id": "PARM-RN-012",
       "test_cases": [
         {
@@ -1391,7 +1391,7 @@
       "regulation_id": "FATF-R10",
       "program_id": "PGM-006",
       "paragraph": "DETECTAR-FRACCIONAMIENTO",
-      "xml_validation_id": "VAL-AR-CUE-013",
+      "xml_validation_id": "VAL-AR-CTA-013",
       "table_parameter_id": null,
       "test_cases": [
         {
@@ -1433,7 +1433,7 @@
       "regulation_id": "PCI-DSS-4",
       "program_id": "PGM-007",
       "paragraph": "BLOQUEAR-CUENTA-ALERTA",
-      "xml_validation_id": "VAL-AR-CUE-014",
+      "xml_validation_id": "VAL-AR-CTA-014",
       "table_parameter_id": null,
       "test_cases": [
         {
@@ -1473,7 +1473,7 @@
       "regulation_id": "ISO-27001-2022",
       "program_id": "PGM-007",
       "paragraph": "NOTIFICAR-BLOQUEO-CLIENTE",
-      "xml_validation_id": "VAL-AR-CUE-015",
+      "xml_validation_id": "VAL-AR-CTA-015",
       "table_parameter_id": null,
       "test_cases": [
         {
@@ -1499,7 +1499,7 @@
       "action": {
         "description": "Suspender la operación y derivar a la cola de revisión manual del área de cumplimiento con prioridad alta",
         "output_fields": [],
-        "error_code": "CUE-016",
+        "error_code": "CTA-016",
         "error_message": "Operación retenida por nivel de riesgo AML muy alto"
       },
       "priority": 16,
@@ -1511,7 +1511,7 @@
       "regulation_id": "FATF-R16",
       "program_id": "PGM-008",
       "paragraph": "EVALUAR-RIESGO-AML-CLIENTE",
-      "xml_validation_id": "VAL-AR-CUE-016",
+      "xml_validation_id": "VAL-AR-CTA-016",
       "table_parameter_id": null,
       "test_cases": [
         {

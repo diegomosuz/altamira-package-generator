@@ -1,6 +1,6 @@
 {
   "program_id": "PGM-001",
-  "physical_name": "ARPCUE001",
+  "physical_name": "ARPCTA001",
   "program_type": "BATCH",
   "description": "Proceso de cierre diario y acreditacion de intereses en cuentas",
   "author": "ALTAMIRA-GEN",
@@ -68,13 +68,13 @@
   ],
   "linkage_section": [],
   "copybooks": [
-    "ARCCUE001",
-    "ARCCUE002",
-    "ARCCUE003"
+    "ARCCTA001",
+    "ARCCTA002",
+    "ARCCTA003"
   ],
   "dclgens": [
-    "ARDCUE001",
-    "ARDCUE002"
+    "ARDCTA001",
+    "ARDCTA002"
   ],
   "paragraphs": [
     {
@@ -104,9 +104,9 @@
       "sql_statements": [
         {
           "label": "SQL-SEL-001",
-          "statement": "SELECT NRO_CUENTA, COD_ESTADO, SALDO_ACTUAL FROM DBOALT.CUET001 WHERE COD_ESTADO = 'AC'",
+          "statement": "SELECT NRO_CUENTA, COD_ESTADO, SALDO_ACTUAL FROM DBOALT.CTAT001 WHERE COD_ESTADO = 'AC'",
           "host_vars": [],
-          "table_name": "DBOALT.CUET001",
+          "table_name": "DBOALT.CTAT001",
           "sql_type": "SELECT"
         }
       ],
@@ -136,21 +136,21 @@
       "sql_statements": [
         {
           "label": "SQL-SEL-002",
-          "statement": "SELECT TASA_APLICADA FROM DBOALT.CUET002 WHERE NRO_CUENTA = :WS-NRO-CUENTA",
+          "statement": "SELECT TASA_APLICADA FROM DBOALT.CTAT002 WHERE NRO_CUENTA = :WS-NRO-CUENTA",
           "host_vars": [
             "WS-NRO-CUENTA"
           ],
-          "table_name": "DBOALT.CUET002",
+          "table_name": "DBOALT.CTAT002",
           "sql_type": "SELECT"
         },
         {
           "label": "SQL-UPD-001",
-          "statement": "UPDATE DBOALT.CUET002 SET INTERES_ACUMULADO = :WS-INTERES-CALC WHERE NRO_CUENTA = :WS-NRO-CUENTA",
+          "statement": "UPDATE DBOALT.CTAT002 SET INTERES_ACUMULADO = :WS-INTERES-CALC WHERE NRO_CUENTA = :WS-NRO-CUENTA",
           "host_vars": [
             "WS-INTERES-CALC",
             "WS-NRO-CUENTA"
           ],
-          "table_name": "DBOALT.CUET002",
+          "table_name": "DBOALT.CTAT002",
           "sql_type": "UPDATE"
         }
       ],
@@ -212,7 +212,7 @@
     "ALTAUDIT"
   ],
   "tables_accessed": [
-    "CUET001",
-    "CUET002"
+    "CTAT001",
+    "CTAT002"
   ]
 }
