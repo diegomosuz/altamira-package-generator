@@ -8,6 +8,7 @@ from xml.etree import ElementTree as ET
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
+from altamira_gen._paths import TEMPLATES_DIR
 from altamira_gen.domain.blueprint import PackageBlueprint
 from altamira_gen.generation.render_coordinator import RenderCoordinator
 from altamira_gen.generation.semantic_model import ProgramSemanticModel
@@ -16,7 +17,7 @@ from altamira_gen.registry.artifact_registry import ArtifactRegistry
 
 log = logging.getLogger(__name__)
 
-_TEMPLATES_ROOT = Path(__file__).parents[3] / "templates"
+_TEMPLATES_ROOT = TEMPLATES_DIR
 
 
 class Phase5Error(Exception):

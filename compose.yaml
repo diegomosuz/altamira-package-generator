@@ -8,12 +8,20 @@ services:
     env_file:
       - .env
     volumes:
-      # Paquetes generados
+      # Paquetes generados y workspace
       - ./output:/app/output
       # Directorio de ejecuciones (blueprints, métricas, reportes)
       - ./runs:/app/runs
       # Caché LLM opcional
       - ./.cache:/app/.cache
+      # Ejemplos de paquetes (solo lectura)
+      - ./examples:/app/examples:ro
+      # Fixtures de prueba (solo lectura)
+      - ./tests/fixtures:/app/fixtures:ro
     # Sobreescribir el comando desde docker compose run / docker compose exec
-    # Ejemplo: docker compose run altamira-gen generate --complexity MEDIA --unit "Préstamos"
+    # Ejemplos:
+    #   docker compose run altamira-gen generate --complexity BAJA --unit "Préstamos" --blueprint-file /app/fixtures/blueprints/prestamos_baja.json --semantic-fixtures /app/fixtures/semantic/prestamos_baja --seed 123
+    #   docker compose run altamira-gen validate /app/output/packages/<paquete>.zip
+    #   docker compose run altamira-gen inspect /app/output/packages/<paquete>.zip
+    #   docker compose run altamira-gen smoke-test --profiles BAJA,MEDIA
     command: ["--help"]

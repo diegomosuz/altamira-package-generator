@@ -2,6 +2,7 @@
 
 import json
 import random
+from datetime import UTC
 from pathlib import Path
 
 import typer
@@ -458,6 +459,94 @@ def providers() -> None:
     typer.echo(f"  Modelo         : {pwc_info['model']}")
     typer.echo(f"  Base URL       : {pwc_info['base_url_sanitized']}")
     _show_key_status("  API Key       ", bool(pwc_info["key_configured"]))
+
+
+@app.command(name="smoke-test")
+def smoke_test(
+    profiles: str = typer.Option(
+        "BAJA,MEDIA,ALTA,MUY_ALTA",
+        "--profiles",
+        help="Perfiles a probar, separados por coma. Ej: BAJA,MEDIA",
+    ),
+    seed: int = typer.Option(
+        42,
+        "--seed",
+        help="Semilla para reproducibilidad de los smoke tests.",
+    ),
+    output: Path = typer.Option(
+        Path("./output"),
+        "--output",
+        "-o",
+        help="Directorio de salida para los ZIPs generados.",
+    ),
+    report_dir: Path = typer.Option(
+        Path("./runs/smoke-tests"),
+        "--report-dir",
+        help="Directorio base donde se escribe el reporte consolidado.",
+    ),
+) -> None:
+    """Ejecuta smoke tests para los perfiles solicitados sin llamadas LLM reales.
+
+    BAJA/MEDIA: pipeline completa (Fases 5-8), verifica ZIP y SHA-256.
+    ALTA/MUY_ALTA: pipeline reducida (Fases 5-6), verifica métricas por programa.
+
+    El reporte se escribe en --report-dir/<timestamp>/report.json.
+    """
+    from datetime import datetime
+
+    from altamira_gen.smoke.report import write_report
+    from altamira_gen.smoke.runner import SmokeTestRunner
+
+    profile_list = [p.strip().upper() for p in profiles.split(",") if p.strip()]
+    if not profile_list:
+        typer.echo("[smoke-test] ERROR: --profiles no puede estar vacío", err=True)
+        raise typer.Exit(code=1)
+
+    typer.echo(f"[smoke-test] Perfiles: {', '.join(profile_list)} | seed={seed}")
+
+    timestamp = datetime.now(tz=UTC).strftime("%Y%m%dT%H%M%S")
+    effective_report_dir = report_dir / timestamp
+
+    runner = SmokeTestRunner(
+        seed=seed,
+        output_dir=output,
+        runs_dir=Path("./runs"),
+    )
+    results = runner.run(profile_list)
+
+    # Mostrar resultados por perfil
+    for r in results:
+        icon = "OK" if r.status == "PASS" else "FAIL"
+        typer.echo(
+            f"[smoke-test] [{icon}] {r.profile} — "
+            f"{r.total_programs} programas, "
+            f"{r.duration_seconds:.1f}s"
+            + (" (escala reducida)" if r.reduced_scale else "")
+        )
+        if r.zip_path:
+            typer.echo(f"  ZIP   : {r.zip_path}")
+        if r.sha256:
+            typer.echo(f"  SHA256: {r.sha256}")
+        for pm in r.per_program_metrics:
+            loc_tag = "OK" if pm.loc_in_range else "FUERA"
+            cyc_tag = "OK" if pm.cyclomatic_in_range else "FUERA"
+            typer.echo(
+                f"  {pm.physical_name}: LOC={pm.loc}[{loc_tag}] "
+                f"cyc={pm.cyclomatic}[{cyc_tag}] coup={pm.coupling}"
+            )
+        for msg in r.error_messages:
+            typer.echo(f"  ERROR: {msg}", err=True)
+
+    report_path = write_report(results, effective_report_dir)
+    typer.echo(f"[smoke-test] Reporte: {report_path}")
+
+    overall_pass = all(r.status == "PASS" for r in results)
+    if overall_pass:
+        typer.echo("[smoke-test] RESULTADO GLOBAL: PASS")
+        raise typer.Exit(code=0)
+    else:
+        typer.echo("[smoke-test] RESULTADO GLOBAL: FAIL", err=True)
+        raise typer.Exit(code=1)
 
 
 def _show_key_status(label: str, configured: bool) -> None:

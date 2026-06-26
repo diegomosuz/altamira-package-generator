@@ -4,7 +4,9 @@ from pathlib import Path
 
 import yaml
 
-_DEFAULT_CONFIG_DIR = Path(__file__).parents[3] / "config"
+from altamira_gen._paths import CONFIG_DIR
+
+_DEFAULT_CONFIG_DIR = CONFIG_DIR
 
 
 def load_external_program_names(config_dir: Path | None = None) -> set[str]:

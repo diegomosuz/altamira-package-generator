@@ -1,0 +1,53 @@
+# Control de versiones
+.git
+.gitignore
+
+# Entorno virtual y caché Python
+.venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info
+dist/
+build/
+
+# Variables de entorno y secretos — NUNCA en la imagen
+.env
+*.env
+.env.*
+!.env.example
+
+# Salidas y ejecuciones locales
+output/
+runs/
+.cache/
+
+# Herramientas de desarrollo
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# Documentación y archivos de proyecto no necesarios en runtime
+# README.md es requerido por hatchling para construir la distribución
+ARCHITECTURE.md
+PROMPTS.md
+ACCEPTANCE_TESTS.md
+SPEC_DECISIONS.md
+CLAUDE.md
+CLAUDE_CODE_STEPS.md
+schemas/
+
+# IDE y sistema operativo
+.vscode/
+.idea/
+*.swp
+*.DS_Store
+Thumbs.db
+
+# Tests — no forman parte de la imagen de producción
+tests/

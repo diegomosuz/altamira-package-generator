@@ -70,3 +70,7 @@ no_implicit_reexport = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-v --tb=short"
+markers = [
+    "slow: prueba lenta que puede tardar más de 60 segundos",
+    "docker: prueba que requiere Docker Desktop en ejecución",
+]

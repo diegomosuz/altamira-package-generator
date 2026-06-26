@@ -5,9 +5,10 @@ from pathlib import Path
 import yaml
 from pydantic import ValidationError
 
+from altamira_gen._paths import CONFIG_DIR
 from altamira_gen.domain.models import RegulationRef
 
-_DEFAULT_CONFIG_DIR = Path(__file__).parents[3] / "config"
+_DEFAULT_CONFIG_DIR = CONFIG_DIR
 
 
 class RegulatoryCatalog:

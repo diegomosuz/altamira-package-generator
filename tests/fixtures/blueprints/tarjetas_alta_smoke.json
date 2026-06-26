@@ -1,0 +1,177 @@
+{
+  "id": "bp-tarjetas-alta-smoke-001",
+  "run_id": "run-tarjetas-alta-smoke-001",
+  "complexity": "ALTA",
+  "unit_name": "Tarjetas",
+  "module_code": "TAR",
+  "systems": [
+    {
+      "id": "SYS-001",
+      "physical_name": "TARS01",
+      "description": "Sistema de gestion de tarjetas de credito y debito",
+      "programs": [
+        {
+          "id": "PGM-001",
+          "physical_name": "ARPTAR001",
+          "program_type": "BATCH",
+          "description": "Liquidacion mensual de consumos y cargos de tarjetas de credito",
+          "target_loc": 5000,
+          "target_cyclomatic": 40,
+          "target_coupling": 6,
+          "copybook_ids": ["CPB-001", "CPB-002"],
+          "table_ids": ["TAB-001", "TAB-002"],
+          "calls_internal": [],
+          "calls_external": ["SORT", "ALTAUDIT"],
+          "rule_ids": ["RN-001", "RN-002", "RN-003"]
+        },
+        {
+          "id": "PGM-002",
+          "physical_name": "ARPTAR002",
+          "program_type": "ONLINE",
+          "description": "Transaccion de autorizacion de consumo en linea",
+          "target_loc": 5500,
+          "target_cyclomatic": 45,
+          "target_coupling": 5,
+          "copybook_ids": ["CPB-001", "CPB-003"],
+          "table_ids": ["TAB-001", "TAB-003"],
+          "calls_internal": [],
+          "calls_external": ["ALTSECUR"],
+          "rule_ids": ["RN-004", "RN-005"]
+        },
+        {
+          "id": "PGM-003",
+          "physical_name": "ARPTAR003",
+          "program_type": "SUBROUTINE",
+          "description": "Subrutina de calculo de limites y disponible de tarjeta",
+          "target_loc": 4500,
+          "target_cyclomatic": 35,
+          "target_coupling": 5,
+          "copybook_ids": ["CPB-002", "CPB-004"],
+          "table_ids": ["TAB-002", "TAB-004"],
+          "calls_internal": [],
+          "calls_external": [],
+          "rule_ids": ["RN-006", "RN-007", "RN-008"]
+        },
+        {
+          "id": "PGM-004",
+          "physical_name": "ARPTAR004",
+          "program_type": "BATCH",
+          "description": "Proceso de cierre diario de operaciones de tarjeta",
+          "target_loc": 6000,
+          "target_cyclomatic": 50,
+          "target_coupling": 5,
+          "copybook_ids": ["CPB-003", "CPB-004"],
+          "table_ids": ["TAB-003", "TAB-005"],
+          "calls_internal": [],
+          "calls_external": ["ALTAUDIT"],
+          "rule_ids": ["RN-001", "RN-003", "RN-008"]
+        }
+      ],
+      "copybooks": [
+        {"id": "CPB-001", "physical_name": "ARCTAR001", "description": "Area de trabajo compartida del sistema de tarjetas", "copybook_type": "WORKING_STORAGE"},
+        {"id": "CPB-002", "physical_name": "ARCTAR002", "description": "Layout de registro de cabecera de tarjeta", "copybook_type": "WORKING_STORAGE"},
+        {"id": "CPB-003", "physical_name": "ARCTAR003", "description": "Layout de consumos y cargos de tarjeta", "copybook_type": "WORKING_STORAGE"},
+        {"id": "CPB-004", "physical_name": "ARCTAR004", "description": "Layout de limites y disponible de tarjeta", "copybook_type": "WORKING_STORAGE"}
+      ],
+      "tables": [
+        {
+          "id": "TAB-001", "physical_name": "TART001", "schema_name": "DBOALT",
+          "description": "Cabecera de tarjeta con datos maestros del plastico",
+          "columns": [
+            {"name": "NRO_TARJETA", "db2_type": "CHAR", "length": 16, "precision": null, "scale": null, "nullable": false, "primary_key": true, "description": "Numero de tarjeta enmascarado"},
+            {"name": "NRO_CLIENTE", "db2_type": "INTEGER", "length": null, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Numero de cliente bancario"},
+            {"name": "LIMITE_CREDITO", "db2_type": "DECIMAL", "length": 15, "precision": null, "scale": 2, "nullable": false, "primary_key": false, "description": "Limite de credito otorgado"},
+            {"name": "COD_ESTADO", "db2_type": "CHAR", "length": 2, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Estado: AC activo BL bloqueado CA cancelado"}
+          ],
+          "primary_keys": ["NRO_TARJETA"], "indexes": []
+        },
+        {
+          "id": "TAB-002", "physical_name": "TART002", "schema_name": "DBOALT",
+          "description": "Consumos y cargos de la tarjeta de credito",
+          "columns": [
+            {"name": "ID_CONSUMO", "db2_type": "INTEGER", "length": null, "precision": null, "scale": null, "nullable": false, "primary_key": true, "description": "Identificador unico del consumo"},
+            {"name": "NRO_TARJETA", "db2_type": "CHAR", "length": 16, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Numero de tarjeta asociada"},
+            {"name": "IMP_CONSUMO", "db2_type": "DECIMAL", "length": 15, "precision": null, "scale": 2, "nullable": false, "primary_key": false, "description": "Importe del consumo"}
+          ],
+          "primary_keys": ["ID_CONSUMO"], "indexes": []
+        },
+        {
+          "id": "TAB-003", "physical_name": "TART003", "schema_name": "DBOALT",
+          "description": "Autorizaciones de consumo en linea por tarjeta",
+          "columns": [
+            {"name": "ID_AUTORIZACION", "db2_type": "INTEGER", "length": null, "precision": null, "scale": null, "nullable": false, "primary_key": true, "description": "Identificador unico de la autorizacion"},
+            {"name": "NRO_TARJETA", "db2_type": "CHAR", "length": 16, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Tarjeta que solicita autorizacion"},
+            {"name": "IMP_SOLICITADO", "db2_type": "DECIMAL", "length": 15, "precision": null, "scale": 2, "nullable": false, "primary_key": false, "description": "Importe solicitado en la autorizacion"},
+            {"name": "COD_RESULTADO", "db2_type": "CHAR", "length": 2, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Resultado: AP aprobado RE rechazado"}
+          ],
+          "primary_keys": ["ID_AUTORIZACION"], "indexes": []
+        },
+        {
+          "id": "TAB-004", "physical_name": "TART004", "schema_name": "DBOALT",
+          "description": "Limites de credito y disponible por tarjeta",
+          "columns": [
+            {"name": "NRO_TARJETA", "db2_type": "CHAR", "length": 16, "precision": null, "scale": null, "nullable": false, "primary_key": true, "description": "Tarjeta con limites asignados"},
+            {"name": "LIMITE_TOTAL", "db2_type": "DECIMAL", "length": 15, "precision": null, "scale": 2, "nullable": false, "primary_key": false, "description": "Limite de credito total aprobado"},
+            {"name": "DISPONIBLE", "db2_type": "DECIMAL", "length": 15, "precision": null, "scale": 2, "nullable": false, "primary_key": false, "description": "Disponible actual para consumir"}
+          ],
+          "primary_keys": ["NRO_TARJETA"], "indexes": []
+        },
+        {
+          "id": "TAB-005", "physical_name": "TART005", "schema_name": "DBOALT",
+          "description": "Tabla parametrica de configuracion del sistema de tarjetas",
+          "columns": [
+            {"name": "COD_PARAMETRO", "db2_type": "CHAR", "length": 10, "precision": null, "scale": null, "nullable": false, "primary_key": true, "description": "Codigo del parametro"},
+            {"name": "VALOR_PARAMETRO", "db2_type": "VARCHAR", "length": 100, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Valor del parametro"}
+          ],
+          "primary_keys": ["COD_PARAMETRO"], "indexes": []
+        }
+      ]
+    }
+  ],
+  "jobs": [
+    {"id": "JOB-001", "physical_name": "ARJTAR001", "description": "Job de liquidacion mensual de tarjetas de credito", "step_program_ids": ["PGM-001"]},
+    {"id": "JOB-002", "physical_name": "ARJTAR002", "description": "Job de cierre diario de operaciones de tarjeta", "step_program_ids": ["PGM-004"]}
+  ],
+  "procs": [],
+  "bms_maps": [],
+  "batch_flows": [
+    {"id": "BFL-001", "name": "Liquidacion mensual de tarjetas", "description": "Procesa consumos y genera resumen mensual", "job_id": "JOB-001", "step_program_ids": ["PGM-001"], "frequency": "MONTHLY"},
+    {"id": "BFL-002", "name": "Cierre diario de tarjetas", "description": "Cierre de operaciones del dia para tarjetas", "job_id": "JOB-002", "step_program_ids": ["PGM-004"], "frequency": "DAILY"}
+  ],
+  "online_flows": [],
+  "rules": [
+    {"id": "RN-001", "name": "Validacion de limite de credito disponible", "description": "El importe solicitado no puede superar el disponible actual de la tarjeta", "condition": {"expression": "IMP-SOLICITADO > DISPONIBLE-ACTUAL", "input_fields": ["IMP-SOLICITADO", "DISPONIBLE-ACTUAL"]}, "action": {"description": "Rechazar autorizacion con codigo TAR-001", "output_fields": [], "error_code": "TAR-001", "error_message": "Limite de credito insuficiente"}, "priority": 1, "input_data": ["IMP-SOLICITADO", "NRO-TARJETA"], "parameters": {}, "regulation_id": null, "program_id": "PGM-001", "paragraph": "VALIDAR-DISPONIBLE", "xml_validation_id": "VAL-AR-TAR-001", "table_parameter_id": null, "test_cases": [{"scenario": "Importe menor al disponible", "expected": "Aprobado"}, {"scenario": "Importe supera disponible", "expected": "Rechazado TAR-001"}]},
+    {"id": "RN-002", "name": "Bloqueo de tarjeta cancelada", "description": "Una tarjeta en estado CA cancelado no puede procesar ninguna autorizacion", "condition": {"expression": "COD-ESTADO = 'CA'", "input_fields": ["COD-ESTADO"]}, "action": {"description": "Rechazar con codigo TAR-002", "output_fields": [], "error_code": "TAR-002", "error_message": "Tarjeta cancelada no puede operar"}, "priority": 2, "input_data": ["NRO-TARJETA"], "parameters": {}, "regulation_id": null, "program_id": "PGM-001", "paragraph": "VERIFICAR-ESTADO-TARJETA", "xml_validation_id": "VAL-AR-TAR-002", "table_parameter_id": null, "test_cases": [{"scenario": "Tarjeta activa", "expected": "Pasa control"}, {"scenario": "Tarjeta cancelada", "expected": "Rechazado TAR-002"}]},
+    {"id": "RN-003", "name": "Calculo de interes por financiamiento", "description": "El interes se calcula sobre el saldo no pagado al cierre del periodo anterior", "condition": {"expression": "SALDO-ANTERIOR > ZERO", "input_fields": ["SALDO-ANTERIOR"]}, "action": {"description": "Calcular y registrar cargo de interes", "output_fields": ["IMP-INTERES-FINANCIAMIENTO"], "error_code": null, "error_message": null}, "priority": 3, "input_data": ["SALDO-ANTERIOR", "TASA-FINANCIAMIENTO"], "parameters": {"TASA_BASE": "0.015"}, "regulation_id": "LEY-AR-25065", "program_id": "PGM-001", "paragraph": "CALCULAR-INTERES-FINANC", "xml_validation_id": "VAL-AR-TAR-003", "table_parameter_id": "PARM-RN-003", "test_cases": [{"scenario": "Saldo pendiente positivo", "expected": "Interes calculado"}, {"scenario": "Saldo en cero", "expected": "No genera cargo"}]},
+    {"id": "RN-004", "name": "Verificacion de tarjeta activa para online", "description": "Solo las tarjetas AC activo pueden recibir autorizaciones en linea", "condition": {"expression": "COD-ESTADO NOT = 'AC'", "input_fields": ["COD-ESTADO"]}, "action": {"description": "Denegar con codigo TAR-004", "output_fields": [], "error_code": "TAR-004", "error_message": "Tarjeta no habilitada para operar online"}, "priority": 4, "input_data": ["NRO-TARJETA"], "parameters": {}, "regulation_id": null, "program_id": "PGM-002", "paragraph": "VERIFICAR-HABILITACION", "xml_validation_id": "VAL-AR-TAR-004", "table_parameter_id": null, "test_cases": [{"scenario": "Tarjeta activa AC", "expected": "Autorizacion procesada"}, {"scenario": "Tarjeta bloqueada BL", "expected": "Denegada TAR-004"}]},
+    {"id": "RN-005", "name": "Tope de autorizaciones diarias", "description": "No pueden procesarse mas de quince autorizaciones diarias por plastico", "condition": {"expression": "CANT-AUTORIZACIONES-HOY >= 15", "input_fields": ["CANT-AUTORIZACIONES-HOY"]}, "action": {"description": "Rechazar con codigo TAR-005", "output_fields": [], "error_code": "TAR-005", "error_message": "Limite diario alcanzado"}, "priority": 5, "input_data": ["NRO-TARJETA", "FECHA-PROCESO"], "parameters": {"MAX_AUTORIZACIONES": "15"}, "regulation_id": null, "program_id": "PGM-002", "paragraph": "VALIDAR-TOPE-DIARIO", "xml_validation_id": "VAL-AR-TAR-005", "table_parameter_id": "PARM-RN-005", "test_cases": [{"scenario": "14 autorizaciones previas", "expected": "Aprobada"}, {"scenario": "15 autorizaciones previas", "expected": "Rechazada TAR-005"}]},
+    {"id": "RN-006", "name": "Limite minimo de credito para tarjeta", "description": "El limite de credito no puede ser inferior al minimo establecido en parametrica", "condition": {"expression": "LIMITE-CREDITO < LIMITE-MINIMO", "input_fields": ["LIMITE-CREDITO", "LIMITE-MINIMO"]}, "action": {"description": "Rechazar otorgamiento con TAR-006", "output_fields": [], "error_code": "TAR-006", "error_message": "Limite inferior al minimo permitido"}, "priority": 6, "input_data": ["LIMITE-CREDITO"], "parameters": {"LIMITE_MINIMO": "5000"}, "regulation_id": null, "program_id": "PGM-003", "paragraph": "VALIDAR-LIMITE-MINIMO", "xml_validation_id": "VAL-AR-TAR-006", "table_parameter_id": "PARM-RN-006", "test_cases": [{"scenario": "Limite mayor al minimo", "expected": "Aprobado"}, {"scenario": "Limite menor al minimo", "expected": "Rechazado TAR-006"}]},
+    {"id": "RN-007", "name": "Calculo de disponible con consumos pendientes", "description": "El disponible se calcula descontando consumos autorizados no pagados del limite total", "condition": {"expression": "LIMITE-TOTAL - CONSUMOS-PENDIENTES < ZERO", "input_fields": ["LIMITE-TOTAL", "CONSUMOS-PENDIENTES"]}, "action": {"description": "Fijar disponible en cero sin error", "output_fields": ["DISPONIBLE-CALCULADO"], "error_code": null, "error_message": null}, "priority": 7, "input_data": ["NRO-TARJETA", "LIMITE-TOTAL", "CONSUMOS-PENDIENTES"], "parameters": {}, "regulation_id": null, "program_id": "PGM-003", "paragraph": "CALCULAR-DISPONIBLE-REAL", "xml_validation_id": "VAL-AR-TAR-007", "table_parameter_id": null, "test_cases": [{"scenario": "Consumos menores al limite", "expected": "Disponible positivo"}, {"scenario": "Consumos superan limite", "expected": "Disponible en cero"}]},
+    {"id": "RN-008", "name": "Cierre sin consumos pendientes de liquidar", "description": "El cierre mensual solo puede ejecutarse si no hay consumos pendientes de liquidar", "condition": {"expression": "CANT-CONSUMOS-PENDIENTES > ZERO", "input_fields": ["CANT-CONSUMOS-PENDIENTES"]}, "action": {"description": "Abortar cierre con codigo TAR-008", "output_fields": [], "error_code": "TAR-008", "error_message": "Existen consumos pendientes de liquidar"}, "priority": 8, "input_data": ["FECHA-CIERRE"], "parameters": {}, "regulation_id": null, "program_id": "PGM-004", "paragraph": "VERIFICAR-CONSUMOS-PENDIENTES", "xml_validation_id": "VAL-AR-TAR-008", "table_parameter_id": null, "test_cases": [{"scenario": "Sin consumos pendientes", "expected": "Cierre ejecutado"}, {"scenario": "Con consumos pendientes", "expected": "Abortado TAR-008"}]}
+  ],
+  "external_dependencies": [
+    {"name": "ALTAUDIT", "dep_type": "PROGRAM", "description": "Modulo de auditoria Altamira"},
+    {"name": "ALTSECUR", "dep_type": "PROGRAM", "description": "Modulo de seguridad Altamira"},
+    {"name": "SORT", "dep_type": "PROGRAM", "description": "IBM DFSORT para ordenamiento"}
+  ],
+  "counts": {
+    "num_systems": 1,
+    "programs_per_system": [4],
+    "copybooks_per_system": [4],
+    "num_tables": 5,
+    "num_jobs": 2,
+    "num_procs": 0,
+    "num_bms_maps": 0,
+    "num_online_flows": 0,
+    "num_batch_flows": 2,
+    "num_rules": 8
+  },
+  "metric_targets": {
+    "loc_by_program": [5000, 5500, 4500, 6000],
+    "cyclomatic_by_program": [40, 45, 35, 50],
+    "coupling_by_program": [6, 5, 5, 5]
+  },
+  "catalog_hashes": {},
+  "blueprint_hash": "",
+  "created_at": "2026-06-26T00:00:00+00:00"
+}

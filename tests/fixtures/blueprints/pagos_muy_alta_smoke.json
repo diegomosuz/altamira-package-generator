@@ -1,0 +1,161 @@
+{
+  "id": "bp-pagos-muy-alta-smoke-001",
+  "run_id": "run-pagos-muy-alta-smoke-001",
+  "complexity": "MUY_ALTA",
+  "unit_name": "Pagos",
+  "module_code": "PAG",
+  "systems": [
+    {
+      "id": "SYS-001",
+      "physical_name": "PAGS01",
+      "description": "Sistema de pagos de servicios y transferencias bancarias",
+      "programs": [
+        {
+          "id": "PGM-001",
+          "physical_name": "ARPPAG001",
+          "program_type": "ONLINE",
+          "description": "Transaccion de pago de servicio con validacion multi-canal",
+          "target_loc": 9000,
+          "target_cyclomatic": 85,
+          "target_coupling": 6,
+          "copybook_ids": ["CPB-001", "CPB-002", "CPB-003"],
+          "table_ids": ["TAB-001", "TAB-002", "TAB-003"],
+          "calls_internal": [],
+          "calls_external": ["ALTSECUR", "ALTAUDIT"],
+          "rule_ids": ["RN-001", "RN-002", "RN-003", "RN-004", "RN-005"]
+        },
+        {
+          "id": "PGM-002",
+          "physical_name": "ARPPAG002",
+          "program_type": "BATCH",
+          "description": "Proceso de liquidacion y conciliacion diaria de pagos procesados",
+          "target_loc": 10000,
+          "target_cyclomatic": 90,
+          "target_coupling": 5,
+          "copybook_ids": ["CPB-001", "CPB-004", "CPB-005"],
+          "table_ids": ["TAB-001", "TAB-004", "TAB-005"],
+          "calls_internal": [],
+          "calls_external": ["SORT", "ALTAUDIT"],
+          "rule_ids": ["RN-001", "RN-002", "RN-003"]
+        },
+        {
+          "id": "PGM-003",
+          "physical_name": "ARPPAG003",
+          "program_type": "SUBROUTINE",
+          "description": "Subrutina de validacion de cuentas destino y saldo disponible",
+          "target_loc": 8500,
+          "target_cyclomatic": 80,
+          "target_coupling": 5,
+          "copybook_ids": ["CPB-002", "CPB-003", "CPB-005"],
+          "table_ids": ["TAB-002", "TAB-003", "TAB-005"],
+          "calls_internal": [],
+          "calls_external": [],
+          "rule_ids": ["RN-004", "RN-005"]
+        }
+      ],
+      "copybooks": [
+        {"id": "CPB-001", "physical_name": "ARCPAG001", "description": "Area de trabajo compartida del sistema de pagos", "copybook_type": "WORKING_STORAGE"},
+        {"id": "CPB-002", "physical_name": "ARCPAG002", "description": "Layout de cabecera de transaccion de pago", "copybook_type": "WORKING_STORAGE"},
+        {"id": "CPB-003", "physical_name": "ARCPAG003", "description": "Layout de detalle de pago con datos de cuenta destino", "copybook_type": "WORKING_STORAGE"},
+        {"id": "CPB-004", "physical_name": "ARCPAG004", "description": "Layout de registro de conciliacion diaria", "copybook_type": "WORKING_STORAGE"},
+        {"id": "CPB-005", "physical_name": "ARCPAG005", "description": "Layout de parametros de validacion de cuentas", "copybook_type": "WORKING_STORAGE"}
+      ],
+      "tables": [
+        {
+          "id": "TAB-001", "physical_name": "PAGT001", "schema_name": "DBOALT",
+          "description": "Cabecera de transaccion de pago con datos del canal y emisor",
+          "columns": [
+            {"name": "ID_PAGO", "db2_type": "INTEGER", "length": null, "precision": null, "scale": null, "nullable": false, "primary_key": true, "description": "Identificador unico del pago"},
+            {"name": "NRO_CUENTA_ORIGEN", "db2_type": "CHAR", "length": 20, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Cuenta de debito del pago"},
+            {"name": "IMP_PAGO", "db2_type": "DECIMAL", "length": 15, "precision": null, "scale": 2, "nullable": false, "primary_key": false, "description": "Importe del pago"},
+            {"name": "COD_ESTADO", "db2_type": "CHAR", "length": 2, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Estado: PE pendiente PR procesado ER error"}
+          ],
+          "primary_keys": ["ID_PAGO"], "indexes": []
+        },
+        {
+          "id": "TAB-002", "physical_name": "PAGT002", "schema_name": "DBOALT",
+          "description": "Detalle del servicio y empresa receptora del pago",
+          "columns": [
+            {"name": "ID_PAGO", "db2_type": "INTEGER", "length": null, "precision": null, "scale": null, "nullable": false, "primary_key": true, "description": "Referencia al pago"},
+            {"name": "COD_EMPRESA", "db2_type": "CHAR", "length": 10, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Codigo de empresa receptora"},
+            {"name": "NRO_REFERENCIA", "db2_type": "CHAR", "length": 20, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Numero de referencia del servicio"}
+          ],
+          "primary_keys": ["ID_PAGO"], "indexes": []
+        },
+        {
+          "id": "TAB-003", "physical_name": "PAGT003", "schema_name": "DBOALT",
+          "description": "Cuentas habilitadas como destino de pagos y transferencias",
+          "columns": [
+            {"name": "NRO_CUENTA_DESTINO", "db2_type": "CHAR", "length": 20, "precision": null, "scale": null, "nullable": false, "primary_key": true, "description": "Cuenta habilitada como destino"},
+            {"name": "COD_BANCO_DESTINO", "db2_type": "CHAR", "length": 3, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Codigo del banco destino en COELSA"},
+            {"name": "COD_ESTADO_CUENTA", "db2_type": "CHAR", "length": 2, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Estado de la cuenta destino: AC activa CE cerrada"}
+          ],
+          "primary_keys": ["NRO_CUENTA_DESTINO"], "indexes": []
+        },
+        {
+          "id": "TAB-004", "physical_name": "PAGT004", "schema_name": "DBOALT",
+          "description": "Registro de conciliacion con empresa receptora del pago",
+          "columns": [
+            {"name": "ID_CONCILIACION", "db2_type": "INTEGER", "length": null, "precision": null, "scale": null, "nullable": false, "primary_key": true, "description": "Identificador del registro de conciliacion"},
+            {"name": "ID_PAGO", "db2_type": "INTEGER", "length": null, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Pago conciliado"},
+            {"name": "FEC_CONCILIACION", "db2_type": "DATE", "length": null, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Fecha de conciliacion"},
+            {"name": "COD_RESULTADO_CONC", "db2_type": "CHAR", "length": 2, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Resultado: OK conciliado DI diferencia"}
+          ],
+          "primary_keys": ["ID_CONCILIACION"], "indexes": []
+        },
+        {
+          "id": "TAB-005", "physical_name": "PAGT005", "schema_name": "DBOALT",
+          "description": "Tabla parametrica de limites y configuracion del sistema de pagos",
+          "columns": [
+            {"name": "COD_PARAMETRO", "db2_type": "CHAR", "length": 10, "precision": null, "scale": null, "nullable": false, "primary_key": true, "description": "Codigo del parametro"},
+            {"name": "VALOR_PARAMETRO", "db2_type": "VARCHAR", "length": 100, "precision": null, "scale": null, "nullable": false, "primary_key": false, "description": "Valor del parametro"}
+          ],
+          "primary_keys": ["COD_PARAMETRO"], "indexes": []
+        }
+      ]
+    }
+  ],
+  "jobs": [
+    {"id": "JOB-001", "physical_name": "ARJPAG001", "description": "Job de liquidacion y conciliacion diaria de pagos", "step_program_ids": ["PGM-002"]},
+    {"id": "JOB-002", "physical_name": "ARJPAG002", "description": "Job de reintento de pagos rechazados", "step_program_ids": ["PGM-001"]}
+  ],
+  "procs": [],
+  "bms_maps": [],
+  "batch_flows": [
+    {"id": "BFL-001", "name": "Liquidacion diaria de pagos", "description": "Liquida y concilia todos los pagos procesados en el dia", "job_id": "JOB-001", "step_program_ids": ["PGM-002"], "frequency": "DAILY"},
+    {"id": "BFL-002", "name": "Reintento de pagos rechazados", "description": "Reprocesa pagos que fallaron por errores transitorios", "job_id": "JOB-002", "step_program_ids": ["PGM-001"], "frequency": "DAILY"}
+  ],
+  "online_flows": [],
+  "rules": [
+    {"id": "RN-001", "name": "Saldo suficiente en cuenta origen para el pago", "description": "El saldo disponible en la cuenta de debito debe cubrir el importe total del pago mas comisiones", "condition": {"expression": "SALDO-DISPONIBLE < IMP-PAGO + IMP-COMISION", "input_fields": ["SALDO-DISPONIBLE", "IMP-PAGO", "IMP-COMISION"]}, "action": {"description": "Rechazar el pago con codigo PAG-001", "output_fields": [], "error_code": "PAG-001", "error_message": "Saldo insuficiente para procesar el pago"}, "priority": 1, "input_data": ["NRO-CUENTA-ORIGEN", "IMP-PAGO"], "parameters": {}, "regulation_id": null, "program_id": "PGM-001", "paragraph": "VALIDAR-SALDO-ORIGEN", "xml_validation_id": "VAL-AR-PAG-001", "table_parameter_id": null, "test_cases": [{"scenario": "Saldo suficiente", "expected": "Pago aprobado"}, {"scenario": "Saldo insuficiente", "expected": "Rechazado PAG-001"}]},
+    {"id": "RN-002", "name": "Cuenta destino activa y habilitada", "description": "La cuenta destino debe estar en estado AC activa para recibir el pago", "condition": {"expression": "COD-ESTADO-CUENTA NOT = 'AC'", "input_fields": ["COD-ESTADO-CUENTA"]}, "action": {"description": "Rechazar el pago con codigo PAG-002", "output_fields": [], "error_code": "PAG-002", "error_message": "Cuenta destino no habilitada para recibir pagos"}, "priority": 2, "input_data": ["NRO-CUENTA-DESTINO"], "parameters": {}, "regulation_id": null, "program_id": "PGM-001", "paragraph": "VERIFICAR-CUENTA-DESTINO", "xml_validation_id": "VAL-AR-PAG-002", "table_parameter_id": null, "test_cases": [{"scenario": "Cuenta destino activa", "expected": "Habilitada para recibir"}, {"scenario": "Cuenta destino cerrada", "expected": "Rechazado PAG-002"}]},
+    {"id": "RN-003", "name": "Limite diario de pagos por cuenta", "description": "Una cuenta no puede procesar pagos por un importe total diario superior al limite establecido", "condition": {"expression": "TOTAL-PAGOS-HOY + IMP-PAGO > LIMITE-DIARIO", "input_fields": ["TOTAL-PAGOS-HOY", "IMP-PAGO", "LIMITE-DIARIO"]}, "action": {"description": "Rechazar con codigo PAG-003 y notificar limite excedido", "output_fields": [], "error_code": "PAG-003", "error_message": "Limite diario de pagos excedido"}, "priority": 3, "input_data": ["NRO-CUENTA-ORIGEN", "IMP-PAGO"], "parameters": {"LIMITE_DIARIO_DEFAULT": "500000"}, "regulation_id": "BCBS-189", "program_id": "PGM-002", "paragraph": "VALIDAR-LIMITE-DIARIO", "xml_validation_id": "VAL-AR-PAG-003", "table_parameter_id": "PARM-RN-003", "test_cases": [{"scenario": "Pagos del dia menores al limite", "expected": "Aprobado"}, {"scenario": "Pagos del dia superan limite", "expected": "Rechazado PAG-003"}]},
+    {"id": "RN-004", "name": "Validacion de empresa receptora habilitada", "description": "Solo pueden procesarse pagos a empresas registradas y habilitadas en el catalogo de empresas adheridas", "condition": {"expression": "COD-EMPRESA NOT IN EMPRESAS-HABILITADAS", "input_fields": ["COD-EMPRESA"]}, "action": {"description": "Rechazar con codigo PAG-004", "output_fields": [], "error_code": "PAG-004", "error_message": "Empresa receptora no habilitada en el sistema"}, "priority": 4, "input_data": ["COD-EMPRESA"], "parameters": {}, "regulation_id": null, "program_id": "PGM-003", "paragraph": "VERIFICAR-EMPRESA-HABILITADA", "xml_validation_id": "VAL-AR-PAG-004", "table_parameter_id": null, "test_cases": [{"scenario": "Empresa habilitada en catalogo", "expected": "Pago procesado"}, {"scenario": "Empresa no registrada", "expected": "Rechazado PAG-004"}]},
+    {"id": "RN-005", "name": "Importe minimo de pago por tipo de servicio", "description": "El importe del pago no puede ser inferior al minimo establecido para el tipo de servicio en la tabla parametrica", "condition": {"expression": "IMP-PAGO < IMPORTE-MINIMO-SERVICIO", "input_fields": ["IMP-PAGO", "IMPORTE-MINIMO-SERVICIO"]}, "action": {"description": "Rechazar con codigo PAG-005", "output_fields": [], "error_code": "PAG-005", "error_message": "Importe inferior al minimo permitido para el servicio"}, "priority": 5, "input_data": ["IMP-PAGO", "COD-EMPRESA"], "parameters": {"IMPORTE_MINIMO_DEFAULT": "1.00"}, "regulation_id": null, "program_id": "PGM-003", "paragraph": "VALIDAR-IMPORTE-MINIMO", "xml_validation_id": "VAL-AR-PAG-005", "table_parameter_id": "PARM-RN-005", "test_cases": [{"scenario": "Importe mayor al minimo", "expected": "Aprobado"}, {"scenario": "Importe menor al minimo", "expected": "Rechazado PAG-005"}]}
+  ],
+  "external_dependencies": [
+    {"name": "ALTAUDIT", "dep_type": "PROGRAM", "description": "Modulo de auditoria Altamira"},
+    {"name": "ALTSECUR", "dep_type": "PROGRAM", "description": "Modulo de seguridad Altamira"},
+    {"name": "SORT", "dep_type": "PROGRAM", "description": "IBM DFSORT para ordenamiento"}
+  ],
+  "counts": {
+    "num_systems": 1,
+    "programs_per_system": [3],
+    "copybooks_per_system": [5],
+    "num_tables": 5,
+    "num_jobs": 2,
+    "num_procs": 0,
+    "num_bms_maps": 0,
+    "num_online_flows": 0,
+    "num_batch_flows": 2,
+    "num_rules": 5
+  },
+  "metric_targets": {
+    "loc_by_program": [9000, 10000, 8500],
+    "cyclomatic_by_program": [85, 90, 80],
+    "coupling_by_program": [6, 5, 5]
+  },
+  "catalog_hashes": {},
+  "blueprint_hash": "",
+  "created_at": "2026-06-26T00:00:00+00:00"
+}

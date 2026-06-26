@@ -5,7 +5,9 @@ from xml.etree import ElementTree as ET
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
-_TEMPLATES_ROOT = Path(__file__).parents[3] / "templates"
+from altamira_gen._paths import TEMPLATES_DIR
+
+_TEMPLATES_ROOT = TEMPLATES_DIR
 
 
 def _make_env(subdir: str) -> Environment:
