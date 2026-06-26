@@ -11,7 +11,7 @@ from altamira_gen.validation.models import (
     ValidationSeverity,
 )
 
-_CTM_JOB_REF = re.compile(r'\bJOBNAME\s*=\s*["\']?([A-Z0-9#@$-]{1,8})["\']?', re.IGNORECASE)
+_CTM_JOB_REF = re.compile(r'\bJOBNAME\s*=\s*["\']?([A-Z0-9#@$-]{1,9})["\']?', re.IGNORECASE)
 
 
 def _err(

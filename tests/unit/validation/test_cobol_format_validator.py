@@ -19,7 +19,7 @@ def test_valid_cobol_no_issues(full_workspace):
 
 def test_line_too_long(full_workspace):
     ws = full_workspace.workspace
-    cobol = ws / "01-codigo" / "cobol" / "TSTP001.cbl"
+    cobol = ws / "01-codigo" / "cobol" / "ARPTST001.cbl"
     content = cobol.read_text(encoding="utf-8")
     # Agregar una línea de 80 caracteres
     long_line = "       " + "A" * 66  # total 73 chars
@@ -30,13 +30,13 @@ def test_line_too_long(full_workspace):
 
 def test_missing_division_error(full_workspace):
     ws = full_workspace.workspace
-    cobol = ws / "01-codigo" / "cobol" / "TSTP001.cbl"
+    cobol = ws / "01-codigo" / "cobol" / "ARPTST001.cbl"
     # Escribir COBOL sin PROCEDURE DIVISION
     _write_cobol(
         cobol,
         [
             "       IDENTIFICATION DIVISION.",
-            "       PROGRAM-ID. TSTP001.",
+            "       PROGRAM-ID. ARPTST001.",
             "       DATA DIVISION.",
             "       WORKING-STORAGE SECTION.",
             "       01  WS-X PIC 9(4).",
@@ -48,7 +48,7 @@ def test_missing_division_error(full_workspace):
 
 def test_tab_is_warning(full_workspace):
     ws = full_workspace.workspace
-    cobol = ws / "01-codigo" / "cobol" / "TSTP001.cbl"
+    cobol = ws / "01-codigo" / "cobol" / "ARPTST001.cbl"
     content = cobol.read_text(encoding="utf-8")
     cobol.write_text(content + "\n\t    MOVE 1 TO WS-X.", encoding="utf-8")
     issues = CobolFormatValidator().validate(full_workspace)
@@ -57,7 +57,7 @@ def test_tab_is_warning(full_workspace):
 
 def test_placeholder_error(full_workspace):
     ws = full_workspace.workspace
-    cobol = ws / "01-codigo" / "cobol" / "TSTP001.cbl"
+    cobol = ws / "01-codigo" / "cobol" / "ARPTST001.cbl"
     content = cobol.read_text(encoding="utf-8")
     cobol.write_text(content + "\n       MOVE {{ valor }} TO WS-X.", encoding="utf-8")
     issues = CobolFormatValidator().validate(full_workspace)

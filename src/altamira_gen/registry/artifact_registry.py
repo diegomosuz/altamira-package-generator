@@ -4,7 +4,6 @@ from altamira_gen.domain.blueprint import PackageBlueprint, ProgramBlueprint
 from altamira_gen.registry.artifact_entry import (
     ArtifactEntry,
     ArtifactType,
-    dclgen_name,
     path_for,
 )
 
@@ -21,6 +20,7 @@ class ArtifactRegistry:
         self._entries: dict[str, ArtifactEntry] = {}
         self._by_physical: dict[str, str] = {}
         self._by_path: dict[str, str] = {}
+        self._rule_val_ids: dict[str, str] = {}  # rule_id → val logical_id
         self._build()
 
     # ------------------------------------------------------------------
@@ -41,6 +41,7 @@ class ArtifactRegistry:
 
     def _build(self) -> None:
         bp = self._blueprint
+        mod = bp.module_code
 
         # Externos
         for ext in bp.external_dependencies:
@@ -56,6 +57,7 @@ class ArtifactRegistry:
             )
 
         # Sistemas, copybooks, tablas, programas
+        global_tbl_idx = 0
         for sys in bp.systems:
             for cb in sys.copybooks:
                 self._add(
@@ -68,6 +70,7 @@ class ArtifactRegistry:
                     )
                 )
             for tbl in sys.tables:
+                global_tbl_idx += 1
                 self._add(
                     ArtifactEntry(
                         logical_id=tbl.id,
@@ -77,7 +80,8 @@ class ArtifactRegistry:
                         system_id=sys.id,
                     )
                 )
-                dname = dclgen_name(tbl.physical_name)
+                # DCLGEN: ARD{MOD}{NNN} con extensión .dclgen (contador global)
+                dname = f"ARD{mod}{global_tbl_idx:03d}"
                 dclgen_id = f"DCL-{tbl.id}"
                 self._add(
                     ArtifactEntry(
@@ -137,24 +141,25 @@ class ArtifactRegistry:
                 )
             )
 
-        # Validaciones XML (una por regla con xml_validation_id)
-        for rule in bp.rules:
-            if rule.xml_validation_id:
-                val_phys = rule.xml_validation_id
-                self._add(
-                    ArtifactEntry(
-                        logical_id=rule.xml_validation_id,
-                        artifact_type=ArtifactType.VALIDACION,
-                        physical_name=val_phys,
-                        relative_path=path_for(ArtifactType.VALIDACION, val_phys),
-                        rule_ids=[rule.id],
-                        metadata={"rule_id": rule.id},
-                    )
+        # Validaciones XML: una por regla, auto-generadas (VAL-AR-{MOD}-{NNN})
+        for rule_idx, rule in enumerate(bp.rules, 1):
+            val_phys = f"VAL-AR-{mod}-{rule_idx:03d}"
+            val_logical_id = val_phys
+            self._rule_val_ids[rule.id] = val_logical_id
+            self._add(
+                ArtifactEntry(
+                    logical_id=val_logical_id,
+                    artifact_type=ArtifactType.VALIDACION,
+                    physical_name=val_phys,
+                    relative_path=path_for(ArtifactType.VALIDACION, val_phys),
+                    rule_ids=[rule.id],
+                    metadata={"rule_id": rule.id},
                 )
+            )
 
-        # Flujos online → operativa + dialogo
-        for online_flow in bp.online_flows:
-            op_phys = f"OP-{online_flow.id}"
+        # Flujos online → operativa (OP-AR-{MOD}-{NNN}) + dialogo (DLG-AR-{MOD}-{NNN})
+        for flow_idx, online_flow in enumerate(bp.online_flows, 1):
+            op_phys = f"OP-AR-{mod}-{flow_idx:03d}"
             self._add(
                 ArtifactEntry(
                     logical_id=f"OPE-{online_flow.id}",
@@ -164,7 +169,7 @@ class ArtifactRegistry:
                     metadata={"flow_id": online_flow.id},
                 )
             )
-            dlg_phys = f"DLG-{online_flow.id}"
+            dlg_phys = f"DLG-AR-{mod}-{flow_idx:03d}"
             self._add(
                 ArtifactEntry(
                     logical_id=f"DLG-{online_flow.id}",
@@ -175,9 +180,9 @@ class ArtifactRegistry:
                 )
             )
 
-        # Control-M: un chain por batch flow
-        for batch_flow in bp.batch_flows:
-            ctm_phys = f"CTM-{batch_flow.id}"
+        # Control-M: CMD_AR_{MOD}_{NNN} por batch flow
+        for flow_idx, batch_flow in enumerate(bp.batch_flows, 1):
+            ctm_phys = f"CMD_AR_{mod}_{flow_idx:03d}"
             self._add(
                 ArtifactEntry(
                     logical_id=f"CTM-{batch_flow.id}",
@@ -269,6 +274,15 @@ class ArtifactRegistry:
     def dclgen_for_table(self, table_logical_id: str) -> ArtifactEntry:
         dclgen_id = f"DCL-{table_logical_id}"
         return self.get(dclgen_id)
+
+    def val_id_for_rule(self, rule_id: str) -> str:
+        """Retorna el logical_id de la validación XML auto-generada para una regla."""
+        try:
+            return self._rule_val_ids[rule_id]
+        except KeyError:
+            raise RegistryError(
+                f"No se encontró validación XML para regla {rule_id!r}"
+            ) from None
 
     @property
     def blueprint(self) -> PackageBlueprint:

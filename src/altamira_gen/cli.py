@@ -1,5 +1,6 @@
 """Interfaz de línea de comandos de Altamira Gen."""
 
+import json
 import random
 from pathlib import Path
 
@@ -10,6 +11,8 @@ from altamira_gen.domain.models import ComplexityLevel, GenerationRequest, Quant
 from altamira_gen.generation.phase5_service import Phase5Error, Phase5Service
 from altamira_gen.generation.phase6_service import Phase6Service
 from altamira_gen.llm.factory import create_provider, provider_status
+from altamira_gen.packaging.package_builder import PackageBuilder, PackageBuildError
+from altamira_gen.packaging.zip_inspector import inspect_zip
 from altamira_gen.planning.complexity_profiles import ComplexityProfileRepository
 from altamira_gen.planning.functional_planner import FunctionalPlanner
 from altamira_gen.planning.name_allocator import PhysicalNameAllocator
@@ -57,8 +60,11 @@ def generate(
         Path("./output"),
         "--output",
         "-o",
-        help="Directorio de salida para el paquete ZIP (Fase 6+). "
-        "El workspace se genera siempre en runs/<run_id>/workspace/.",
+        help=(
+            "Directorio base de salida. "
+            "El ZIP se guarda en output/packages/; "
+            "el workspace en output/workspace/<run_id>/."
+        ),
     ),
     module_code: str | None = typer.Option(
         None,
@@ -83,7 +89,7 @@ def generate(
 
     Cuando se proporcionan --blueprint-file y --semantic-fixtures, la generación
     es completamente determinística: no se realizan llamadas a ningún proveedor LLM.
-    El workspace queda en runs/<run_id>/workspace/.
+    El workspace queda en output/workspace/<run_id>/ y el ZIP en output/packages/.
     """
     cfg = get_settings()
     effective_seed = seed if seed is not None else random.randint(0, 2**32 - 1)
@@ -130,21 +136,23 @@ def generate(
         blueprint = planner.create_blueprint(request, allocation)
 
     run_id = blueprint.run_id
-    typer.echo(f"[altamira-gen] run_id={run_id}")
+    typer.echo(f"[altamira-gen] Blueprint preparado — run_id={run_id}")
     typer.echo(f"[altamira-gen] Sistemas: {len(blueprint.systems)}")
     num_progs = blueprint.counts.total_programs if blueprint.counts else 0
     typer.echo(f"[altamira-gen] Programas: {num_progs}")
     typer.echo(f"[altamira-gen] Reglas: {len(blueprint.rules)}")
-    typer.echo(f"[altamira-gen] Blueprint en: {runs_dir / run_id / 'blueprint.json'}")
 
     # Fase 5: render del workspace cuando se proporcionan fixtures semánticos
     if semantic_fixtures is not None:
         run_dir = runs_dir / run_id
+        workspace_dir = output / "workspace" / run_id
+
         service = Phase5Service(
             blueprint=blueprint,
             run_dir=run_dir,
             fixture_dir=semantic_fixtures,
             seed=effective_seed,
+            workspace_dir=workspace_dir,
         )
         try:
             result = service.run()
@@ -156,12 +164,16 @@ def generate(
             raise typer.Exit(code=1) from exc
 
         typer.echo("[altamira-gen] Registry construido")
-        typer.echo(f"[altamira-gen] Modelos semánticos cargados: {result.semantic_models_loaded}")
-        typer.echo(f"[altamira-gen] Artefactos renderizados: {result.total_artifacts}")
+        typer.echo(
+            f"[altamira-gen] Modelos semánticos preparados "
+            f"({result.semantic_models_loaded} programas)"
+        )
+        typer.echo(
+            f"[altamira-gen] Artefactos renderizados ({result.total_artifacts} total)"
+        )
         for art_type, count in sorted(result.artifact_counts.items()):
             typer.echo(f"[altamira-gen]   {art_type}: {count}")
         typer.echo(f"[altamira-gen] Workspace: {result.workspace}")
-        typer.echo("[altamira-gen] Generación parcial Fase 5 completada")
 
         # Fase 6: métricas y expansión
         try:
@@ -179,16 +191,33 @@ def generate(
             typer.echo(f"[altamira-gen] ERROR Fase 6: {exc}", err=True)
             raise typer.Exit(code=1) from exc
 
-        total_loc = metrics_result.metrics.total_business_loc
-        med_cyc = metrics_result.metrics.median_cyclomatic
-        total_coup = metrics_result.metrics.total_coupling
+        # Métricas iniciales
+        im = metrics_result.initial_metrics
         typer.echo(
-            f"[altamira-gen] Métricas: LOC={total_loc}, "
-            f"ciclomática-med={med_cyc:.1f}, acoplamiento={total_coup}"
+            f"[altamira-gen] Métricas iniciales: "
+            f"LOC={im.total_business_loc}, "
+            f"ciclomática-mediana={im.median_cyclomatic:.1f}, "
+            f"acoplamiento={im.total_coupling}, "
+            f"clasificación={im.package_classification.value}"
         )
         typer.echo(
-            f"[altamira-gen] Expansión: {metrics_result.iterations_run} iteración(es), "
-            f"en-rango={metrics_result.all_in_range}"
+            f"[altamira-gen] Expansión: {metrics_result.iterations_run} iteración(es)"
+        )
+
+        # Métricas finales
+        fm = metrics_result.metrics
+        classification_matches = blueprint.complexity == fm.package_classification
+        coincide_str = "sí" if classification_matches else "no"
+        typer.echo(
+            f"[altamira-gen] Métricas finales: "
+            f"LOC={fm.total_business_loc}, "
+            f"ciclomática-mediana={fm.median_cyclomatic:.1f}, "
+            f"acoplamiento={fm.total_coupling}"
+        )
+        typer.echo(
+            f"[altamira-gen]   clasificación calculada={fm.package_classification.value}, "
+            f"solicitada={blueprint.complexity.value}, "
+            f"coincide={coincide_str}"
         )
         typer.echo(f"[altamira-gen] metrics.json: {metrics_result.metrics_path}")
 
@@ -208,21 +237,50 @@ def generate(
             raise typer.Exit(code=1) from exc
 
         final_report = repair_outcome.final_report
-        typer.echo(
-            f"[altamira-gen] Validación: {final_report.error_count} errores, "
-            f"{final_report.warning_count} warnings, "
-            f"ciclos={repair_outcome.cycles_run}"
-        )
         if final_report.has_errors:
             typer.echo(
-                "[altamira-gen] AVISO: quedan errores de validación sin resolver. "
-                "Revisar validation-report.json.",
+                f"[altamira-gen] Validación: {final_report.error_count} errores, "
+                f"{final_report.warning_count} warnings — hay errores sin resolver",
                 err=True,
             )
         else:
-            typer.echo("[altamira-gen] Validación superada — sin errores")
-        vr_path = run_dir / "validation-report.json"
-        typer.echo(f"[altamira-gen] validation-report.json: {vr_path}")
+            typer.echo(
+                f"[altamira-gen] Validación: OK "
+                f"({final_report.error_count} errores, "
+                f"{final_report.warning_count} warnings, "
+                f"ciclos={repair_outcome.cycles_run})"
+            )
+
+        # Fase 8: empaquetado ZIP
+        if not final_report.has_errors:
+            try:
+                builder = PackageBuilder(
+                    blueprint=blueprint,
+                    registry=registry,
+                    workspace=result.workspace,
+                    run_dir=run_dir,
+                    metrics=metrics_result.metrics,
+                    validation_report=final_report,
+                    output_dir=output,
+                    seed=effective_seed,
+                )
+                pkg_result = builder.build()
+            except PackageBuildError as exc:
+                typer.echo(f"[altamira-gen] ERROR Fase 8: {exc}", err=True)
+                raise typer.Exit(code=1) from exc
+            except Exception as exc:
+                typer.echo(f"[altamira-gen] ERROR inesperado en empaquetado: {exc}", err=True)
+                raise typer.Exit(code=1) from exc
+
+            typer.echo(f"[altamira-gen] ZIP: {pkg_result.zip_path}")
+            typer.echo(f"[altamira-gen] SHA-256: {pkg_result.zip_sha256}")
+            typer.echo("[altamira-gen] Generación completada")
+            typer.echo(f"[altamira-gen] result.json: {pkg_result.result_path}")
+        else:
+            typer.echo(
+                "[altamira-gen] Empaquetado omitido — hay errores de validación.",
+                err=True,
+            )
 
     raise typer.Exit(code=0)
 
@@ -231,7 +289,7 @@ def generate(
 def validate(
     package: Path = typer.Argument(
         ...,
-        help="Ruta al workspace o directorio del paquete a validar.",
+        help="Ruta al workspace, directorio o archivo .zip a validar.",
         exists=True,
     ),
     blueprint_file: Path | None = typer.Option(
@@ -240,28 +298,47 @@ def validate(
         help="Blueprint JSON requerido para validación cruzada.",
     ),
 ) -> None:
-    """Valida la estructura y coherencia de un workspace o directorio Altamira.
+    """Valida la estructura y coherencia de un workspace o archivo ZIP Altamira.
 
     Sale con código 0 si no hay errores, código 1 si hay errores de validación.
     """
-    import json as _json
-
     typer.echo(f"[altamira-gen] Validando: {package}")
 
+    # Rama ZIP
+    if package.suffix.lower() == ".zip":
+        result = inspect_zip(package)
+        typer.echo(
+            f"[altamira-gen] manifest.xml: {'OK' if result.manifest_present else 'FALTA'}, "
+            f"XML válido: {'sí' if result.manifest_valid_xml else 'no'}"
+        )
+        typer.echo(
+            f"[altamira-gen] Archivos en ZIP: {len(result.entries)}, "
+            f"total sin comprimir: {result.total_uncompressed} bytes"
+        )
+        for meta_key, meta_val in result.manifest_metadata.items():
+            typer.echo(f"  {meta_key}: {meta_val}")
+        for zip_issue in result.issues:
+            typer.echo(f"  ISSUE: {zip_issue}", err=True)
+        if result.is_valid:
+            typer.echo("[altamira-gen] ZIP válido")
+            raise typer.Exit(code=0)
+        else:
+            typer.echo("[altamira-gen] ZIP con problemas", err=True)
+            raise typer.Exit(code=1)
+
+    # Rama workspace
     workspace = package if package.is_dir() else package.parent
 
-    # Cargar blueprint si se proporciona
     if blueprint_file is not None:
         try:
             from altamira_gen.domain.blueprint import PackageBlueprint
 
-            bp_data = _json.loads(blueprint_file.read_text(encoding="utf-8"))
+            bp_data = json.loads(blueprint_file.read_text(encoding="utf-8"))
             blueprint = PackageBlueprint.model_validate(bp_data)
         except Exception as exc:
             typer.echo(f"[altamira-gen] ERROR: no se pudo cargar el blueprint: {exc}", err=True)
             raise typer.Exit(code=1) from exc
     else:
-        # Buscar blueprint.json junto al workspace
         candidates = [
             workspace.parent / "blueprint.json",
             workspace / "blueprint.json",
@@ -277,7 +354,7 @@ def validate(
         try:
             from altamira_gen.domain.blueprint import PackageBlueprint
 
-            bp_data = _json.loads(blueprint_path.read_text(encoding="utf-8"))
+            bp_data = json.loads(blueprint_path.read_text(encoding="utf-8"))
             blueprint = PackageBlueprint.model_validate(bp_data)
         except Exception as exc:
             typer.echo(f"[altamira-gen] ERROR: blueprint inválido: {exc}", err=True)
@@ -313,16 +390,38 @@ def validate(
 def inspect(
     package: Path = typer.Argument(
         ...,
-        help="Ruta al archivo .zip o directorio del paquete a inspeccionar.",
+        help="Ruta al archivo .zip del paquete a inspeccionar.",
         exists=True,
     ),
 ) -> None:
     """Muestra un resumen del contenido de un paquete Altamira sin extraerlo."""
     typer.echo(f"[altamira-gen] Inspeccionando: {package}")
+
+    result = inspect_zip(package)
+
+    if not result.manifest_present:
+        typer.echo("[altamira-gen] ERROR: manifest.xml no encontrado en el ZIP.", err=True)
+        raise typer.Exit(code=1)
+
+    typer.echo("=== Metadatos del paquete ===")
+    for key, val in result.manifest_metadata.items():
+        typer.echo(f"  {key:<25}: {val}")
+
+    typer.echo(f"\n=== Contenido ({len(result.entries)} archivos) ===")
+    for entry in result.entries:
+        typer.echo(f"  {entry.arc_name:<55} {entry.size:>8} bytes")
+
     typer.echo(
-        "[altamira-gen] Inspección no implementada aún. "
-        "Fase 1 completada — esqueleto del proyecto."
+        f"\nTotal sin comprimir : {result.total_uncompressed:,} bytes"
     )
+    typer.echo(
+        f"Total comprimido    : {result.total_compressed:,} bytes"
+    )
+    if result.issues:
+        typer.echo("\nProblemas detectados:")
+        for issue in result.issues:
+            typer.echo(f"  - {issue}", err=True)
+
     raise typer.Exit(code=0)
 
 

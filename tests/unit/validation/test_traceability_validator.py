@@ -17,7 +17,7 @@ def test_rule_with_program_and_if_ok(full_workspace):
     assert trace002 == []
 
 
-def test_rule_without_program_id_is_warning(full_workspace):
+def test_rule_without_program_id_is_error(full_workspace):
     from altamira_gen.domain.blueprint import (
         BatchFlow,
         BusinessRule,
@@ -48,14 +48,14 @@ def test_rule_without_program_id_is_warning(full_workspace):
                 programs=[
                     ProgramBlueprint(
                         id="PGM-001",
-                        physical_name="TSTP001",
+                        physical_name="ARPTST001",
                         program_type="BATCH",
                         target_loc=100,
                         target_cyclomatic=1,
                         target_coupling=0,
                     )
                 ],
-                copybooks=[CopybookDefinition(id="CPB-001", physical_name="TSTC001")],
+                copybooks=[CopybookDefinition(id="CPB-001", physical_name="ARCTST001")],
                 tables=[
                     TableDefinition(
                         id="TAB-001",
@@ -67,7 +67,7 @@ def test_rule_without_program_id_is_warning(full_workspace):
                 ],
             )
         ],
-        jobs=[JobDefinition(id="JOB-001", physical_name="TSTJ001")],
+        jobs=[JobDefinition(id="JOB-001", physical_name="ARJTST001")],
         batch_flows=[
             BatchFlow(id="BF-001", name="F", job_id="JOB-001", frequency="DAILY")
         ],
@@ -78,7 +78,7 @@ def test_rule_without_program_id_is_warning(full_workspace):
                 condition=RuleCondition(expression="x>0"),
                 action=RuleAction(description="ok"),
                 priority=1,
-                # program_id=None → TRACE-001 warning
+                # program_id=None → TRACE-001 error
             )
         ],
     )
@@ -89,18 +89,18 @@ def test_rule_without_program_id_is_warning(full_workspace):
     trace001 = [
         i
         for i in issues
-        if i.code == "TRACE-001" and i.severity == ValidationSeverity.WARNING
+        if i.code == "TRACE-001" and i.severity == ValidationSeverity.ERROR
     ]
     assert len(trace001) >= 1
 
 
 def test_rule_program_no_if_evaluate_is_warning(full_workspace):
     ws = full_workspace.workspace
-    cobol = ws / "01-codigo" / "cobol" / "TSTP001.cbl"
+    cobol = ws / "01-codigo" / "cobol" / "ARPTST001.cbl"
     # Reescribir sin IF ni EVALUATE
     cobol.write_text(
         "       IDENTIFICATION DIVISION.\n"
-        "       PROGRAM-ID. TSTP001.\n"
+        "       PROGRAM-ID. ARPTST001.\n"
         "       DATA DIVISION.\n"
         "       WORKING-STORAGE SECTION.\n"
         "       01  WS-X PIC 9(4).\n"

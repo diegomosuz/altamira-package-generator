@@ -13,10 +13,49 @@ from altamira_gen.validation.models import (
 _EXEC_SQL_START = re.compile(r"\bEXEC\s+SQL\b", re.IGNORECASE)
 _END_EXEC = re.compile(r"\bEND-EXEC\b", re.IGNORECASE)
 
-# FROM table, INTO table, UPDATE table, DELETE FROM table, INSERT INTO table
+# FROM table, INTO table, UPDATE table, JOIN table
 _SQL_TABLE_REF = re.compile(
     r"\b(?:FROM|INTO|UPDATE|JOIN)\s+([A-Z0-9#@$_.]{1,27})",
     re.IGNORECASE,
+)
+
+# Palabras reservadas SQL/COBOL que no son nombres de tabla
+_SQL_RESERVED = frozenset(
+    {
+        "END",
+        "EXEC",
+        "SELECT",
+        "WHERE",
+        "AND",
+        "OR",
+        "NOT",
+        "SET",
+        "VALUES",
+        "ORDER",
+        "GROUP",
+        "HAVING",
+        "FETCH",
+        "NEXT",
+        "FIRST",
+        "PRIOR",
+        "LAST",
+        "CURRENT",
+        "OF",
+        "CURSOR",
+        "DECLARE",
+        "OPEN",
+        "CLOSE",
+        "WITH",
+        "AS",
+        "UNION",
+        "ALL",
+        "DISTINCT",
+        "ON",
+        "BY",
+        "NULL",
+        "IS",
+        "INCLUDE",
+    }
 )
 _DDL_COLUMN = re.compile(r"^\s+([A-Z0-9_#@$]{1,30})\s+", re.IGNORECASE)
 _CSV_HEADER_SEP = re.compile(r"[,;]")
@@ -97,6 +136,9 @@ class SqlValidator:
                     ref = m.group(1).upper()
                     # Quitar esquema si está incluido
                     bare = ref.split(".")[-1]
+                    # Ignorar palabras reservadas SQL/COBOL y variables host (:VAR)
+                    if bare in _SQL_RESERVED or ref.startswith(":"):
+                        continue
                     if bare not in table_names and ref not in all_known:
                         issues.append(
                             _err(

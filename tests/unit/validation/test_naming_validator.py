@@ -20,7 +20,7 @@ from altamira_gen.validation.models import ValidationContext
 from altamira_gen.validation.naming import NamingValidator
 
 
-def _make_ctx(tmp_path, module_code="TST", program_name="TSTP001", table_name="TSTTAB1"):
+def _make_ctx(tmp_path, module_code="TST", program_name="ARPTST001", table_name="TSTTAB1"):
     bp = PackageBlueprint(
         id="bp-1",
         run_id="run-1",
@@ -41,7 +41,7 @@ def _make_ctx(tmp_path, module_code="TST", program_name="TSTP001", table_name="T
                         target_coupling=0,
                     )
                 ],
-                copybooks=[CopybookDefinition(id="CPB-001", physical_name="TSTC001")],
+                copybooks=[CopybookDefinition(id="CPB-001", physical_name="ARCTST001")],
                 tables=[
                     TableDefinition(
                         id="TAB-001",
@@ -53,7 +53,7 @@ def _make_ctx(tmp_path, module_code="TST", program_name="TSTP001", table_name="T
                 ],
             )
         ],
-        jobs=[JobDefinition(id="JOB-001", physical_name="TSTJ001")],
+        jobs=[JobDefinition(id="JOB-001", physical_name="ARJTST001")],
         batch_flows=[
             BatchFlow(id="BF-001", name="F", job_id="JOB-001", frequency="DAILY")
         ],

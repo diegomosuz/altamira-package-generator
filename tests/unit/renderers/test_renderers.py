@@ -289,7 +289,7 @@ def test_coordinator_renders_all_copybooks(tmp_path: Path) -> None:
     coord = RenderCoordinator(bp, ws, fixture_dir=FIXTURE_SEM, seed=42)
     coord.render_all()
     cb_dir = ws / "01-codigo" / "copybooks"
-    assert len(list(cb_dir.glob("*.cpy"))) == 2
+    assert len(list(cb_dir.glob("*.cpy"))) == 4
 
 
 def test_coordinator_renders_ddl(tmp_path: Path) -> None:
@@ -354,8 +354,8 @@ def test_coordinator_validaciones_xml_generated(tmp_path: Path) -> None:
     coord = RenderCoordinator(bp, ws, fixture_dir=FIXTURE_SEM, seed=42)
     coord.render_all()
     val_dir = ws / "03-repositorio" / "validaciones"
-    # prestamos_baja tiene 1 regla con xml_validation_id (RN-008)
-    assert len(list(val_dir.glob("*.xml"))) == 1
+    # prestamos_baja tiene 10 reglas → se genera un VAL XML por cada una
+    assert len(list(val_dir.glob("*.xml"))) == 10
 
 
 def test_coordinator_registry_accessible(tmp_path: Path) -> None:

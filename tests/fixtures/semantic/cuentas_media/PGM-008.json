@@ -1,0 +1,148 @@
+{
+  "program_id": "PGM-008",
+  "physical_name": "ARPCUE008",
+  "program_type": "SUBROUTINE",
+  "description": "Subrutina de evaluacion de riesgo AML por perfil de cliente",
+  "author": "ALTAMIRA-GEN",
+  "working_storage": [
+    {
+      "level": 5,
+      "name": "WS-RETURN-CODE",
+      "pic": "S9(4) COMP",
+      "value": "ZEROS"
+    },
+    {
+      "level": 5,
+      "name": "WS-SQLCODE-SAVE",
+      "pic": "S9(9) COMP",
+      "value": "ZEROS"
+    },
+    {
+      "level": 5,
+      "name": "WS-NIVEL-RIESGO-AML",
+      "pic": "S9(4) COMP",
+      "value": "ZEROS"
+    }
+  ],
+  "linkage_section": [
+    {
+      "level": 1,
+      "name": "LS-NRO-CLIENTE",
+      "pic": "S9(9) COMP"
+    },
+    {
+      "level": 1,
+      "name": "LS-RESULTADO",
+      "pic": "X(1)"
+    }
+  ],
+  "copybooks": [
+    "ARCCUE005"
+  ],
+  "dclgens": [
+    "ARDCUE006"
+  ],
+  "paragraphs": [
+    {
+      "name": "0000-INICIO",
+      "description": "Inicializacion de la subrutina de evaluacion AML",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [],
+      "logic_lines": [
+        "MOVE ZEROS TO WS-RETURN-CODE",
+        "PERFORM 1000-CONSULTAR-RIESGO",
+        "PERFORM 2000-EVALUAR-RIESGO",
+        "PERFORM 9000-FIN"
+      ],
+      "error_handling": false
+    },
+    {
+      "name": "1000-CONSULTAR-RIESGO",
+      "description": "Lectura del nivel de riesgo AML del cliente",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [
+        {
+          "label": "SQL-SEL-001",
+          "statement": "SELECT NIVEL_RIESGO_AML FROM DBOALT.CUET006 WHERE ID_ALERTA = :LS-NRO-CLIENTE",
+          "host_vars": [
+            "LS-NRO-CLIENTE"
+          ],
+          "table_name": "DBOALT.CUET006",
+          "sql_type": "SELECT"
+        }
+      ],
+      "rule_ids": [
+        "RN-016"
+      ],
+      "conditions": [
+        "IF SQLCODE NOT EQUAL ZERO",
+        "    PERFORM 8000-ERROR",
+        "END-IF"
+      ],
+      "logic_lines": [
+        "MOVE NIVEL-RIESGO-AML TO WS-NIVEL-RIESGO-AML"
+      ],
+      "error_handling": true
+    },
+    {
+      "name": "2000-EVALUAR-RIESGO",
+      "description": "Determinacion del resultado segun nivel de riesgo AML",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [
+        "IF WS-NIVEL-RIESGO-AML = 4",
+        "    MOVE 'R' TO LS-RESULTADO",
+        "ELSE",
+        "    MOVE 'A' TO LS-RESULTADO",
+        "END-IF"
+      ],
+      "logic_lines": [],
+      "error_handling": false
+    },
+    {
+      "name": "8000-ERROR",
+      "description": "Manejo de errores de la subrutina AML",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [
+        "IF WS-RETURN-CODE = ZEROS",
+        "    MOVE 8 TO WS-RETURN-CODE",
+        "END-IF"
+      ],
+      "logic_lines": [
+        "MOVE SQLCODE TO WS-SQLCODE-SAVE",
+        "MOVE 'N' TO LS-RESULTADO"
+      ],
+      "error_handling": true
+    },
+    {
+      "name": "9000-FIN",
+      "description": "Retorno de la subrutina de evaluacion AML",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [],
+      "logic_lines": [
+        "MOVE WS-RETURN-CODE TO RETURN-CODE",
+        "STOP RUN"
+      ],
+      "error_handling": false
+    }
+  ],
+  "target_loc": 2100,
+  "target_cyclomatic": 8,
+  "target_coupling": 10,
+  "calls_external": [],
+  "tables_accessed": [
+    "CUET006"
+  ]
+}

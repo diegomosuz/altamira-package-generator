@@ -1,0 +1,167 @@
+{
+  "program_id": "PGM-004",
+  "physical_name": "ARPCUE004",
+  "program_type": "SUBROUTINE",
+  "description": "Subrutina de validacion de limites de transaccion por canal",
+  "author": "ALTAMIRA-GEN",
+  "working_storage": [
+    {
+      "level": 5,
+      "name": "WS-RETURN-CODE",
+      "pic": "S9(4) COMP",
+      "value": "ZEROS"
+    },
+    {
+      "level": 5,
+      "name": "WS-LIMITE-DIARIO",
+      "pic": "S9(13)V99 COMP-3",
+      "value": "ZEROS"
+    },
+    {
+      "level": 5,
+      "name": "WS-LIMITE-TRANSACCION",
+      "pic": "S9(13)V99 COMP-3",
+      "value": "ZEROS"
+    },
+    {
+      "level": 5,
+      "name": "WS-SQLCODE-SAVE",
+      "pic": "S9(9) COMP",
+      "value": "ZEROS"
+    }
+  ],
+  "linkage_section": [
+    {
+      "level": 1,
+      "name": "LS-COD-CANAL",
+      "pic": "X(3)"
+    },
+    {
+      "level": 1,
+      "name": "LS-TIPO-CUENTA",
+      "pic": "X(2)"
+    },
+    {
+      "level": 1,
+      "name": "LS-IMPORTE",
+      "pic": "S9(13)V99 COMP-3"
+    },
+    {
+      "level": 1,
+      "name": "LS-RESULTADO",
+      "pic": "X(1)"
+    }
+  ],
+  "copybooks": [
+    "ARCCUE002"
+  ],
+  "dclgens": [
+    "ARDCUE005"
+  ],
+  "paragraphs": [
+    {
+      "name": "0000-INICIO",
+      "description": "Inicializacion de la subrutina de limites",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [],
+      "logic_lines": [
+        "MOVE ZEROS TO WS-RETURN-CODE",
+        "PERFORM 1000-OBTENER-LIMITES",
+        "PERFORM 2000-VALIDAR-IMPORTE",
+        "PERFORM 9000-FIN"
+      ],
+      "error_handling": false
+    },
+    {
+      "name": "1000-OBTENER-LIMITES",
+      "description": "Lectura de limites configurados para el canal y tipo de cuenta",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [
+        {
+          "label": "SQL-SEL-001",
+          "statement": "SELECT LIMITE_DIARIO, LIMITE_POR_TRANSACCION FROM DBOALT.CUET005 WHERE COD_CANAL = :LS-COD-CANAL AND TIPO_CUENTA = :LS-TIPO-CUENTA",
+          "host_vars": [
+            "LS-COD-CANAL",
+            "LS-TIPO-CUENTA"
+          ],
+          "table_name": "DBOALT.CUET005",
+          "sql_type": "SELECT"
+        }
+      ],
+      "rule_ids": [
+        "RN-008"
+      ],
+      "conditions": [
+        "IF SQLCODE NOT EQUAL ZERO",
+        "    PERFORM 8000-ERROR",
+        "END-IF"
+      ],
+      "logic_lines": [
+        "MOVE LIMITE-DIARIO TO WS-LIMITE-DIARIO",
+        "MOVE LIMITE-POR-TRANSACCION TO WS-LIMITE-TRANSACCION"
+      ],
+      "error_handling": true
+    },
+    {
+      "name": "2000-VALIDAR-IMPORTE",
+      "description": "Comparacion del importe contra los limites obtenidos",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [
+        "IF LS-IMPORTE > WS-LIMITE-TRANSACCION",
+        "    MOVE 'N' TO LS-RESULTADO",
+        "    MOVE 8 TO WS-RETURN-CODE",
+        "ELSE",
+        "    MOVE 'S' TO LS-RESULTADO",
+        "END-IF"
+      ],
+      "logic_lines": [],
+      "error_handling": false
+    },
+    {
+      "name": "8000-ERROR",
+      "description": "Manejo de errores de la subrutina de limites",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [
+        "IF WS-RETURN-CODE = ZEROS",
+        "    MOVE 8 TO WS-RETURN-CODE",
+        "END-IF"
+      ],
+      "logic_lines": [
+        "MOVE SQLCODE TO WS-SQLCODE-SAVE",
+        "MOVE 'N' TO LS-RESULTADO"
+      ],
+      "error_handling": true
+    },
+    {
+      "name": "9000-FIN",
+      "description": "Retorno de la subrutina de limites",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [],
+      "logic_lines": [
+        "MOVE WS-RETURN-CODE TO RETURN-CODE",
+        "STOP RUN"
+      ],
+      "error_handling": false
+    }
+  ],
+  "target_loc": 2400,
+  "target_cyclomatic": 9,
+  "target_coupling": 12,
+  "calls_external": [],
+  "tables_accessed": [
+    "CUET005"
+  ]
+}

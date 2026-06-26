@@ -17,9 +17,9 @@ def test_jcl_valid_no_errors(full_workspace):
 
 def test_jcl_unknown_program_is_error(full_workspace):
     ws = full_workspace.workspace
-    jcl = ws / "01-codigo" / "jcl" / "TSTJ001.jcl"
+    jcl = ws / "01-codigo" / "jcl" / "ARJTST001.jcl"
     jcl.write_text(
-        "//TSTJ001 JOB\n"
+        "//ARJTST001 JOB\n"
         "//STEP1   EXEC PGM=UNKNOWN\n"
         "//SYSOUT  DD SYSOUT=*\n",
         encoding="utf-8",
@@ -47,7 +47,7 @@ def test_controlm_valid_no_errors(full_workspace):
 
 def test_controlm_missing_file_is_error(full_workspace):
     ws = full_workspace.workspace
-    ctm = ws / "04-batch" / "controlm" / "CTM-BF-001.xml"
+    ctm = ws / "04-batch" / "controlm" / "CMD_AR_TST_001.xml"
     ctm.unlink()
     issues = ControlMValidator().validate(full_workspace)
     assert any(i.code == "CTM-001" for i in issues)
@@ -55,7 +55,7 @@ def test_controlm_missing_file_is_error(full_workspace):
 
 def test_controlm_malformed_xml_is_error(full_workspace):
     ws = full_workspace.workspace
-    ctm = ws / "04-batch" / "controlm" / "CTM-BF-001.xml"
+    ctm = ws / "04-batch" / "controlm" / "CMD_AR_TST_001.xml"
     ctm.write_text("<unclosed>", encoding="utf-8")
     issues = ControlMValidator().validate(full_workspace)
     assert any(i.code == "CTM-002" for i in issues)
@@ -63,7 +63,7 @@ def test_controlm_malformed_xml_is_error(full_workspace):
 
 def test_controlm_unknown_job_is_error(full_workspace):
     ws = full_workspace.workspace
-    ctm = ws / "04-batch" / "controlm" / "CTM-BF-001.xml"
+    ctm = ws / "04-batch" / "controlm" / "CMD_AR_TST_001.xml"
     ctm.write_text(
         '<?xml version="1.0"?>\n'
         '<DEFTABLE><JOB JOBNAME="UNKNOWN01"/></DEFTABLE>\n',

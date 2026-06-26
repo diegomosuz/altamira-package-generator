@@ -18,6 +18,7 @@ log = logging.getLogger(__name__)
 @dataclass
 class Phase6Result:
     metrics: PackageMetrics
+    initial_metrics: PackageMetrics
     metrics_path: Path
     iterations_run: int
     all_in_range: bool
@@ -88,6 +89,7 @@ class Phase6Service:
 
         return Phase6Result(
             metrics=final_metrics,
+            initial_metrics=initial_metrics,
             metrics_path=metrics_path,
             iterations_run=iterations_run,
             all_in_range=final_metrics.all_in_range,

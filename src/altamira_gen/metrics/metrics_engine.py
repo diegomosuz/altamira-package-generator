@@ -8,9 +8,9 @@ from altamira_gen.domain.blueprint import PackageBlueprint, ProgramBlueprint
 from altamira_gen.domain.models import ComplexityProfile
 from altamira_gen.metrics.aggregator import median_int_list
 from altamira_gen.metrics.classifier import (
-    classify_and_score,
+    classify_package_multidim,
     classify_program_by_loc,
-    system_classification,
+    classify_system_multidim,
 )
 from altamira_gen.metrics.coupling_analyzer import coupling
 from altamira_gen.metrics.cyclomatic_analyzer import cyclomatic
@@ -86,7 +86,11 @@ class MetricsEngine:
         coup_count, _ = coupling(lines, self._table_names)
 
         prof = self._profile
-        loc_min = prof.loc_per_program.min
+        # Use blueprint target_loc as min when specified
+        bp_target = pgm.target_loc if pgm.target_loc > 0 else 0
+        loc_min = (
+            max(prof.loc_per_program.min, bp_target) if bp_target else prof.loc_per_program.min
+        )
         loc_max = prof.loc_per_program.max
         cyc_min = prof.cyclomatic_per_program.min
         cyc_max = prof.cyclomatic_per_program.max
@@ -144,6 +148,7 @@ class MetricsEngine:
         cycs = [p.cyclomatic for p in programs]
         coups = [p.coupling for p in programs]
         pgm_levels = [classify_program_by_loc(p.business_loc) for p in programs]
+        median_cyc = int(median_int_list(cycs))
 
         return SystemMetrics(
             system_id=system_id,
@@ -151,7 +156,7 @@ class MetricsEngine:
             median_loc=median_int_list(locs),
             median_cyclomatic=median_int_list(cycs),
             median_coupling=median_int_list(coups),
-            complexity=system_classification(pgm_levels),
+            complexity=classify_system_multidim(pgm_levels, median_cyc),
         )
 
     # ------------------------------------------------------------------
@@ -166,7 +171,8 @@ class MetricsEngine:
         all_locs = [pm.business_loc for pm in all_programs]
         all_cycs = [pm.cyclomatic for pm in all_programs]
 
-        pkg_level, score = classify_and_score(total_loc)
+        median_cyc = int(median_int_list(all_cycs))
+        pkg_level, score = classify_package_multidim(total_loc, median_cyc)
         deviations = self._compute_deviations(all_programs)
 
         return PackageMetrics(
@@ -202,7 +208,10 @@ class MetricsEngine:
                         status=pm.loc_status,
                     )
                 )
-            if pm.cyclomatic_status == MetricStatus.BELOW:
+            # Cyclomatic: BELOW y ABOVE ambos se rastrean como desviaciones.
+            # BELOW → expansor ciclomático actúa.
+            # ABOVE → bloquea coincide y activa METRIC-CYCLO-OUT-OF-RANGE.
+            if pm.cyclomatic_status != MetricStatus.IN_RANGE:
                 deviations.append(
                     MetricDeviation(
                         metric="cyclomatic",

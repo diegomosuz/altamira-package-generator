@@ -28,14 +28,14 @@ def test_fixture_mode_loads_pgm001() -> None:
     builder = SemanticModelBuilder(reg, fixture_dir=FIXTURE_SEM)
     model = builder.build("PGM-001")
     assert model.program_id == "PGM-001"
-    assert model.physical_name == "PREP001"
+    assert model.physical_name == "ARPPRE001"
 
 
 def test_fixture_mode_loads_pgm002() -> None:
     reg = _make_registry()
     builder = SemanticModelBuilder(reg, fixture_dir=FIXTURE_SEM)
     model = builder.build("PGM-002")
-    assert model.physical_name == "PREP002"
+    assert model.physical_name == "ARPPRE002"
 
 
 def test_fixture_mode_loads_pgm003() -> None:
@@ -81,8 +81,8 @@ def test_fixture_mode_pgm001_copybooks() -> None:
     reg = _make_registry()
     builder = SemanticModelBuilder(reg, fixture_dir=FIXTURE_SEM)
     model = builder.build("PGM-001")
-    assert "PREC001" in model.copybooks
-    assert "PREC002" in model.copybooks
+    assert "ARCPRE001" in model.copybooks
+    assert "ARCPRE002" in model.copybooks
 
 
 # ---------------------------------------------------------------------------
@@ -124,7 +124,7 @@ def test_deterministic_preserves_target_loc() -> None:
     reg = _make_registry()
     builder = SemanticModelBuilder(reg)
     model = builder.build("PGM-001")
-    assert model.target_loc == 2800
+    assert model.target_loc == 3500
 
 
 def test_deterministic_preserves_target_cyclomatic() -> None:

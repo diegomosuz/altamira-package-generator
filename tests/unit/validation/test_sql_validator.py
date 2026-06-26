@@ -6,7 +6,7 @@ from altamira_gen.validation.sql_validator import DdlSnapshotValidator, SqlValid
 
 
 def _append_to_cobol(ws: Path, lines: list[str]) -> None:
-    cobol = ws / "01-codigo" / "cobol" / "TSTP001.cbl"
+    cobol = ws / "01-codigo" / "cobol" / "ARPTST001.cbl"
     content = cobol.read_text(encoding="utf-8")
     cobol.write_text(content + "\n" + "\n".join(lines), encoding="utf-8")
 

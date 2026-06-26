@@ -1,0 +1,239 @@
+{
+  "program_id": "PGM-005",
+  "physical_name": "ARPCUE005",
+  "program_type": "BATCH",
+  "description": "Analisis nocturno de patrones de fraude en movimientos de cuentas",
+  "author": "ALTAMIRA-GEN",
+  "working_storage": [
+    {
+      "level": 5,
+      "name": "WS-RETURN-CODE",
+      "pic": "S9(4) COMP",
+      "value": "ZEROS"
+    },
+    {
+      "level": 5,
+      "name": "WS-SQLCODE-SAVE",
+      "pic": "S9(9) COMP",
+      "value": "ZEROS"
+    },
+    {
+      "level": 5,
+      "name": "WS-NRO-CUENTA",
+      "pic": "X(22)",
+      "value": "SPACES"
+    },
+    {
+      "level": 5,
+      "name": "WS-CANT-OP-10MIN",
+      "pic": "S9(4) COMP",
+      "value": "ZEROS"
+    },
+    {
+      "level": 5,
+      "name": "WS-IMPORTE-DEBITO",
+      "pic": "S9(13)V99 COMP-3",
+      "value": "ZEROS"
+    },
+    {
+      "level": 5,
+      "name": "WS-PROMEDIO-MENSUAL",
+      "pic": "S9(13)V99 COMP-3",
+      "value": "ZEROS"
+    },
+    {
+      "level": 5,
+      "name": "WS-COD-ESTADO-ALERTA",
+      "pic": "X(2)",
+      "value": "SPACES"
+    },
+    {
+      "level": 5,
+      "name": "WS-SWITCH-FIN",
+      "pic": "X(1)",
+      "value": "'N'"
+    }
+  ],
+  "linkage_section": [],
+  "copybooks": [
+    "ARCCUE004",
+    "ARCCUE005"
+  ],
+  "dclgens": [
+    "ARDCUE003",
+    "ARDCUE006"
+  ],
+  "paragraphs": [
+    {
+      "name": "0000-INICIO",
+      "description": "Inicializacion del analisis nocturno de fraude",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [],
+      "logic_lines": [
+        "MOVE ZEROS TO WS-RETURN-CODE",
+        "MOVE ZEROS TO WS-SQLCODE-SAVE",
+        "PERFORM 1000-LEER-MOVIMIENTOS UNTIL WS-SWITCH-FIN = 'S'",
+        "PERFORM 9000-FIN"
+      ],
+      "error_handling": false
+    },
+    {
+      "name": "1000-LEER-MOVIMIENTOS",
+      "description": "Lectura de movimientos del dia para analisis de fraude",
+      "calls_internal": [],
+      "calls_external": [
+        "ALTAUDIT"
+      ],
+      "sql_statements": [
+        {
+          "label": "SQL-SEL-001",
+          "statement": "SELECT NRO_CUENTA, IMPORTE, TIPO_MOVIMIENTO FROM DBOALT.CUET003 WHERE TIPO_MOVIMIENTO = 'D'",
+          "host_vars": [],
+          "table_name": "DBOALT.CUET003",
+          "sql_type": "SELECT"
+        }
+      ],
+      "rule_ids": [
+        "RN-011"
+      ],
+      "conditions": [
+        "IF SQLCODE NOT EQUAL ZERO",
+        "    PERFORM 8000-ERROR",
+        "END-IF",
+        "IF WS-SWITCH-FIN = 'S'",
+        "    NEXT SENTENCE",
+        "END-IF"
+      ],
+      "logic_lines": [
+        "MOVE NRO-CUENTA TO WS-NRO-CUENTA",
+        "MOVE IMPORTE TO WS-IMPORTE-DEBITO",
+        "PERFORM 2000-DETECTAR-FRECUENCIA",
+        "PERFORM 3000-DETECTAR-MONTO-ANOMALO"
+      ],
+      "error_handling": true
+    },
+    {
+      "name": "2000-DETECTAR-FRECUENCIA",
+      "description": "Deteccion de operaciones frecuentes en ventana de fraude",
+      "calls_internal": [],
+      "calls_external": [
+        "ALTCRYPT"
+      ],
+      "sql_statements": [
+        {
+          "label": "SQL-INS-001",
+          "statement": "INSERT INTO DBOALT.CUET006 (NRO_CUENTA, TIPO_ALERTA, NIVEL_RIESGO) VALUES (:WS-NRO-CUENTA, 'FREQ', 3)",
+          "host_vars": [
+            "WS-NRO-CUENTA"
+          ],
+          "table_name": "DBOALT.CUET006",
+          "sql_type": "INSERT"
+        }
+      ],
+      "rule_ids": [
+        "RN-009"
+      ],
+      "conditions": [
+        "IF WS-CANT-OP-10MIN > 5",
+        "    PERFORM 2100-GENERAR-ALERTA",
+        "END-IF"
+      ],
+      "logic_lines": [
+        "CALL 'ALTCRYPT' USING WS-NRO-CUENTA",
+        "CALL 'ALTAUDIT' USING WS-NRO-CUENTA WS-CANT-OP-10MIN"
+      ],
+      "error_handling": false
+    },
+    {
+      "name": "2100-GENERAR-ALERTA",
+      "description": "Registro de alerta de fraude nivel alto",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [],
+      "logic_lines": [
+        "MOVE 3 TO WS-CANT-OP-10MIN"
+      ],
+      "error_handling": false
+    },
+    {
+      "name": "3000-DETECTAR-MONTO-ANOMALO",
+      "description": "Deteccion de debito fuera del patron habitual del cliente",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [
+        "RN-010"
+      ],
+      "conditions": [
+        "IF WS-IMPORTE-DEBITO > WS-PROMEDIO-MENSUAL * 5",
+        "    PERFORM 3100-ALERTA-MONTO",
+        "END-IF"
+      ],
+      "logic_lines": [
+        "MOVE ZEROS TO WS-PROMEDIO-MENSUAL"
+      ],
+      "error_handling": false
+    },
+    {
+      "name": "3100-ALERTA-MONTO",
+      "description": "Generacion de alerta por monto anomalo",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [],
+      "logic_lines": [
+        "MOVE 2 TO WS-CANT-OP-10MIN"
+      ],
+      "error_handling": false
+    },
+    {
+      "name": "8000-ERROR",
+      "description": "Manejo de errores del analisis de fraude",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [
+        "IF WS-RETURN-CODE = ZEROS",
+        "    MOVE 8 TO WS-RETURN-CODE",
+        "END-IF"
+      ],
+      "logic_lines": [
+        "MOVE SQLCODE TO WS-SQLCODE-SAVE"
+      ],
+      "error_handling": true
+    },
+    {
+      "name": "9000-FIN",
+      "description": "Finalizacion del analisis nocturno de fraude",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [],
+      "logic_lines": [
+        "MOVE WS-RETURN-CODE TO RETURN-CODE",
+        "STOP RUN"
+      ],
+      "error_handling": false
+    }
+  ],
+  "target_loc": 6800,
+  "target_cyclomatic": 24,
+  "target_coupling": 35,
+  "calls_external": [
+    "SORT",
+    "ALTAUDIT",
+    "ALTCRYPT"
+  ],
+  "tables_accessed": [
+    "CUET003",
+    "CUET006"
+  ]
+}

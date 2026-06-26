@@ -29,6 +29,7 @@ def _invoke_phase6(tmp_path: Path) -> tuple:
         "--seed", "123",
         "--blueprint-file", str(FIXTURE_BP),
         "--semantic-fixtures", str(FIXTURE_SEM),
+        "--output", str(tmp_path / "output"),
     ]
     with patch("altamira_gen.cli.get_settings", return_value=fake_settings):
         result = runner.invoke(app, args)
@@ -54,7 +55,7 @@ def test_phase6_exits_zero(tmp_path: Path) -> None:
 
 def test_phase6_prints_metrics_line(tmp_path: Path) -> None:
     result, _ = _invoke_phase6(tmp_path)
-    assert "Métricas:" in result.output
+    assert "Métricas iniciales:" in result.output
 
 
 def test_phase6_prints_expansion_line(tmp_path: Path) -> None:

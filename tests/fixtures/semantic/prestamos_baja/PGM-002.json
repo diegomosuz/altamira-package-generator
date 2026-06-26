@@ -1,6 +1,6 @@
 {
   "program_id": "PGM-002",
-  "physical_name": "PREP002",
+  "physical_name": "ARPPRE002",
   "program_type": "BATCH",
   "description": "Generacion mensual de extractos de cuenta de prestamos activos",
   "author": "ALTAMIRA-GEN",
@@ -11,8 +11,8 @@
     {"level": 5, "name": "WS-LINEAS-EXTRACTO", "pic": "S9(9) COMP", "value": "ZEROS"}
   ],
   "linkage_section": [],
-  "copybooks": ["PREC001"],
-  "dclgens": ["DPRET001", "DPRET003"],
+  "copybooks": ["ARCPRE001", "ARCPRE004"],
+  "dclgens": ["ARDPRE001", "ARDPRE003"],
   "paragraphs": [
     {
       "name": "0000-INICIO",
@@ -98,7 +98,7 @@
       "error_handling": false
     }
   ],
-  "target_loc": 1900,
+  "target_loc": 2800,
   "target_cyclomatic": 7,
   "target_coupling": 9,
   "calls_external": ["ALTAUDIT"],

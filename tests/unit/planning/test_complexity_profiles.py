@@ -56,9 +56,9 @@ def test_profile_has_all_required_fields(level: ComplexityLevel) -> None:
 # ---------------------------------------------------------------------------
 
 
-def test_baja_loc_system_max_is_14045() -> None:
+def test_baja_loc_system_max_is_14000() -> None:
     repo = ComplexityProfileRepository()
-    assert repo.get(ComplexityLevel.BAJA).loc_system.max == 14045
+    assert repo.get(ComplexityLevel.BAJA).loc_system.max == 14000
 
 
 def test_media_loc_system_range() -> None:

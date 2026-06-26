@@ -100,7 +100,7 @@ class CopybookDefinition(BaseModel):
     """Copybook COBOL con su tipo lógico."""
 
     id: str = Field(min_length=1)
-    physical_name: str = Field(min_length=1, max_length=8)
+    physical_name: str = Field(min_length=1, max_length=9)
     description: str = ""
     copybook_type: str = Field(
         default="WORKING_STORAGE",
@@ -125,7 +125,7 @@ class JobDefinition(BaseModel):
     """Job JCL."""
 
     id: str = Field(min_length=1)
-    physical_name: str = Field(min_length=1, max_length=8)
+    physical_name: str = Field(min_length=1, max_length=9)
     description: str = ""
     step_program_ids: list[str] = Field(default_factory=list)
 
@@ -134,7 +134,7 @@ class ProcDefinition(BaseModel):
     """PROC JCL reutilizable."""
 
     id: str = Field(min_length=1)
-    physical_name: str = Field(min_length=1, max_length=8)
+    physical_name: str = Field(min_length=1, max_length=9)
     description: str = ""
     parameters: list[str] = Field(default_factory=list)
 
@@ -143,8 +143,8 @@ class BmsDefinition(BaseModel):
     """Mapa BMS para transacciones CICS online."""
 
     id: str = Field(min_length=1)
-    physical_name: str = Field(min_length=1, max_length=8)
-    map_name: str = Field(min_length=1, max_length=7)
+    physical_name: str = Field(min_length=1, max_length=9)
+    map_name: str = Field(min_length=1, max_length=9)
     description: str = ""
     transaction_id: str = Field(min_length=1, max_length=4)
 
@@ -185,7 +185,7 @@ class ProgramBlueprint(BaseModel):
     """Blueprint de un programa COBOL individual."""
 
     id: str = Field(min_length=1)
-    physical_name: str = Field(min_length=1, max_length=8)
+    physical_name: str = Field(min_length=1, max_length=9)
     program_type: ProgramType
     description: str = ""
     target_loc: int = Field(ge=0)

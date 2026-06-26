@@ -14,6 +14,7 @@ from altamira_gen.validation.naming import NamingValidator
 from altamira_gen.validation.protocol import PackageValidator
 from altamira_gen.validation.repository import AltamiraRepositoryValidator
 from altamira_gen.validation.secret_validator import SecretAndSyntheticDataValidator
+from altamira_gen.validation.snapshot_validator import SnapshotMetadataValidator
 from altamira_gen.validation.sql_validator import DdlSnapshotValidator, SqlValidator
 from altamira_gen.validation.structure import StructureValidator
 from altamira_gen.validation.traceability import BusinessRuleTraceabilityValidator
@@ -34,6 +35,7 @@ _DEFAULT_VALIDATORS: list[PackageValidator] = [
     XmlValidator(),
     AltamiraRepositoryValidator(),
     BusinessRuleTraceabilityValidator(),
+    SnapshotMetadataValidator(),
     MetricsValidator(),
     SecretAndSyntheticDataValidator(),
 ]

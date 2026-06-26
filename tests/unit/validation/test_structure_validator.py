@@ -39,7 +39,7 @@ def test_unregistered_file_is_warning(full_workspace):
 def test_missing_artifact_file(full_workspace):
     # Eliminar el archivo COBOL del programa
     ws = full_workspace.workspace
-    cobol_path = ws / "01-codigo" / "cobol" / "TSTP001.cbl"
+    cobol_path = ws / "01-codigo" / "cobol" / "ARPTST001.cbl"
     cobol_path.unlink()
     validator = StructureValidator()
     issues = validator.validate(full_workspace)

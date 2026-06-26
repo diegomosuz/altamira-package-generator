@@ -141,9 +141,9 @@ def test_copybook_definition_valid() -> None:
     assert cb.copybook_type == "WORKING_STORAGE"
 
 
-def test_copybook_physical_name_max_8() -> None:
+def test_copybook_physical_name_max_9() -> None:
     with pytest.raises(Exception):
-        CopybookDefinition(id="cb", physical_name="TOOLONG99")  # 9 chars — excede límite
+        CopybookDefinition(id="cb", physical_name="TOOLONG999")  # 10 chars — excede límite
 
 
 # ---------------------------------------------------------------------------
@@ -164,11 +164,11 @@ def test_program_blueprint_valid() -> None:
     assert prog.physical_name == "PREP001"
 
 
-def test_program_blueprint_physical_name_max_8() -> None:
+def test_program_blueprint_physical_name_max_9() -> None:
     with pytest.raises(Exception):
         ProgramBlueprint(
             id="p",
-            physical_name="TOOLONG99",  # 9 chars — excede límite de 8
+            physical_name="TOOLONG999",  # 10 chars — excede límite de 9
             program_type=ProgramType.BATCH,
             target_loc=100,
             target_cyclomatic=1,

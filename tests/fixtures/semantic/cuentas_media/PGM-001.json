@@ -1,0 +1,218 @@
+{
+  "program_id": "PGM-001",
+  "physical_name": "ARPCUE001",
+  "program_type": "BATCH",
+  "description": "Proceso de cierre diario y acreditacion de intereses en cuentas",
+  "author": "ALTAMIRA-GEN",
+  "working_storage": [
+    {
+      "level": 5,
+      "name": "WS-RETURN-CODE",
+      "pic": "S9(4) COMP",
+      "value": "ZEROS"
+    },
+    {
+      "level": 5,
+      "name": "WS-SQLCODE-SAVE",
+      "pic": "S9(9) COMP",
+      "value": "ZEROS"
+    },
+    {
+      "level": 5,
+      "name": "WS-FECHA-PROCESO",
+      "pic": "9(8)",
+      "value": "ZEROS"
+    },
+    {
+      "level": 5,
+      "name": "WS-NRO-CUENTA",
+      "pic": "X(22)",
+      "value": "SPACES"
+    },
+    {
+      "level": 5,
+      "name": "WS-COD-ESTADO",
+      "pic": "X(2)",
+      "value": "SPACES"
+    },
+    {
+      "level": 5,
+      "name": "WS-TASA-DIARIA",
+      "pic": "S9(5)V9(4) COMP-3",
+      "value": "ZEROS"
+    },
+    {
+      "level": 5,
+      "name": "WS-INTERES-CALC",
+      "pic": "S9(13)V99 COMP-3",
+      "value": "ZEROS"
+    },
+    {
+      "level": 5,
+      "name": "WS-SALDO-PROMEDIO",
+      "pic": "S9(13)V99 COMP-3",
+      "value": "ZEROS"
+    },
+    {
+      "level": 5,
+      "name": "WS-SWITCH-FIN",
+      "pic": "X(1)",
+      "value": "'N'"
+    },
+    {
+      "level": 5,
+      "name": "WS-CONTADOR-PROC",
+      "pic": "S9(9) COMP",
+      "value": "ZEROS"
+    }
+  ],
+  "linkage_section": [],
+  "copybooks": [
+    "ARCCUE001",
+    "ARCCUE002",
+    "ARCCUE003"
+  ],
+  "dclgens": [
+    "ARDCUE001",
+    "ARDCUE002"
+  ],
+  "paragraphs": [
+    {
+      "name": "0000-INICIO",
+      "description": "Inicializacion del proceso de cierre diario",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [],
+      "logic_lines": [
+        "MOVE ZEROS TO WS-RETURN-CODE",
+        "MOVE ZEROS TO WS-SQLCODE-SAVE",
+        "MOVE ZEROS TO WS-CONTADOR-PROC",
+        "PERFORM 1000-LEER-CUENTAS UNTIL WS-SWITCH-FIN = 'S'",
+        "PERFORM 9000-FIN"
+      ],
+      "error_handling": false
+    },
+    {
+      "name": "1000-LEER-CUENTAS",
+      "description": "Lectura de cuentas activas para calculo de intereses",
+      "calls_internal": [],
+      "calls_external": [
+        "ALTAUDIT"
+      ],
+      "sql_statements": [
+        {
+          "label": "SQL-SEL-001",
+          "statement": "SELECT NRO_CUENTA, COD_ESTADO, SALDO_ACTUAL FROM DBOALT.CUET001 WHERE COD_ESTADO = 'AC'",
+          "host_vars": [],
+          "table_name": "DBOALT.CUET001",
+          "sql_type": "SELECT"
+        }
+      ],
+      "rule_ids": [
+        "RN-001"
+      ],
+      "conditions": [
+        "IF SQLCODE NOT EQUAL ZERO",
+        "    PERFORM 8000-ERROR",
+        "END-IF",
+        "IF WS-COD-ESTADO = 'BL'",
+        "    NEXT SENTENCE",
+        "END-IF"
+      ],
+      "logic_lines": [
+        "MOVE NRO-CUENTA TO WS-NRO-CUENTA",
+        "ADD 1 TO WS-CONTADOR-PROC",
+        "PERFORM 2000-CALCULAR-INTERES"
+      ],
+      "error_handling": true
+    },
+    {
+      "name": "2000-CALCULAR-INTERES",
+      "description": "Calculo y acreditacion de intereses por tipo y moneda",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [
+        {
+          "label": "SQL-SEL-002",
+          "statement": "SELECT TASA_APLICADA FROM DBOALT.CUET002 WHERE NRO_CUENTA = :WS-NRO-CUENTA",
+          "host_vars": [
+            "WS-NRO-CUENTA"
+          ],
+          "table_name": "DBOALT.CUET002",
+          "sql_type": "SELECT"
+        },
+        {
+          "label": "SQL-UPD-001",
+          "statement": "UPDATE DBOALT.CUET002 SET INTERES_ACUMULADO = :WS-INTERES-CALC WHERE NRO_CUENTA = :WS-NRO-CUENTA",
+          "host_vars": [
+            "WS-INTERES-CALC",
+            "WS-NRO-CUENTA"
+          ],
+          "table_name": "DBOALT.CUET002",
+          "sql_type": "UPDATE"
+        }
+      ],
+      "rule_ids": [
+        "RN-002",
+        "RN-003"
+      ],
+      "conditions": [
+        "IF WS-SALDO-PROMEDIO < 1000",
+        "    NEXT SENTENCE",
+        "END-IF",
+        "IF WS-TASA-DIARIA > ZEROS",
+        "    COMPUTE WS-INTERES-CALC = WS-SALDO-PROMEDIO * WS-TASA-DIARIA",
+        "END-IF"
+      ],
+      "logic_lines": [
+        "MOVE ZEROS TO WS-INTERES-CALC",
+        "CALL 'ALTAUDIT' USING WS-NRO-CUENTA WS-INTERES-CALC"
+      ],
+      "error_handling": true
+    },
+    {
+      "name": "8000-ERROR",
+      "description": "Manejo centralizado de errores",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [
+        "IF WS-RETURN-CODE EQUAL ZEROS",
+        "    MOVE 8 TO WS-RETURN-CODE",
+        "END-IF"
+      ],
+      "logic_lines": [
+        "MOVE SQLCODE TO WS-SQLCODE-SAVE"
+      ],
+      "error_handling": true
+    },
+    {
+      "name": "9000-FIN",
+      "description": "Finalizacion del proceso de cierre diario",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [],
+      "logic_lines": [
+        "MOVE WS-RETURN-CODE TO RETURN-CODE",
+        "STOP RUN"
+      ],
+      "error_handling": false
+    }
+  ],
+  "target_loc": 5200,
+  "target_cyclomatic": 18,
+  "target_coupling": 28,
+  "calls_external": [
+    "SORT",
+    "ALTAUDIT"
+  ],
+  "tables_accessed": [
+    "CUET001",
+    "CUET002"
+  ]
+}

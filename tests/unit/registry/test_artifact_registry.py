@@ -29,7 +29,7 @@ def test_path_for_copybook() -> None:
 
 
 def test_path_for_dclgen() -> None:
-    assert path_for(ArtifactType.DCLGEN, "DPRET001") == "01-codigo/dclgen/DPRET001.cpy"
+    assert path_for(ArtifactType.DCLGEN, "ARDPRE001") == "01-codigo/dclgen/ARDPRE001.dclgen"
 
 
 def test_path_for_jcl() -> None:
@@ -57,8 +57,8 @@ def test_path_for_validacion() -> None:
 
 def test_path_for_controlm() -> None:
     assert (
-        path_for(ArtifactType.CONTROLM, "CTM-BFL-001")
-        == "04-batch/controlm/CTM-BFL-001.xml"
+        path_for(ArtifactType.CONTROLM, "CMD_AR_PRE_001")
+        == "04-batch/controlm/CMD_AR_PRE_001.xml"
     )
 
 
@@ -100,7 +100,7 @@ def test_all_tables_count() -> None:
 def test_all_copybooks_count() -> None:
     bp = _load_bp()
     reg = ArtifactRegistry(bp)
-    assert len(reg.all_copybooks()) == 2
+    assert len(reg.all_copybooks()) == 4
 
 
 def test_all_jobs_count() -> None:
@@ -116,12 +116,12 @@ def test_dclgens_generated_for_each_table() -> None:
     assert len(dclgens) == 4
 
 
-def test_validaciones_generated_for_rules_with_xml_id() -> None:
+def test_validaciones_generated_for_all_rules() -> None:
     bp = _load_bp()
     reg = ArtifactRegistry(bp)
     validaciones = reg.all_of_type(ArtifactType.VALIDACION)
-    # Only RN-008 has xml_validation_id in prestamos_baja fixture
-    assert len(validaciones) == 1
+    # Todas las reglas (10) obtienen una VAL-AR-PRE-NNN auto-generada
+    assert len(validaciones) == 10
 
 
 def test_controlm_generated_for_batch_flows() -> None:
@@ -139,7 +139,7 @@ def test_controlm_generated_for_batch_flows() -> None:
 def test_get_existing_id() -> None:
     reg = ArtifactRegistry(_load_bp())
     e = reg.get("PGM-001")
-    assert e.physical_name == "PREP001"
+    assert e.physical_name == "ARPPRE001"
 
 
 def test_get_missing_id_raises() -> None:
@@ -168,7 +168,7 @@ def test_get_copybook_ok() -> None:
 
 def test_get_by_physical_ok() -> None:
     reg = ArtifactRegistry(_load_bp())
-    e = reg.get_by_physical("PREP001")
+    e = reg.get_by_physical("ARPPRE001")
     assert e.logical_id == "PGM-001"
 
 
@@ -182,13 +182,13 @@ def test_dclgen_for_table() -> None:
     reg = ArtifactRegistry(_load_bp())
     dclgen = reg.dclgen_for_table("TAB-001")
     assert dclgen.artifact_type == ArtifactType.DCLGEN
-    assert dclgen.physical_name.startswith("D")
+    assert dclgen.physical_name.startswith("ARD")
 
 
 def test_program_blueprint() -> None:
     reg = ArtifactRegistry(_load_bp())
     pb = reg.program_blueprint("PGM-001")
-    assert pb.physical_name == "PREP001"
+    assert pb.physical_name == "ARPPRE001"
 
 
 def test_program_blueprint_missing_raises() -> None:

@@ -1,4 +1,8 @@
-"""Expansor ciclomático: agrega bloques IF al modelo semántico."""
+"""Expansor ciclomático: agrega bloques IF al modelo semántico.
+
+Solo actúa cuando la ciclomática está por debajo del mínimo del perfil.
+Respeta el máximo del perfil mediante un presupuesto (budget) explícito.
+"""
 
 from altamira_gen.generation.semantic_model import ProgramSemanticModel, WorkingStorageVar
 
@@ -7,9 +11,11 @@ class CyclomaticExpander:
     """Agrega bloques IF-END-IF para incrementar la complejidad ciclomática.
 
     Cada bloque IF añade:
-    - 1 WorkingStorageVar de nivel 10 (variable de condición) → 2 LOC.
-    - 3 logic_lines: IF condition / MOVE 1 TO var / END-IF → 3 LOC y +1 ciclomática.
-    Total por bloque: 5 LOC y +1 ciclomática.
+    - 1 WorkingStorageVar de nivel 10 (variable de condición).
+    - 3 logic_lines: IF condition / MOVE 1 TO var / END-IF → +1 ciclomática.
+
+    Solo se ejecuta cuando current_cyclomatic < target_min.
+    Nunca supera target_max (presupuesto explícito).
     """
 
     def expand(
@@ -17,11 +23,22 @@ class CyclomaticExpander:
         model: ProgramSemanticModel,
         current_cyclomatic: int,
         target_min: int,
+        target_max: int = 9999,
     ) -> ProgramSemanticModel:
-        """Expande la ciclomática del modelo hasta target_min."""
+        """Expande la ciclomática hasta target_min sin superar target_max.
+
+        Si current_cyclomatic >= target_min (ya en rango o ABOVE), no hace nada.
+        """
         needed = target_min - current_cyclomatic
         if needed <= 0:
+            # Ya en rango o por encima — no expandir
             return model
+
+        # Presupuesto: no superar target_max
+        budget = max(0, target_max - current_cyclomatic)
+        if budget <= 0:
+            return model
+        needed = min(needed, budget)
 
         base_idx = sum(1 for v in model.working_storage if v.name.startswith("WS-CYC-"))
 

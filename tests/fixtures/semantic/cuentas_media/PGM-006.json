@@ -1,0 +1,207 @@
+{
+  "program_id": "PGM-006",
+  "physical_name": "ARPCUE006",
+  "program_type": "BATCH",
+  "description": "Generacion de reportes de cumplimiento anti-lavado de dinero",
+  "author": "ALTAMIRA-GEN",
+  "working_storage": [
+    {
+      "level": 5,
+      "name": "WS-RETURN-CODE",
+      "pic": "S9(4) COMP",
+      "value": "ZEROS"
+    },
+    {
+      "level": 5,
+      "name": "WS-SQLCODE-SAVE",
+      "pic": "S9(9) COMP",
+      "value": "ZEROS"
+    },
+    {
+      "level": 5,
+      "name": "WS-NRO-CUENTA",
+      "pic": "X(22)",
+      "value": "SPACES"
+    },
+    {
+      "level": 5,
+      "name": "WS-NRO-CLIENTE",
+      "pic": "S9(9) COMP",
+      "value": "ZEROS"
+    },
+    {
+      "level": 5,
+      "name": "WS-IMP-EFECTIVO",
+      "pic": "S9(13)V99 COMP-3",
+      "value": "ZEROS"
+    },
+    {
+      "level": 5,
+      "name": "WS-SUMA-DIA",
+      "pic": "S9(13)V99 COMP-3",
+      "value": "ZEROS"
+    },
+    {
+      "level": 5,
+      "name": "WS-SWITCH-FIN",
+      "pic": "X(1)",
+      "value": "'N'"
+    }
+  ],
+  "linkage_section": [],
+  "copybooks": [
+    "ARCCUE004"
+  ],
+  "dclgens": [
+    "ARDCUE007",
+    "ARDCUE008"
+  ],
+  "paragraphs": [
+    {
+      "name": "0000-INICIO",
+      "description": "Inicializacion del proceso de reportes AML",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [],
+      "logic_lines": [
+        "MOVE ZEROS TO WS-RETURN-CODE",
+        "MOVE ZEROS TO WS-SQLCODE-SAVE",
+        "PERFORM 1000-ANALIZAR-OPERACIONES UNTIL WS-SWITCH-FIN = 'S'",
+        "PERFORM 9000-FIN"
+      ],
+      "error_handling": false
+    },
+    {
+      "name": "1000-ANALIZAR-OPERACIONES",
+      "description": "Evaluacion de operaciones sujetas a reporte AML",
+      "calls_internal": [],
+      "calls_external": [
+        "ALTAUDIT"
+      ],
+      "sql_statements": [
+        {
+          "label": "SQL-SEL-001",
+          "statement": "SELECT ID_OPERACION, NRO_CUENTA, IMPORTE FROM DBOALT.CUET007 WHERE REPORTADA = 'N'",
+          "host_vars": [],
+          "table_name": "DBOALT.CUET007",
+          "sql_type": "SELECT"
+        }
+      ],
+      "rule_ids": [
+        "RN-012"
+      ],
+      "conditions": [
+        "IF SQLCODE NOT EQUAL ZERO",
+        "    PERFORM 8000-ERROR",
+        "END-IF",
+        "IF WS-IMP-EFECTIVO > 240000",
+        "    PERFORM 2000-REPORTAR-AML",
+        "END-IF"
+      ],
+      "logic_lines": [
+        "MOVE IMPORTE TO WS-IMP-EFECTIVO",
+        "CALL 'ALTAUDIT' USING WS-NRO-CUENTA WS-IMP-EFECTIVO"
+      ],
+      "error_handling": true
+    },
+    {
+      "name": "2000-REPORTAR-AML",
+      "description": "Registro de operacion reportable en tabla AML",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [
+        {
+          "label": "SQL-UPD-001",
+          "statement": "UPDATE DBOALT.CUET007 SET REPORTADA = 'S' WHERE NRO_CUENTA = :WS-NRO-CUENTA",
+          "host_vars": [
+            "WS-NRO-CUENTA"
+          ],
+          "table_name": "DBOALT.CUET007",
+          "sql_type": "UPDATE"
+        }
+      ],
+      "rule_ids": [
+        "RN-013"
+      ],
+      "conditions": [
+        "IF WS-SUMA-DIA > 240000",
+        "    PERFORM 2100-DETECTAR-FRACCIONAMIENTO",
+        "END-IF"
+      ],
+      "logic_lines": [
+        "ADD WS-IMP-EFECTIVO TO WS-SUMA-DIA"
+      ],
+      "error_handling": false
+    },
+    {
+      "name": "2100-DETECTAR-FRACCIONAMIENTO",
+      "description": "Deteccion y reporte de operaciones fraccionadas AML",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [
+        {
+          "label": "SQL-SEL-002",
+          "statement": "SELECT NIVEL_RIESGO_AML FROM DBOALT.CUET008 WHERE NRO_CLIENTE = :WS-NRO-CLIENTE",
+          "host_vars": [
+            "WS-NRO-CLIENTE"
+          ],
+          "table_name": "DBOALT.CUET008",
+          "sql_type": "SELECT"
+        }
+      ],
+      "rule_ids": [],
+      "conditions": [
+        "IF SQLCODE NOT EQUAL ZERO",
+        "    NEXT SENTENCE",
+        "END-IF"
+      ],
+      "logic_lines": [
+        "MOVE ZEROS TO WS-SUMA-DIA"
+      ],
+      "error_handling": false
+    },
+    {
+      "name": "8000-ERROR",
+      "description": "Manejo de errores del proceso AML",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [
+        "IF WS-RETURN-CODE = ZEROS",
+        "    MOVE 8 TO WS-RETURN-CODE",
+        "END-IF"
+      ],
+      "logic_lines": [
+        "MOVE SQLCODE TO WS-SQLCODE-SAVE"
+      ],
+      "error_handling": true
+    },
+    {
+      "name": "9000-FIN",
+      "description": "Finalizacion del proceso de reportes AML",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [],
+      "logic_lines": [
+        "MOVE WS-RETURN-CODE TO RETURN-CODE",
+        "STOP RUN"
+      ],
+      "error_handling": false
+    }
+  ],
+  "target_loc": 4500,
+  "target_cyclomatic": 16,
+  "target_coupling": 22,
+  "calls_external": [
+    "ALTAUDIT"
+  ],
+  "tables_accessed": [
+    "CUET007",
+    "CUET008"
+  ]
+}

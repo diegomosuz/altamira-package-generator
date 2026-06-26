@@ -53,7 +53,7 @@ class ProgramSemanticModel(BaseModel):
     """
 
     program_id: str = Field(min_length=1)
-    physical_name: str = Field(min_length=1, max_length=8)
+    physical_name: str = Field(min_length=1, max_length=9)
     program_type: str = Field(description="BATCH|ONLINE|SUBROUTINE")
     description: str = ""
     author: str = "ALTAMIRA-GEN"

@@ -4,6 +4,7 @@ import json
 import logging
 
 from altamira_gen.metrics.metrics_engine import MetricsEngine
+from altamira_gen.metrics.models import MetricStatus
 from altamira_gen.validation.models import (
     ValidationCategory,
     ValidationContext,
@@ -72,7 +73,7 @@ class MetricsValidator:
 
         stored_loc = stored.get("total_business_loc", 0)
 
-        # Recalcular métricas ligeras para comparar LOC
+        # Recalcular métricas para validar coherencia con los artefactos actuales
         try:
             from altamira_gen.planning.complexity_profiles import (
                 ComplexityProfileRepository,
@@ -91,6 +92,7 @@ class MetricsValidator:
             log.warning("No se pudo recalcular métricas: %s", exc)
             return issues
 
+        # METR-002: LOC almacenada vs actual
         if stored_loc > 0 and current_loc > 0:
             deviation = abs(current_loc - stored_loc) / max(stored_loc, 1)
             if deviation > _TOLERANCE:
@@ -107,5 +109,56 @@ class MetricsValidator:
                         ),
                     )
                 )
+
+        # METRIC-CYCLO-OUT-OF-RANGE: programa con ciclomática superior al máximo del perfil
+        for sys_m in current.systems:
+            for pm in sys_m.programs:
+                if pm.cyclomatic_status == MetricStatus.ABOVE:
+                    issues.append(
+                        _err(
+                            "METRIC-CYCLO-OUT-OF-RANGE",
+                            f"Programa {pm.physical_name}: ciclomática {pm.cyclomatic} "
+                            f"supera el máximo {pm.target_cyclomatic_max} del perfil "
+                            f"{ctx.blueprint.complexity.value}",
+                            file=f"{pm.physical_name}.cbl",
+                            suggestion=(
+                                "LocExpander no debe agregar sentencias IF/EVALUATE/"
+                                "PERFORM UNTIL; usar solo MOVE/COMPUTE/ADD/SUBTRACT"
+                            ),
+                        )
+                    )
+
+        # METRIC-CLASSIFICATION-MISMATCH: clasificación calculada ≠ complejidad solicitada
+        if current.package_classification != ctx.blueprint.complexity:
+            issues.append(
+                _err(
+                    "METRIC-CLASSIFICATION-MISMATCH",
+                    f"Clasificación del paquete calculada como "
+                    f"{current.package_classification.value!r} pero se solicitó "
+                    f"{ctx.blueprint.complexity.value!r}",
+                    suggestion=(
+                        "Revisar expansión LOC y ciclomática; el paquete debe "
+                        "clasificarse dentro del perfil solicitado"
+                    ),
+                )
+            )
+
+        # METRIC-FINAL-INCONSISTENT: existen desviaciones ABOVE tras la expansión
+        above_devs = [d for d in current.deviations if d.status == MetricStatus.ABOVE]
+        if above_devs:
+            descs = ", ".join(
+                f"{d.metric}/{d.physical_name}={d.actual}>{d.target_max}"
+                for d in above_devs[:3]
+            )
+            issues.append(
+                _err(
+                    "METRIC-FINAL-INCONSISTENT",
+                    f"Existen {len(above_devs)} métrica(s) ABOVE del perfil: {descs}",
+                    suggestion=(
+                        "Eliminar sentencias IF del expansor LOC y ajustar "
+                        "la expansión ciclomática para respetar el máximo del perfil"
+                    ),
+                )
+            )
 
         return issues

@@ -57,14 +57,14 @@ def _write_minimal_workspace(tmp_path: Path) -> tuple[Path, Path]:
                 programs=[
                     ProgramBlueprint(
                         id="PGM-001",
-                        physical_name="TSTP001",
+                        physical_name="ARPTST001",
                         program_type="BATCH",
                         target_loc=100,
                         target_cyclomatic=1,
                         target_coupling=0,
                     )
                 ],
-                copybooks=[CopybookDefinition(id="CPB-001", physical_name="TSTC001")],
+                copybooks=[CopybookDefinition(id="CPB-001", physical_name="ARCTST001")],
                 tables=[
                     TableDefinition(
                         id="TAB-001",
@@ -76,7 +76,7 @@ def _write_minimal_workspace(tmp_path: Path) -> tuple[Path, Path]:
                 ],
             )
         ],
-        jobs=[JobDefinition(id="JOB-001", physical_name="TSTJ001")],
+        jobs=[JobDefinition(id="JOB-001", physical_name="ARJTST001")],
         batch_flows=[
             BatchFlow(id="BF-001", name="Flujo", job_id="JOB-001", frequency="DAILY")
         ],
@@ -105,14 +105,15 @@ def _write_minimal_workspace(tmp_path: Path) -> tuple[Path, Path]:
         "01-codigo/jcl",
         "02-parametria/ddl",
         "02-parametria/snapshots",
-        "03-repositorio",
+        "02-parametria/metadata",
+        "03-repositorio/validaciones",
         "04-batch/controlm",
     ]:
         (ws / layer).mkdir(parents=True, exist_ok=True)
 
-    (ws / "01-codigo/cobol/TSTP001.cbl").write_text(
+    (ws / "01-codigo/cobol/ARPTST001.cbl").write_text(
         "       IDENTIFICATION DIVISION.\n"
-        "       PROGRAM-ID. TSTP001.\n"
+        "       PROGRAM-ID. ARPTST001.\n"
         "       DATA DIVISION.\n"
         "       WORKING-STORAGE SECTION.\n"
         "       01  WS-X PIC 9(4) VALUE ZERO.\n"
@@ -124,15 +125,15 @@ def _write_minimal_workspace(tmp_path: Path) -> tuple[Path, Path]:
         "           STOP RUN.\n",
         encoding="utf-8",
     )
-    (ws / "01-codigo/copybooks/TSTC001.cpy").write_text(
+    (ws / "01-codigo/copybooks/ARCTST001.cpy").write_text(
         "       01  WS-COPY PIC X(10).\n", encoding="utf-8"
     )
-    (ws / "01-codigo/dclgen/DTSTTAB1.cpy").write_text(
+    (ws / "01-codigo/dclgen/ARDTST001.dclgen").write_text(
         "       01  DCLTSTTAB1.\n           10 ID PIC 9(9).\n",
         encoding="utf-8",
     )
-    (ws / "01-codigo/jcl/TSTJ001.jcl").write_text(
-        "//TSTJ001 JOB\n//STEP1 EXEC PGM=TSTP001\n//SYSOUT DD SYSOUT=*\n",
+    (ws / "01-codigo/jcl/ARJTST001.jcl").write_text(
+        "//ARJTST001 JOB\n//STEP1 EXEC PGM=ARPTST001\n//SYSOUT DD SYSOUT=*\n",
         encoding="utf-8",
     )
     (ws / "02-parametria/ddl/TSTTAB1.sql").write_text(
@@ -144,13 +145,25 @@ def _write_minimal_workspace(tmp_path: Path) -> tuple[Path, Path]:
     (ws / "02-parametria/snapshots/TSTTAB1.csv").write_text(
         "ID\n1\n", encoding="utf-8"
     )
+    (ws / "02-parametria/metadata/TSTTAB1-META.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        "<snapshot-metadata><tabla>TSTTAB1</tabla>"
+        "<datos-sinteticos>true</datos-sinteticos></snapshot-metadata>\n",
+        encoding="utf-8",
+    )
+    (ws / "03-repositorio/validaciones/VAL-AR-TST-001.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        "<validacion><id>VAL-AR-TST-001</id>"
+        "<regla>RN-001</regla></validacion>\n",
+        encoding="utf-8",
+    )
     (ws / "03-repositorio/mapeo-componentes.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?><mapeo/>\n',
         encoding="utf-8",
     )
-    (ws / "04-batch/controlm/CTM-BF-001.xml").write_text(
+    (ws / "04-batch/controlm/CMD_AR_TST_001.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>'
-        '<DEFTABLE><JOB JOBNAME="TSTJ001"/></DEFTABLE>\n',
+        '<DEFTABLE><JOB JOBNAME="ARJTST001"/></DEFTABLE>\n',
         encoding="utf-8",
     )
 
@@ -175,7 +188,7 @@ def test_validate_command_exits_1_with_errors(tmp_path, runner, monkeypatch):
     ws, bp_path = _write_minimal_workspace(tmp_path)
     monkeypatch.setenv("ALTAMIRA_GEN_RUNS_DIR", str(tmp_path / "runs"))
     # Romper el XML de Control-M
-    ctm = ws / "04-batch" / "controlm" / "CTM-BF-001.xml"
+    ctm = ws / "04-batch" / "controlm" / "CMD_AR_TST_001.xml"
     ctm.write_text("<unclosed>", encoding="utf-8")
     result = runner.invoke(
         app, ["validate", str(ws), "--blueprint-file", str(bp_path)]

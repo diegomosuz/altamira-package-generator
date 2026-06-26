@@ -43,7 +43,7 @@ def path_for(artifact_type: ArtifactType, physical_name: str) -> str:
         case ArtifactType.COPYBOOK:
             return f"01-codigo/copybooks/{physical_name}.cpy"
         case ArtifactType.DCLGEN:
-            return f"01-codigo/dclgen/{physical_name}.cpy"
+            return f"01-codigo/dclgen/{physical_name}.dclgen"
         case ArtifactType.JOB:
             return f"01-codigo/jcl/{physical_name}.jcl"
         case ArtifactType.PROC:
@@ -67,8 +67,8 @@ def path_for(artifact_type: ArtifactType, physical_name: str) -> str:
 
 
 def dclgen_name(table_physical: str) -> str:
-    """Genera el nombre físico del DCLGEN a partir del nombre de tabla.
+    """Genera el nombre físico legado del DCLGEN a partir del nombre de tabla.
 
-    Convención: 'D' + primeros 7 caracteres del nombre de tabla.
+    Mantenida para compatibilidad; el ArtifactRegistry usa ARD{MOD}{NNN}.
     """
     return ("D" + table_physical)[:8]

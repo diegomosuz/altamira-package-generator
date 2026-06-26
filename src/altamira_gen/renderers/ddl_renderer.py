@@ -1,10 +1,10 @@
-"""Renderer DDL SQL y snapshot CSV."""
+"""Renderer DDL SQL, snapshot CSV y metadata XML."""
 
 import random
 from pathlib import Path
 
 from altamira_gen.domain.blueprint import TableDefinition
-from altamira_gen.renderers.base import DDL_ENV
+from altamira_gen.renderers.base import DDL_ENV, render_xml_checked
 
 
 def render_ddl(tbl: TableDefinition, output_path: Path) -> None:
@@ -12,6 +12,16 @@ def render_ddl(tbl: TableDefinition, output_path: Path) -> None:
     content = tmpl.render(tbl=tbl)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(content, encoding="utf-8")
+
+
+def render_snapshot_metadata(
+    tbl: TableDefinition, output_path: Path, rows: int = 5
+) -> None:
+    """Genera el XML de metadata para el snapshot CSV de una tabla."""
+    tmpl = DDL_ENV.get_template("snapshot_meta.xml.j2")
+    content = tmpl.render(tbl=tbl, rows=rows)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    render_xml_checked(content, output_path)
 
 
 def render_snapshot(tbl: TableDefinition, output_path: Path, seed: int = 0, rows: int = 5) -> None:

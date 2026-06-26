@@ -4,8 +4,8 @@ profiles:
   BAJA:
     level: BAJA
     loc_system:
-      min: 2000
-      max: 14045
+      min: 8000
+      max: 14000
     coupling_component:
       min: 5
       max: 51
@@ -22,8 +22,8 @@ profiles:
       min: 2
       max: 4
     copybooks_per_system:
-      min: 2
-      max: 5
+      min: 4
+      max: 8
     tables:
       min: 2
       max: 5

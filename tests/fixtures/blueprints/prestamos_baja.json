@@ -12,13 +12,13 @@
       "programs": [
         {
           "id": "PGM-001",
-          "physical_name": "PREP001",
+          "physical_name": "ARPPRE001",
           "program_type": "BATCH",
           "description": "Procesamiento diario de liquidación y cobro de cuotas de préstamos",
-          "target_loc": 2800,
+          "target_loc": 3500,
           "target_cyclomatic": 10,
           "target_coupling": 14,
-          "copybook_ids": ["CPB-001", "CPB-002"],
+          "copybook_ids": ["CPB-001", "CPB-002", "CPB-003"],
           "table_ids": ["TAB-001", "TAB-002"],
           "calls_internal": [],
           "calls_external": ["SORT", "ALTAUDIT"],
@@ -26,13 +26,13 @@
         },
         {
           "id": "PGM-002",
-          "physical_name": "PREP002",
+          "physical_name": "ARPPRE002",
           "program_type": "BATCH",
           "description": "Generación mensual de extractos de cuenta de préstamos activos",
-          "target_loc": 1900,
+          "target_loc": 2800,
           "target_cyclomatic": 7,
           "target_coupling": 9,
-          "copybook_ids": ["CPB-001"],
+          "copybook_ids": ["CPB-001", "CPB-004"],
           "table_ids": ["TAB-001", "TAB-003"],
           "calls_internal": [],
           "calls_external": ["ALTAUDIT"],
@@ -40,13 +40,13 @@
         },
         {
           "id": "PGM-003",
-          "physical_name": "PREP003",
+          "physical_name": "ARPPRE003",
           "program_type": "SUBROUTINE",
           "description": "Subrutina de validación de capacidad crediticia del cliente",
-          "target_loc": 1400,
+          "target_loc": 2200,
           "target_cyclomatic": 6,
           "target_coupling": 7,
-          "copybook_ids": ["CPB-002"],
+          "copybook_ids": ["CPB-002", "CPB-003"],
           "table_ids": ["TAB-004"],
           "calls_internal": [],
           "calls_external": [],
@@ -56,14 +56,26 @@
       "copybooks": [
         {
           "id": "CPB-001",
-          "physical_name": "PREC001",
+          "physical_name": "ARCPRE001",
           "description": "Área de trabajo compartida del sistema de préstamos",
           "copybook_type": "WORKING_STORAGE"
         },
         {
           "id": "CPB-002",
-          "physical_name": "PREC002",
+          "physical_name": "ARCPRE002",
           "description": "Layout de registro de cabecera de préstamo",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-003",
+          "physical_name": "ARCPRE003",
+          "description": "Layout de detalle de cuotas e importes",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-004",
+          "physical_name": "ARCPRE004",
+          "description": "Layout de movimientos y canal de cobro",
           "copybook_type": "WORKING_STORAGE"
         }
       ],
@@ -135,13 +147,13 @@
   "jobs": [
     {
       "id": "JOB-001",
-      "physical_name": "PREJ001",
+      "physical_name": "ARJPRE001",
       "description": "Job de liquidación y cobro diario de cuotas de préstamos",
       "step_program_ids": ["PGM-001"]
     },
     {
       "id": "JOB-002",
-      "physical_name": "PREJ002",
+      "physical_name": "ARJPRE002",
       "description": "Job mensual de generación de extractos de préstamos",
       "step_program_ids": ["PGM-002"]
     }
@@ -188,7 +200,7 @@
       "regulation_id": "LEY-AR-25065",
       "program_id": "PGM-001",
       "paragraph": "VALIDAR-IMPORTE-MAX",
-      "xml_validation_id": null,
+      "xml_validation_id": "VAL-AR-PRE-001",
       "table_parameter_id": "PARM-RN-001",
       "test_cases": [
         {"scenario": "Importe dentro del límite", "expected": "Solicitud aprobada"},
@@ -215,7 +227,7 @@
       "regulation_id": "LEY-AR-25065",
       "program_id": "PGM-001",
       "paragraph": "VALIDAR-TASA-BCRA",
-      "xml_validation_id": null,
+      "xml_validation_id": "VAL-AR-PRE-002",
       "table_parameter_id": null,
       "test_cases": [
         {"scenario": "Tasa dentro del tope regulatorio", "expected": "Aprobado"},
@@ -242,7 +254,7 @@
       "regulation_id": null,
       "program_id": "PGM-001",
       "paragraph": "FILTRAR-CUOTAS-VIGENTES",
-      "xml_validation_id": null,
+      "xml_validation_id": "VAL-AR-PRE-003",
       "table_parameter_id": null,
       "test_cases": [
         {"scenario": "Cuota con vencimiento igual a hoy", "expected": "Incluida en cobro"},
@@ -269,7 +281,7 @@
       "regulation_id": null,
       "program_id": "PGM-001",
       "paragraph": "REGISTRAR-COBRO-CUOTA",
-      "xml_validation_id": null,
+      "xml_validation_id": "VAL-AR-PRE-004",
       "table_parameter_id": null,
       "test_cases": [
         {"scenario": "Cobro total de capital e interés", "expected": "Estado actualizado a C"},
@@ -296,7 +308,7 @@
       "regulation_id": null,
       "program_id": "PGM-002",
       "paragraph": "FILTRAR-PRESTAMOS-ACTIVOS",
-      "xml_validation_id": null,
+      "xml_validation_id": "VAL-AR-PRE-005",
       "table_parameter_id": null,
       "test_cases": [
         {"scenario": "Préstamo activo AC", "expected": "Incluido en extracto"},
@@ -323,7 +335,7 @@
       "regulation_id": null,
       "program_id": "PGM-002",
       "paragraph": "CALCULAR-SALDO-PENDIENTE",
-      "xml_validation_id": null,
+      "xml_validation_id": "VAL-AR-PRE-006",
       "table_parameter_id": null,
       "test_cases": [
         {"scenario": "Cuota pendiente", "expected": "Capital acumulado en saldo"},
@@ -350,7 +362,7 @@
       "regulation_id": null,
       "program_id": "PGM-003",
       "paragraph": "VALIDAR-RELACION-CUOTA-ING",
-      "xml_validation_id": null,
+      "xml_validation_id": "VAL-AR-PRE-007",
       "table_parameter_id": "PARM-RN-007",
       "test_cases": [
         {"scenario": "Cuota igual al 25% del ingreso", "expected": "Aprobado"},
@@ -377,7 +389,7 @@
       "regulation_id": "BCBS-189",
       "program_id": "PGM-003",
       "paragraph": "VERIFICAR-ANTECEDENTES-MORA",
-      "xml_validation_id": "XML-RN-008",
+      "xml_validation_id": "VAL-AR-PRE-008",
       "table_parameter_id": null,
       "test_cases": [
         {"scenario": "Cliente sin mora histórica", "expected": "Evaluación continúa"},
@@ -404,7 +416,7 @@
       "regulation_id": null,
       "program_id": "PGM-003",
       "paragraph": "VALIDAR-PLAZO-MAXIMO",
-      "xml_validation_id": null,
+      "xml_validation_id": "VAL-AR-PRE-009",
       "table_parameter_id": "PARM-RN-009",
       "test_cases": [
         {"scenario": "Plazo de 24 cuotas para producto con máximo 36", "expected": "Aprobado"},
@@ -431,7 +443,7 @@
       "regulation_id": null,
       "program_id": "PGM-003",
       "paragraph": "VALIDAR-LIMITE-PRESTAMOS",
-      "xml_validation_id": null,
+      "xml_validation_id": "VAL-AR-PRE-010",
       "table_parameter_id": "PARM-RN-010",
       "test_cases": [
         {"scenario": "Cliente con 2 préstamos activos", "expected": "Solicitud admitida"},
@@ -446,7 +458,7 @@
   "counts": {
     "num_systems": 1,
     "programs_per_system": [3],
-    "copybooks_per_system": [2],
+    "copybooks_per_system": [4],
     "num_tables": 4,
     "num_jobs": 2,
     "num_procs": 0,
@@ -456,7 +468,7 @@
     "num_rules": 10
   },
   "metric_targets": {
-    "loc_by_program": [2800, 1900, 1400],
+    "loc_by_program": [3500, 2800, 2200],
     "cyclomatic_by_program": [10, 7, 6],
     "coupling_by_program": [14, 9, 7]
   },

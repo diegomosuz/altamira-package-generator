@@ -1,0 +1,226 @@
+{
+  "program_id": "PGM-003",
+  "physical_name": "ARPCUE003",
+  "program_type": "ONLINE",
+  "description": "Transaccion de acreditacion de depositos en cuenta",
+  "author": "ALTAMIRA-GEN",
+  "working_storage": [
+    {
+      "level": 5,
+      "name": "WS-RETURN-CODE",
+      "pic": "S9(4) COMP",
+      "value": "ZEROS"
+    },
+    {
+      "level": 5,
+      "name": "WS-NRO-CUENTA",
+      "pic": "X(22)",
+      "value": "SPACES"
+    },
+    {
+      "level": 5,
+      "name": "WS-IMPORTE",
+      "pic": "S9(13)V99 COMP-3",
+      "value": "ZEROS"
+    },
+    {
+      "level": 5,
+      "name": "WS-TIPO-DOCUMENTO",
+      "pic": "X(3)",
+      "value": "SPACES"
+    },
+    {
+      "level": 5,
+      "name": "WS-DIAS-CLEARING",
+      "pic": "S9(4) COMP",
+      "value": "ZEROS"
+    },
+    {
+      "level": 5,
+      "name": "WS-SQLCODE-SAVE",
+      "pic": "S9(9) COMP",
+      "value": "ZEROS"
+    }
+  ],
+  "linkage_section": [],
+  "copybooks": [
+    "ARCCUE001",
+    "ARCCUE002"
+  ],
+  "dclgens": [
+    "ARDCUE001",
+    "ARDCUE003",
+    "ARDCUE004"
+  ],
+  "paragraphs": [
+    {
+      "name": "0000-INICIO",
+      "description": "Inicializacion de la transaccion de deposito",
+      "calls_internal": [],
+      "calls_external": [
+        "ALTSECUR"
+      ],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [],
+      "logic_lines": [
+        "MOVE ZEROS TO WS-RETURN-CODE",
+        "CALL 'ALTSECUR' USING WS-NRO-CUENTA",
+        "PERFORM 1000-VALIDAR-LIMITE",
+        "PERFORM 2000-PROCESAR-DEPOSITO",
+        "PERFORM 9000-FIN"
+      ],
+      "error_handling": false
+    },
+    {
+      "name": "1000-VALIDAR-LIMITE",
+      "description": "Validacion de limite maximo de deposito por canal",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [
+        "RN-007"
+      ],
+      "conditions": [
+        "IF WS-IMPORTE > 500000",
+        "    MOVE 7 TO WS-RETURN-CODE",
+        "    PERFORM 9000-FIN",
+        "END-IF"
+      ],
+      "logic_lines": [
+        "MOVE ZEROS TO WS-SQLCODE-SAVE"
+      ],
+      "error_handling": false
+    },
+    {
+      "name": "2000-PROCESAR-DEPOSITO",
+      "description": "Acreditacion del deposito segun tipo de documento",
+      "calls_internal": [],
+      "calls_external": [
+        "ALTAUDIT"
+      ],
+      "sql_statements": [
+        {
+          "label": "SQL-INS-001",
+          "statement": "INSERT INTO DBOALT.CUET003 (NRO_CUENTA, IMPORTE, TIPO_MOVIMIENTO) VALUES (:WS-NRO-CUENTA, :WS-IMPORTE, 'C')",
+          "host_vars": [
+            "WS-NRO-CUENTA",
+            "WS-IMPORTE"
+          ],
+          "table_name": "DBOALT.CUET003",
+          "sql_type": "INSERT"
+        },
+        {
+          "label": "SQL-UPD-001",
+          "statement": "UPDATE DBOALT.CUET001 SET SALDO_ACTUAL = SALDO_ACTUAL + :WS-IMPORTE WHERE NRO_CUENTA = :WS-NRO-CUENTA",
+          "host_vars": [
+            "WS-IMPORTE",
+            "WS-NRO-CUENTA"
+          ],
+          "table_name": "DBOALT.CUET001",
+          "sql_type": "UPDATE"
+        }
+      ],
+      "rule_ids": [
+        "RN-006"
+      ],
+      "conditions": [
+        "IF WS-TIPO-DOCUMENTO = 'CHQ' AND WS-DIAS-CLEARING > ZEROS",
+        "    PERFORM 2100-DEPOSITO-CHEQUE",
+        "ELSE",
+        "    PERFORM 2200-DEPOSITO-EFECTIVO",
+        "END-IF",
+        "IF SQLCODE NOT EQUAL ZERO",
+        "    PERFORM 8000-ERROR",
+        "END-IF"
+      ],
+      "logic_lines": [
+        "CALL 'ALTAUDIT' USING WS-NRO-CUENTA WS-IMPORTE"
+      ],
+      "error_handling": true
+    },
+    {
+      "name": "2100-DEPOSITO-CHEQUE",
+      "description": "Acreditacion diferida de cheque en clearing",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [],
+      "logic_lines": [
+        "MOVE WS-IMPORTE TO WS-IMPORTE"
+      ],
+      "error_handling": false
+    },
+    {
+      "name": "2200-DEPOSITO-EFECTIVO",
+      "description": "Acreditacion inmediata de efectivo",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [
+        {
+          "label": "SQL-SEL-001",
+          "statement": "SELECT ID_RETENCION FROM DBOALT.CUET004 WHERE NRO_CUENTA = :WS-NRO-CUENTA",
+          "host_vars": [
+            "WS-NRO-CUENTA"
+          ],
+          "table_name": "DBOALT.CUET004",
+          "sql_type": "SELECT"
+        }
+      ],
+      "rule_ids": [],
+      "conditions": [
+        "IF SQLCODE NOT EQUAL ZERO",
+        "    NEXT SENTENCE",
+        "END-IF"
+      ],
+      "logic_lines": [
+        "MOVE WS-IMPORTE TO WS-IMPORTE"
+      ],
+      "error_handling": false
+    },
+    {
+      "name": "8000-ERROR",
+      "description": "Manejo de errores de la transaccion de deposito",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [
+        "IF WS-RETURN-CODE = ZEROS",
+        "    MOVE 8 TO WS-RETURN-CODE",
+        "END-IF"
+      ],
+      "logic_lines": [
+        "MOVE SQLCODE TO WS-SQLCODE-SAVE"
+      ],
+      "error_handling": true
+    },
+    {
+      "name": "9000-FIN",
+      "description": "Retorno de la transaccion de deposito",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [],
+      "logic_lines": [
+        "MOVE WS-RETURN-CODE TO RETURN-CODE",
+        "STOP RUN"
+      ],
+      "error_handling": false
+    }
+  ],
+  "target_loc": 3600,
+  "target_cyclomatic": 14,
+  "target_coupling": 18,
+  "calls_external": [
+    "ALTSECUR",
+    "ALTAUDIT"
+  ],
+  "tables_accessed": [
+    "CUET001",
+    "CUET003",
+    "CUET004"
+  ]
+}

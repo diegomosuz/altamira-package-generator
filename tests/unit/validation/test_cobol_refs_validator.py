@@ -7,7 +7,7 @@ from altamira_gen.validation.models import ValidationSeverity
 
 
 def _append_to_cobol(ws: Path, line: str) -> None:
-    cobol = ws / "01-codigo" / "cobol" / "TSTP001.cbl"
+    cobol = ws / "01-codigo" / "cobol" / "ARPTST001.cbl"
     content = cobol.read_text(encoding="utf-8")
     cobol.write_text(content + "\n" + line, encoding="utf-8")
 
@@ -19,7 +19,7 @@ def _append_to_cobol(ws: Path, line: str) -> None:
 
 def test_copy_valid_no_issues(full_workspace):
     ws = full_workspace.workspace
-    _append_to_cobol(ws, "           COPY TSTC001.")
+    _append_to_cobol(ws, "           COPY ARCTST001.")
     issues = CopyReferenceValidator().validate(full_workspace)
     copy001 = [i for i in issues if i.code == "COPY-001"]
     assert copy001 == []
@@ -33,7 +33,7 @@ def test_copy_unknown_is_error(full_workspace):
 
 
 def test_orphan_copybook_is_warning(full_workspace):
-    # TSTC001 está registrado pero no COPYado
+    # ARCTST001 está registrado pero no COPYado
     issues = CopyReferenceValidator().validate(full_workspace)
     orphan = [
         i
@@ -67,7 +67,7 @@ def test_call_known_no_issue(full_workspace):
 
 def test_call_internal_program_no_issue(full_workspace):
     ws = full_workspace.workspace
-    _append_to_cobol(ws, "           CALL 'TSTP001' USING WS-X.")
+    _append_to_cobol(ws, "           CALL 'ARPTST001' USING WS-X.")
     issues = CallReferenceValidator().validate(full_workspace)
     call001 = [i for i in issues if i.code == "CALL-001"]
     assert call001 == []

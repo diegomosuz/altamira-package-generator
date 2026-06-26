@@ -1,0 +1,205 @@
+{
+  "program_id": "PGM-007",
+  "physical_name": "ARPCUE007",
+  "program_type": "BATCH",
+  "description": "Bloqueo preventivo de cuentas con actividad sospechosa detectada",
+  "author": "ALTAMIRA-GEN",
+  "working_storage": [
+    {
+      "level": 5,
+      "name": "WS-RETURN-CODE",
+      "pic": "S9(4) COMP",
+      "value": "ZEROS"
+    },
+    {
+      "level": 5,
+      "name": "WS-SQLCODE-SAVE",
+      "pic": "S9(9) COMP",
+      "value": "ZEROS"
+    },
+    {
+      "level": 5,
+      "name": "WS-NRO-CUENTA",
+      "pic": "X(22)",
+      "value": "SPACES"
+    },
+    {
+      "level": 5,
+      "name": "WS-NIVEL-RIESGO",
+      "pic": "S9(4) COMP",
+      "value": "ZEROS"
+    },
+    {
+      "level": 5,
+      "name": "WS-COD-ESTADO-ALERTA",
+      "pic": "X(2)",
+      "value": "SPACES"
+    },
+    {
+      "level": 5,
+      "name": "WS-BLOQUEO-APLICADO",
+      "pic": "X(1)",
+      "value": "'N'"
+    },
+    {
+      "level": 5,
+      "name": "WS-SWITCH-FIN",
+      "pic": "X(1)",
+      "value": "'N'"
+    }
+  ],
+  "linkage_section": [],
+  "copybooks": [
+    "ARCCUE004",
+    "ARCCUE005"
+  ],
+  "dclgens": [
+    "ARDCUE001",
+    "ARDCUE006"
+  ],
+  "paragraphs": [
+    {
+      "name": "0000-INICIO",
+      "description": "Inicializacion del proceso de bloqueo preventivo",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [],
+      "logic_lines": [
+        "MOVE ZEROS TO WS-RETURN-CODE",
+        "MOVE ZEROS TO WS-SQLCODE-SAVE",
+        "PERFORM 1000-LEER-ALERTAS UNTIL WS-SWITCH-FIN = 'S'",
+        "PERFORM 9000-FIN"
+      ],
+      "error_handling": false
+    },
+    {
+      "name": "1000-LEER-ALERTAS",
+      "description": "Lectura de alertas de nivel alto pendientes de revision",
+      "calls_internal": [],
+      "calls_external": [
+        "ALTAUDIT"
+      ],
+      "sql_statements": [
+        {
+          "label": "SQL-SEL-001",
+          "statement": "SELECT NRO_CUENTA, NIVEL_RIESGO, COD_ESTADO_ALERTA FROM DBOALT.CUET006 WHERE COD_ESTADO_ALERTA = 'PE'",
+          "host_vars": [],
+          "table_name": "DBOALT.CUET006",
+          "sql_type": "SELECT"
+        }
+      ],
+      "rule_ids": [
+        "RN-014"
+      ],
+      "conditions": [
+        "IF SQLCODE NOT EQUAL ZERO",
+        "    PERFORM 8000-ERROR",
+        "END-IF",
+        "IF WS-NIVEL-RIESGO = 3 AND WS-COD-ESTADO-ALERTA = 'PE'",
+        "    PERFORM 2000-BLOQUEAR-CUENTA",
+        "END-IF"
+      ],
+      "logic_lines": [
+        "MOVE NRO-CUENTA TO WS-NRO-CUENTA",
+        "MOVE NIVEL-RIESGO TO WS-NIVEL-RIESGO",
+        "CALL 'ALTAUDIT' USING WS-NRO-CUENTA WS-NIVEL-RIESGO"
+      ],
+      "error_handling": true
+    },
+    {
+      "name": "2000-BLOQUEAR-CUENTA",
+      "description": "Aplicacion del bloqueo preventivo y notificacion",
+      "calls_internal": [],
+      "calls_external": [
+        "ALTSECUR"
+      ],
+      "sql_statements": [
+        {
+          "label": "SQL-UPD-001",
+          "statement": "UPDATE DBOALT.CUET001 SET COD_ESTADO = 'BL' WHERE NRO_CUENTA = :WS-NRO-CUENTA",
+          "host_vars": [
+            "WS-NRO-CUENTA"
+          ],
+          "table_name": "DBOALT.CUET001",
+          "sql_type": "UPDATE"
+        }
+      ],
+      "rule_ids": [
+        "RN-015"
+      ],
+      "conditions": [
+        "IF SQLCODE NOT EQUAL ZERO",
+        "    PERFORM 8000-ERROR",
+        "ELSE",
+        "    MOVE 'S' TO WS-BLOQUEO-APLICADO",
+        "    PERFORM 2100-NOTIFICAR-CLIENTE",
+        "END-IF"
+      ],
+      "logic_lines": [
+        "CALL 'ALTSECUR' USING WS-NRO-CUENTA"
+      ],
+      "error_handling": true
+    },
+    {
+      "name": "2100-NOTIFICAR-CLIENTE",
+      "description": "Registro de notificacion al cliente afectado",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [
+        "IF WS-BLOQUEO-APLICADO = 'S'",
+        "    MOVE ZEROS TO WS-RETURN-CODE",
+        "END-IF"
+      ],
+      "logic_lines": [
+        "MOVE 'N' TO WS-BLOQUEO-APLICADO"
+      ],
+      "error_handling": false
+    },
+    {
+      "name": "8000-ERROR",
+      "description": "Manejo de errores del proceso de bloqueo",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [
+        "IF WS-RETURN-CODE = ZEROS",
+        "    MOVE 8 TO WS-RETURN-CODE",
+        "END-IF"
+      ],
+      "logic_lines": [
+        "MOVE SQLCODE TO WS-SQLCODE-SAVE"
+      ],
+      "error_handling": true
+    },
+    {
+      "name": "9000-FIN",
+      "description": "Finalizacion del proceso de bloqueo preventivo",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [],
+      "logic_lines": [
+        "MOVE WS-RETURN-CODE TO RETURN-CODE",
+        "STOP RUN"
+      ],
+      "error_handling": false
+    }
+  ],
+  "target_loc": 3200,
+  "target_cyclomatic": 11,
+  "target_coupling": 15,
+  "calls_external": [
+    "ALTAUDIT",
+    "ALTSECUR"
+  ],
+  "tables_accessed": [
+    "CUET001",
+    "CUET006"
+  ]
+}

@@ -1,5 +1,6 @@
 """Pruebas unitarias de la CLI de Altamira Gen."""
 
+import zipfile
 from pathlib import Path
 from typing import Any
 from unittest.mock import MagicMock, patch
@@ -9,6 +10,16 @@ from typer.testing import CliRunner
 from altamira_gen.cli import app
 from altamira_gen.domain.blueprint import PackageBlueprint
 from altamira_gen.domain.models import ArtifactCounts, ComplexityLevel
+
+
+def _make_valid_zip(path: Path) -> Path:
+    with zipfile.ZipFile(path, "w") as zf:
+        zf.writestr(
+            "manifest.xml",
+            '<?xml version="1.0"?>'
+            "<paquete><metadata><run_id>r1</run_id></metadata></paquete>",
+        )
+    return path
 
 runner = CliRunner()
 
@@ -159,8 +170,7 @@ def test_validate_nonexistent_path() -> None:
 
 
 def test_validate_existing_path(tmp_path: Path) -> None:
-    dummy = tmp_path / "paquete.zip"
-    dummy.write_bytes(b"PK")  # ZIP mínimo falso
+    dummy = _make_valid_zip(tmp_path / "paquete.zip")
     result = runner.invoke(app, ["validate", str(dummy)])
     assert result.exit_code == 0
     assert str(dummy) in result.output
@@ -182,8 +192,7 @@ def test_inspect_nonexistent_path() -> None:
 
 
 def test_inspect_existing_path(tmp_path: Path) -> None:
-    dummy = tmp_path / "paquete.zip"
-    dummy.write_bytes(b"PK")
+    dummy = _make_valid_zip(tmp_path / "paquete.zip")
     result = runner.invoke(app, ["inspect", str(dummy)])
     assert result.exit_code == 0
     assert str(dummy) in result.output

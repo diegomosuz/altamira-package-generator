@@ -10,7 +10,8 @@ from altamira_gen.planning.name_allocator import PhysicalNameAllocator
 from altamira_gen.planning.quantity_allocator import QuantityAllocator
 
 _REPO = ComplexityProfileRepository()
-_VALID_NAME = re.compile(r"^[A-Z0-9]{1,8}$")
+_VALID_SYSTEM_TABLE = re.compile(r"^[A-Z0-9]{1,8}$")
+_VALID_AR_NAME = re.compile(r"^AR[PCRJM][A-Z0-9]{3}[0-9]{3}$")
 
 
 def _counts_baja(seed: int = 42) -> ArtifactCounts:
@@ -32,45 +33,44 @@ def _names_baja(seed: int = 42) -> AllocatedNames:
 def test_system_names_valid_format() -> None:
     names = _names_baja()
     for name in names.systems:
-        assert _VALID_NAME.match(name), f"Sistema: nombre inválido {name!r}"
+        assert _VALID_SYSTEM_TABLE.match(name), f"Sistema: nombre inválido {name!r}"
         assert len(name) <= 8
 
 
 def test_program_names_valid_format() -> None:
     names = _names_baja()
     for prog in names.all_programs:
-        assert _VALID_NAME.match(prog), f"Programa: nombre inválido {prog!r}"
-        assert len(prog) <= 8
+        assert _VALID_AR_NAME.match(prog), f"Programa: nombre inválido {prog!r}"
 
 
 def test_copybook_names_valid_format() -> None:
     names = _names_baja()
     for cb in names.all_copybooks:
-        assert _VALID_NAME.match(cb), f"Copybook: nombre inválido {cb!r}"
+        assert _VALID_AR_NAME.match(cb), f"Copybook: nombre inválido {cb!r}"
 
 
 def test_table_names_valid_format() -> None:
     names = _names_baja()
     for t in names.tables:
-        assert _VALID_NAME.match(t), f"Tabla: nombre inválido {t!r}"
+        assert _VALID_SYSTEM_TABLE.match(t), f"Tabla: nombre inválido {t!r}"
 
 
 def test_job_names_valid_format() -> None:
     names = _names_baja()
     for j in names.jobs:
-        assert _VALID_NAME.match(j), f"Job: nombre inválido {j!r}"
+        assert _VALID_AR_NAME.match(j), f"Job: nombre inválido {j!r}"
 
 
 def test_proc_names_valid_format() -> None:
     names = _names_baja()
     for r in names.procs:
-        assert _VALID_NAME.match(r), f"Proc: nombre inválido {r!r}"
+        assert _VALID_AR_NAME.match(r), f"Proc: nombre inválido {r!r}"
 
 
 def test_bms_map_names_valid_format() -> None:
     names = _names_baja()
     for m in names.bms_maps:
-        assert _VALID_NAME.match(m), f"BMS map: nombre inválido {m!r}"
+        assert _VALID_AR_NAME.match(m), f"BMS map: nombre inválido {m!r}"
 
 
 # ---------------------------------------------------------------------------
@@ -78,17 +78,21 @@ def test_bms_map_names_valid_format() -> None:
 # ---------------------------------------------------------------------------
 
 
-def test_all_names_start_with_module_code() -> None:
+def test_all_names_contain_module_code() -> None:
     names = _names_baja()
-    for name in names.systems + names.all_programs + names.all_copybooks + names.tables:
-        assert name.startswith("PRE"), f"Nombre {name!r} no empieza con 'PRE'"
+    # Sistemas y tablas: PRE{S/T}{NNN} → empiezan con PRE
+    for name in names.systems + names.tables:
+        assert name.startswith("PRE"), f"Sistema/tabla {name!r} no empieza con 'PRE'"
+    # Programas y copybooks: ARP/ARCPRE{NNN} → contienen PRE
+    for name in names.all_programs + names.all_copybooks:
+        assert "PRE" in name, f"Programa/copybook {name!r} no contiene 'PRE'"
 
 
 def test_module_code_reflected_in_names() -> None:
     counts = _counts_baja()
     names = PhysicalNameAllocator("TAR").allocate(counts)
-    assert all(n.startswith("TAR") for n in names.systems)
-    assert all(n.startswith("TAR") for n in names.all_programs)
+    assert all("TAR" in n for n in names.systems)
+    assert all("TAR" in n for n in names.all_programs)
 
 
 # ---------------------------------------------------------------------------

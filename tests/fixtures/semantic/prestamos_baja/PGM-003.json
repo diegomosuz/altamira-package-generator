@@ -1,6 +1,6 @@
 {
   "program_id": "PGM-003",
-  "physical_name": "PREP003",
+  "physical_name": "ARPPRE003",
   "program_type": "SUBROUTINE",
   "description": "Subrutina de validacion de capacidad crediticia del cliente",
   "author": "ALTAMIRA-GEN",
@@ -19,8 +19,8 @@
     {"level": 5, "name": "LS-OUTPUT-MSG", "pic": "X(80)"},
     {"level": 5, "name": "LS-OUTPUT-APROBADO", "pic": "X(1)"}
   ],
-  "copybooks": ["PREC002"],
-  "dclgens": ["DPRET004"],
+  "copybooks": ["ARCPRE002", "ARCPRE003"],
+  "dclgens": ["ARDPRE004"],
   "paragraphs": [
     {
       "name": "0000-INICIO",
@@ -124,7 +124,7 @@
       "error_handling": false
     }
   ],
-  "target_loc": 1400,
+  "target_loc": 2200,
   "target_cyclomatic": 6,
   "target_coupling": 7,
   "calls_external": [],

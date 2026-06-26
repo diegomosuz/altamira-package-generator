@@ -1,0 +1,176 @@
+{
+  "program_id": "PGM-002",
+  "physical_name": "ARPCUE002",
+  "program_type": "ONLINE",
+  "description": "Transaccion de consulta de saldo y movimientos de cuenta",
+  "author": "ALTAMIRA-GEN",
+  "working_storage": [
+    {
+      "level": 5,
+      "name": "WS-RETURN-CODE",
+      "pic": "S9(4) COMP",
+      "value": "ZEROS"
+    },
+    {
+      "level": 5,
+      "name": "WS-NRO-CUENTA",
+      "pic": "X(22)",
+      "value": "SPACES"
+    },
+    {
+      "level": 5,
+      "name": "WS-COD-ESTADO",
+      "pic": "X(2)",
+      "value": "SPACES"
+    },
+    {
+      "level": 5,
+      "name": "WS-SALDO-ACTUAL",
+      "pic": "S9(13)V99 COMP-3",
+      "value": "ZEROS"
+    },
+    {
+      "level": 5,
+      "name": "WS-SQLCODE-SAVE",
+      "pic": "S9(9) COMP",
+      "value": "ZEROS"
+    }
+  ],
+  "linkage_section": [],
+  "copybooks": [
+    "ARCCUE001"
+  ],
+  "dclgens": [
+    "ARDCUE001",
+    "ARDCUE003"
+  ],
+  "paragraphs": [
+    {
+      "name": "0000-INICIO",
+      "description": "Inicializacion de la transaccion de consulta",
+      "calls_internal": [],
+      "calls_external": [
+        "ALTSECUR"
+      ],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [],
+      "logic_lines": [
+        "MOVE ZEROS TO WS-RETURN-CODE",
+        "CALL 'ALTSECUR' USING WS-NRO-CUENTA",
+        "PERFORM 1000-VALIDAR-CUENTA",
+        "PERFORM 2000-CONSULTAR-SALDO",
+        "PERFORM 9000-FIN"
+      ],
+      "error_handling": false
+    },
+    {
+      "name": "1000-VALIDAR-CUENTA",
+      "description": "Validacion de estado y perfil de usuario",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [
+        {
+          "label": "SQL-SEL-001",
+          "statement": "SELECT COD_ESTADO FROM DBOALT.CUET001 WHERE NRO_CUENTA = :WS-NRO-CUENTA",
+          "host_vars": [
+            "WS-NRO-CUENTA"
+          ],
+          "table_name": "DBOALT.CUET001",
+          "sql_type": "SELECT"
+        }
+      ],
+      "rule_ids": [
+        "RN-004",
+        "RN-005"
+      ],
+      "conditions": [
+        "IF COD-ESTADO NOT = 'AC'",
+        "    MOVE 4 TO WS-RETURN-CODE",
+        "    PERFORM 9000-FIN",
+        "END-IF"
+      ],
+      "logic_lines": [
+        "MOVE COD-ESTADO TO WS-COD-ESTADO"
+      ],
+      "error_handling": true
+    },
+    {
+      "name": "2000-CONSULTAR-SALDO",
+      "description": "Recuperacion de saldo y ultimos movimientos",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [
+        {
+          "label": "SQL-SEL-002",
+          "statement": "SELECT SALDO_ACTUAL FROM DBOALT.CUET001 WHERE NRO_CUENTA = :WS-NRO-CUENTA",
+          "host_vars": [
+            "WS-NRO-CUENTA"
+          ],
+          "table_name": "DBOALT.CUET001",
+          "sql_type": "SELECT"
+        },
+        {
+          "label": "SQL-SEL-003",
+          "statement": "SELECT ID_MOVIMIENTO, IMPORTE FROM DBOALT.CUET003 WHERE NRO_CUENTA = :WS-NRO-CUENTA",
+          "host_vars": [
+            "WS-NRO-CUENTA"
+          ],
+          "table_name": "DBOALT.CUET003",
+          "sql_type": "SELECT"
+        }
+      ],
+      "rule_ids": [],
+      "conditions": [
+        "IF SQLCODE NOT EQUAL ZERO",
+        "    PERFORM 8000-ERROR",
+        "END-IF"
+      ],
+      "logic_lines": [
+        "MOVE SALDO-ACTUAL TO WS-SALDO-ACTUAL"
+      ],
+      "error_handling": true
+    },
+    {
+      "name": "8000-ERROR",
+      "description": "Manejo de errores de la transaccion online",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [
+        "IF WS-RETURN-CODE = ZEROS",
+        "    MOVE 8 TO WS-RETURN-CODE",
+        "END-IF"
+      ],
+      "logic_lines": [
+        "MOVE SQLCODE TO WS-SQLCODE-SAVE"
+      ],
+      "error_handling": true
+    },
+    {
+      "name": "9000-FIN",
+      "description": "Retorno de la transaccion CICS",
+      "calls_internal": [],
+      "calls_external": [],
+      "sql_statements": [],
+      "rule_ids": [],
+      "conditions": [],
+      "logic_lines": [
+        "MOVE WS-RETURN-CODE TO RETURN-CODE",
+        "STOP RUN"
+      ],
+      "error_handling": false
+    }
+  ],
+  "target_loc": 3100,
+  "target_cyclomatic": 12,
+  "target_coupling": 16,
+  "calls_external": [
+    "ALTSECUR"
+  ],
+  "tables_accessed": [
+    "CUET001",
+    "CUET003"
+  ]
+}

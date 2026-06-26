@@ -12,7 +12,11 @@ from altamira_gen.renderers.cobol_renderer import render_cobol
 from altamira_gen.renderers.controlm_renderer import render_controlm
 from altamira_gen.renderers.copybook_renderer import render_copybook
 from altamira_gen.renderers.dclgen_renderer import render_dclgen
-from altamira_gen.renderers.ddl_renderer import render_ddl, render_snapshot
+from altamira_gen.renderers.ddl_renderer import (
+    render_ddl,
+    render_snapshot,
+    render_snapshot_metadata,
+)
 from altamira_gen.renderers.jcl_renderer import render_job, render_proc
 from altamira_gen.renderers.xml_renderer import render_dialogo, render_operativa, render_validacion
 
@@ -121,6 +125,10 @@ class RenderCoordinator:
                 render_snapshot(tbl, snap_out, seed=self._seed)
                 log.debug("Snapshot: %s", snap_out.name)
 
+                meta_out = self._ws / "02-parametria/metadata" / f"{tbl.physical_name}-META.xml"
+                render_snapshot_metadata(tbl, meta_out)
+                log.debug("Snapshot metadata: %s", meta_out.name)
+
     def _render_jobs(self) -> None:
         for job in self._bp.jobs:
             entry = self._registry.get(job.id)
@@ -144,11 +152,10 @@ class RenderCoordinator:
 
     def _render_validaciones(self) -> None:
         for rule in self._bp.rules:
-            if not rule.xml_validation_id:
-                continue
-            entry = self._registry.get(rule.xml_validation_id)
+            val_id = self._registry.val_id_for_rule(rule.id)
+            entry = self._registry.get(val_id)
             out = self._ws / entry.relative_path
-            render_validacion(rule, rule.xml_validation_id, out)
+            render_validacion(rule, val_id, out)
             log.debug("Validacion XML: %s", out.name)
 
     def _render_online_flows(self) -> None:

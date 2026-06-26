@@ -10,7 +10,7 @@ from altamira_gen.expansion.cyclomatic_expander import CyclomaticExpander
 from altamira_gen.expansion.loc_expander import LocExpander
 from altamira_gen.generation.semantic_model import ProgramSemanticModel
 from altamira_gen.metrics.metrics_engine import MetricsEngine
-from altamira_gen.metrics.models import PackageMetrics
+from altamira_gen.metrics.models import MetricStatus, PackageMetrics
 from altamira_gen.registry.artifact_registry import ArtifactRegistry
 from altamira_gen.renderers.cobol_renderer import render_cobol
 
@@ -50,11 +50,16 @@ class ExpansionCoordinator:
 
         Guarda metrics/iteration-N.json tras cada iteración.
         Retorna las métricas de la última iteración ejecutada.
+
+        Criterio de parada: no quedan desviaciones BELOW que expandir.
+        Las desviaciones ABOVE (ciclomática excesiva) no se corrigen aquí;
+        se rastrean en deviations y bloquean coincide + packaging vía el validador.
         """
         metrics_dir = run_dir / "metrics"
         metrics_dir.mkdir(parents=True, exist_ok=True)
 
         last_metrics: PackageMetrics | None = None
+        expanded_last = False
 
         for iteration in range(1, self._max_iterations + 1):
             engine = MetricsEngine(
@@ -72,21 +77,34 @@ class ExpansionCoordinator:
             iter_path.write_text(
                 metrics.model_dump_json(indent=2), encoding="utf-8"
             )
+
+            below_count = sum(
+                1 for d in metrics.deviations if d.status == MetricStatus.BELOW
+            )
+            above_count = sum(
+                1 for d in metrics.deviations if d.status == MetricStatus.ABOVE
+            )
             log.info(
-                "Iteración %d: %d programas, %d desviaciones",
+                "Iteración %d: %d programas, %d BELOW, %d ABOVE",
                 iteration,
                 metrics.total_programs,
-                len(metrics.deviations),
+                below_count,
+                above_count,
             )
 
-            if metrics.all_in_range:
-                log.info("Todas las métricas en rango en iteración %d", iteration)
+            if below_count == 0:
+                log.info(
+                    "Sin desviaciones BELOW en iteración %d — terminando expansión",
+                    iteration,
+                )
+                expanded_last = False
                 break
 
             self._expand_below(metrics)
+            expanded_last = True
 
-        # Si se agotaron las iteraciones sin alcanzar el rango, calcular métricas finales
-        if last_metrics is None or not last_metrics.all_in_range:
+        # Si la última acción fue expand, re-calcular para reflejar el estado final
+        if expanded_last or last_metrics is None:
             engine = MetricsEngine(
                 blueprint=self._bp,
                 registry=self._registry,
@@ -103,10 +121,12 @@ class ExpansionCoordinator:
     # ------------------------------------------------------------------
 
     def _expand_below(self, metrics: PackageMetrics) -> None:
-        """Expande todos los programas con al menos una métrica BELOW."""
-        # Agrupar desviaciones por programa en el orden definido
+        """Expande todos los programas con métricas BELOW (ignora ABOVE)."""
+        below_devs = [d for d in metrics.deviations if d.status == MetricStatus.BELOW]
+
+        # Agrupar desviaciones BELOW por programa en el orden definido
         deviations_by_program: dict[str, list] = {}
-        for dev in metrics.deviations:
+        for dev in below_devs:
             deviations_by_program.setdefault(dev.program_id, []).append(dev)
 
         for program_id, devs in deviations_by_program.items():
@@ -126,7 +146,9 @@ class ExpansionCoordinator:
                         model, program_id, dev.actual, dev.target_min
                     )
                 elif dev.metric == "cyclomatic":
-                    self._cyc_exp.expand(model, dev.actual, dev.target_min)
+                    self._cyc_exp.expand(
+                        model, dev.actual, dev.target_min, dev.target_max
+                    )
                 elif dev.metric == "loc":
                     self._loc_exp.expand(model, dev.actual, dev.target_min)
 

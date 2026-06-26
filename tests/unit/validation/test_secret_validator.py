@@ -13,7 +13,7 @@ def test_clean_workspace_no_secrets(full_workspace):
 
 def test_openai_key_detected(full_workspace):
     ws = full_workspace.workspace
-    cobol = ws / "01-codigo" / "cobol" / "TSTP001.cbl"
+    cobol = ws / "01-codigo" / "cobol" / "ARPTST001.cbl"
     content = cobol.read_text(encoding="utf-8")
     # Insertar patrón de API key de OpenAI (no real)
     fake_key = "sk-" + "A" * 48
@@ -43,7 +43,7 @@ def test_password_pattern_detected(full_workspace):
 
 def test_email_with_real_domain_detected(full_workspace):
     ws = full_workspace.workspace
-    cobol = ws / "01-codigo" / "cobol" / "TSTP001.cbl"
+    cobol = ws / "01-codigo" / "cobol" / "ARPTST001.cbl"
     content = cobol.read_text(encoding="utf-8")
     cobol.write_text(content + "\n      * CONTACT: usuario@gmail.com", encoding="utf-8")
     issues = SecretAndSyntheticDataValidator().validate(full_workspace)
@@ -52,7 +52,7 @@ def test_email_with_real_domain_detected(full_workspace):
 
 def test_example_email_not_detected(full_workspace):
     ws = full_workspace.workspace
-    cobol = ws / "01-codigo" / "cobol" / "TSTP001.cbl"
+    cobol = ws / "01-codigo" / "cobol" / "ARPTST001.cbl"
     content = cobol.read_text(encoding="utf-8")
     cobol.write_text(
         content + "\n      * CONTACT: usuario@example.com", encoding="utf-8"

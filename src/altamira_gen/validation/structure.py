@@ -122,6 +122,15 @@ class StructureValidator:
             if not e.is_external
         }
         registered_paths.add("03-repositorio/mapeo-componentes.xml")
+        # Snapshots CSV y sus metadatos XML no están en el ArtifactRegistry
+        for sys_bp in ctx.blueprint.systems:
+            for tbl in sys_bp.tables:
+                registered_paths.add(
+                    f"02-parametria/snapshots/{tbl.physical_name}.csv"
+                )
+                registered_paths.add(
+                    f"02-parametria/metadata/{tbl.physical_name}-META.xml"
+                )
 
         for file_path in _iter_files(ws):
             rel = file_path.relative_to(ws).as_posix()

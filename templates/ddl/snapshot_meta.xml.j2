@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<snapshot-metadata>
+  <tabla>{{ tbl.physical_name }}</tabla>
+  <schema>{{ tbl.schema_name }}</schema>
+  <descripcion>{{ tbl.description }}</descripcion>
+  <archivo-csv>{{ tbl.physical_name }}.csv</archivo-csv>
+  <columnas>
+{% for col in tbl.columns %}
+    <columna>
+      <nombre>{{ col.name }}</nombre>
+      <tipo>{{ col.db2_type }}</tipo>
+{% if col.length is not none %}
+      <longitud>{{ col.length }}</longitud>
+{% endif %}
+{% if col.scale is not none %}
+      <escala>{{ col.scale }}</escala>
+{% endif %}
+      <nulable>{{ 'true' if col.nullable else 'false' }}</nulable>
+      <clave-primaria>{{ 'true' if col.primary_key else 'false' }}</clave-primaria>
+    </columna>
+{% endfor %}
+  </columnas>
+  <delimitador>,</delimitador>
+  <encoding>UTF-8</encoding>
+  <cantidad-registros>{{ rows }}</cantidad-registros>
+  <datos-sinteticos>true</datos-sinteticos>
+</snapshot-metadata>

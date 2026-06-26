@@ -12,8 +12,6 @@ from altamira_gen.validation.models import (
 
 # IF, EVALUATE (como puntos de trazabilidad)
 _DECISION_STMT = re.compile(r"\b(IF|EVALUATE)\b", re.IGNORECASE)
-# Comentario con ID de regla: * RN-NNN o * REGLA: RN-NNN
-_RULE_COMMENT = re.compile(r"\bRN-\d{3}\b")
 
 
 def _err(
@@ -69,13 +67,13 @@ class BusinessRuleTraceabilityValidator:
                     pass
 
         for rule in bp.rules:
-            # Regla sin programa asignado → warning
+            # Regla sin programa asignado → ERROR
             if not rule.program_id:
                 issues.append(
                     _err(
                         "TRACE-001",
                         f"Regla {rule.id} no tiene program_id asignado",
-                        severity=ValidationSeverity.WARNING,
+                        severity=ValidationSeverity.ERROR,
                         artifact_id=rule.id,
                         suggestion=(
                             "Asignar program_id en el blueprint para "
@@ -92,7 +90,7 @@ class BusinessRuleTraceabilityValidator:
                         "TRACE-002",
                         f"Regla {rule.id}: programa {rule.program_id!r} "
                         "no tiene archivo COBOL legible",
-                        severity=ValidationSeverity.WARNING,
+                        severity=ValidationSeverity.ERROR,
                         artifact_id=rule.id,
                         suggestion="Renderizar el programa COBOL antes de validar",
                     )
@@ -102,7 +100,6 @@ class BusinessRuleTraceabilityValidator:
             content = program_contents[rule.program_id]
 
             # Verificar que el programa tenga al menos un IF/EVALUATE
-            # (evidencia de lógica de negocio)
             if not _DECISION_STMT.search(content):
                 issues.append(
                     _err(
@@ -118,18 +115,33 @@ class BusinessRuleTraceabilityValidator:
                     )
                 )
 
-            # Si la regla tiene xml_validation_id, el XML debe existir
-            if rule.xml_validation_id:
-                if rule.xml_validation_id not in validation_contents:
-                    issues.append(
-                        _err(
-                            "TRACE-003",
-                            f"Regla {rule.id}: xml_validation_id="
-                            f"{rule.xml_validation_id!r} no tiene archivo XML legible",
-                            severity=ValidationSeverity.WARNING,
-                            artifact_id=rule.id,
-                            suggestion="Renderizar el XML de validación para esta regla",
-                        )
+            # Verificar que el XML de validación auto-generado exista → ERROR si falta
+            try:
+                val_id = ctx.registry.val_id_for_rule(rule.id)
+            except Exception:
+                issues.append(
+                    _err(
+                        "TRACE-003",
+                        f"Regla {rule.id}: no tiene validación XML registrada",
+                        severity=ValidationSeverity.ERROR,
+                        artifact_id=rule.id,
+                        suggestion=(
+                            "Registrar la regla en el ArtifactRegistry para "
+                            "que se genere su VAL-AR-{MOD}-{NNN}.xml"
+                        ),
                     )
+                )
+                continue
+
+            if val_id not in validation_contents:
+                issues.append(
+                    _err(
+                        "TRACE-003",
+                        f"Regla {rule.id}: {val_id!r} no tiene archivo XML legible",
+                        severity=ValidationSeverity.ERROR,
+                        artifact_id=rule.id,
+                        suggestion="Renderizar el XML de validación para esta regla",
+                    )
+                )
 
         return issues

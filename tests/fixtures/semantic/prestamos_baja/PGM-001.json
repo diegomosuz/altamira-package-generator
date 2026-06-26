@@ -1,6 +1,6 @@
 {
   "program_id": "PGM-001",
-  "physical_name": "PREP001",
+  "physical_name": "ARPPRE001",
   "program_type": "BATCH",
   "description": "Procesamiento diario de liquidacion y cobro de cuotas de prestamos",
   "author": "ALTAMIRA-GEN",
@@ -13,8 +13,8 @@
     {"level": 5, "name": "WS-SWITCH-FIN", "pic": "X(1)", "value": "'N'"}
   ],
   "linkage_section": [],
-  "copybooks": ["PREC001", "PREC002"],
-  "dclgens": ["DPRET001", "DPRET002"],
+  "copybooks": ["ARCPRE001", "ARCPRE002", "ARCPRE003"],
+  "dclgens": ["ARDPRE001", "ARDPRE002"],
   "paragraphs": [
     {
       "name": "0000-INICIO",
@@ -139,7 +139,7 @@
       "error_handling": false
     }
   ],
-  "target_loc": 2800,
+  "target_loc": 3500,
   "target_cyclomatic": 10,
   "target_coupling": 14,
   "calls_external": ["SORT", "ALTAUDIT"],

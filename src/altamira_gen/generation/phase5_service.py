@@ -41,12 +41,13 @@ class Phase5Service:
         run_dir: Path,
         fixture_dir: Path | None = None,
         seed: int = 0,
+        workspace_dir: Path | None = None,
     ) -> None:
         self._bp = blueprint
         self._run_dir = run_dir
         self._fixture_dir = fixture_dir
         self._seed = seed
-        self._workspace = run_dir / "workspace"
+        self._workspace = workspace_dir if workspace_dir is not None else run_dir / "workspace"
 
     @property
     def workspace(self) -> Path:
