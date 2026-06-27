@@ -205,10 +205,10 @@ hardcodeadas" del CLAUDE.md.
    `structural`). No se afirma compatibilidad con IBM Enterprise COBOL, precompiladores DB2/CICS
    o el entorno Altamira real sin las herramientas y esquemas propietarios.
 
-2. **Smoke tests ALTA/MUY_ALTA reducidos**: Los smoke tests de ALTA y MUY_ALTA usan blueprints a
-   escala completa pero omiten Fase 7 (validación cruzada) y Fase 8 (empaquetado ZIP) para
-   mantener tiempos razonables. BAJA y MEDIA ejecutan la pipeline completa Fases 5-8 con ZIP y
-   SHA-256 verificados.
+2. **Calidad semántica con LLM real**: Los smoke tests usan fixtures determinísticos y
+   `FakeLLMProvider`; no certifican la calidad semántica de una respuesta LLM real no cacheada.
+   La ejecución con OpenAI/PwC Gateway se valida mediante pruebas controladas con mocks HTTP y
+   configuración por variables de entorno.
 
 3. **LLM solo en planificación semántica**: En generación con LLM real, la calidad semántica de
    reglas y descripciones depende del modelo configurado. Los artefactos estructurales son
