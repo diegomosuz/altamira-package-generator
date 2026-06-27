@@ -4,7 +4,7 @@ Generador sintético de paquetes Altamira para core bancario IBM z/OS.
 
 Produce paquetes `.zip` con artefactos COBOL, JCL, DDL, BMS, XML y CSV coherentes para una unidad funcional bancaria, con cuatro niveles de complejidad: `BAJA`, `MEDIA`, `ALTA` y `MUY_ALTA`.
 
-> Estado actual: **Fase 9 — Docker Desktop y smoke tests de los cuatro perfiles completados.**
+> Estado actual: **Fase 10 — Auditoría final completada. Estado: APROBADO.**
 
 ---
 

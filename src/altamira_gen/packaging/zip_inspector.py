@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import tempfile
 import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -67,7 +68,7 @@ def inspect_zip(zip_path: Path) -> ZipInspectResult:
         names = set(zf.namelist())
 
         # Verificar ZIP Slip en todos los nombres
-        sentinel = Path("/tmp/_altamira_inspect")
+        sentinel = Path(tempfile.gettempdir()) / "_altamira_zip_sentinel"
         for name in names:
             try:
                 _safe_arc_name(name, sentinel)
