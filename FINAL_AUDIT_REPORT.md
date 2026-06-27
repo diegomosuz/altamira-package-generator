@@ -195,7 +195,7 @@ hardcodeadas" del CLAUDE.md.
 |---|---|---|
 | `cobol_refs.py:41` | `p = path_obj # type: ignore[assignment]` | Patrón `object → isinstance → Path`; mypy no infiere el narrowing sin la asignación previa |
 | `smoke/runner.py:118` | `def as_dict() -> dict: # type: ignore[return]` | El retorno contiene valores `Any`; `warn_return_any=true` en mypy requiere la supresión |
-| `openai_provider.py:97` | `return response.output_parsed # type: ignore[return-value]` | Limitación de tipado del SDK de OpenAI; el valor es validado por el caller |
+| `openai_provider.py` | `response_format={...}  # type: ignore[arg-type]` | El tipo `dict` literal no coincide con el type alias del SDK; valor validado en runtime |
 
 ---
 
@@ -265,3 +265,38 @@ hardcodeadas" del CLAUDE.md.
 El generador cumple todos los criterios obligatorios de la especificación. La arquitectura es
 monolítica-modular, determinística y extensible. Los datos generados son sintéticos, sin secretos
 ni información personal. El código pasa ruff, mypy y una suite de 820 tests.
+
+---
+
+## 11. Adenda — Validación end-to-end con OpenAI real (2026-06-27)
+
+Tras la auditoría inicial se aplicaron dos correcciones y se validó la generación con proveedor
+LLM real.
+
+### Correcciones aplicadas
+
+| Fix | Descripción |
+|---|---|
+| OpenAI HTTP 400 | `dict[str, str]` en `RuleSemantic.test_cases` reemplazado por modelo `TestCase`; `OpenAIProvider` migrado a `chat.completions.create()` con `normalize_openai_strict_schema()` |
+| Pipeline CLI | Toda la pipeline (Fases 5-8) estaba condicionada a `--semantic-fixtures`; ahora siempre se ejecuta; exit code 1 cuando no se crea ZIP |
+
+### Resultado de validación real
+
+```
+Complejidad : BAJA
+Proveedor   : openai (gpt-4o)
+STRUCTURAL_VALID : true
+PROFILE_VALID    : true
+```
+
+### Estado de tests tras las correcciones
+
+```
+ruff check .  →  All checks passed
+mypy src      →  Success — 0 issues
+pytest        →  840 passed
+smoke-test    →  overall_status: PASS — 4 perfiles PASS
+```
+
+**Criterio 2** (proveedores LLM) actualizado: `OpenAIProvider` validado con llamada real
+de punta a punta. Los demás criterios siguen en **CUMPLE**. Veredicto global: **APROBADO**.

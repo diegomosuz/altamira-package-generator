@@ -73,8 +73,12 @@ Requiere `OPENAI_API_KEY` configurada en `.env`.
 ### Errores comunes
 
 - **`Phase5Error`**: el directorio de semantic-fixtures no existe o un archivo JSON es inválido.
-- **`LLMConfigError`**: la clave API no está configurada.
+- **`LLMConfigError`**: la clave API no está configurada. Verificar con `altamira-gen providers`.
 - **Validación con errores**: el ZIP no se genera. Ver el `validation-report.json` en `runs/<run_id>/`.
+- **Salida que termina en "Blueprint preparado" sin crear ZIP**: indica un error interno o
+  una versión obsoleta. En la versión actual la pipeline (render → métricas → validación →
+  empaquetado) siempre continúa después del blueprint. Si el comando termina con exit 0
+  sin ZIP, revisar que la instalación está actualizada (`pip install -e ".[dev]"`).
 
 ---
 

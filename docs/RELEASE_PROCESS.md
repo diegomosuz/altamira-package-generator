@@ -63,6 +63,29 @@ docker run --rm `
   smoke-test --profiles BAJA,MEDIA,ALTA,MUY_ALTA --seed 42
 ```
 
+### 5b. Validación con proveedor LLM real (opcional)
+
+Si se dispone de una clave de API, verificar que la generación con proveedor real completa
+la pipeline hasta ZIP:
+
+> **Advertencia:** nunca pegue la API key en consola compartida ni en commits.
+
+```powershell
+altamira-gen providers   # verificar COMPLETA antes de continuar
+
+altamira-gen generate `
+  --complexity BAJA `
+  --unit "Prestamos" `
+  --provider openai `
+  --seed 123 `
+  --output ./output
+
+$zip = (Get-ChildItem output\packages -Name | Sort-Object | Select-Object -Last 1)
+altamira-gen validate "output\packages\$zip"
+```
+
+Criterio: `STRUCTURAL_VALID: true` y `PROFILE_VALID: true`.
+
 ### 6. Actualizar CHANGELOG
 
 Agregar una entrada en `CHANGELOG.md` con:

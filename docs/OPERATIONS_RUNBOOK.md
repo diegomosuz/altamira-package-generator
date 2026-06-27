@@ -6,6 +6,11 @@ Procedimientos estándar para operar el generador de paquetes Altamira.
 
 ## Generación normal de un paquete
 
+> El flujo con `--provider openai` fue validado de punta a punta:
+> `STRUCTURAL_VALID: true`, `PROFILE_VALID: true`.
+> El proveedor usa `chat.completions.create()` con schema JSON normalizado.
+> Nunca incluya la API key en consola compartida ni en commits.
+
 ### 1. Preparar el entorno
 
 ```powershell

@@ -52,6 +52,38 @@ altamira-gen generate `
 
 ---
 
+## Generación con OpenAI
+
+> **Advertencia:** nunca pegue su API key en la consola compartida ni en commits.
+
+1. Verificar la configuración del proveedor:
+   ```powershell
+   altamira-gen providers
+   ```
+   Debe mostrar `Configuración: COMPLETA` para OpenAI.
+
+2. Generar el paquete:
+   ```powershell
+   altamira-gen generate `
+     --complexity BAJA `
+     --unit "Prestamos" `
+     --provider openai `
+     --seed 123 `
+     --output ./output
+   ```
+
+3. Validar e inspeccionar:
+   ```powershell
+   $zip = (Get-ChildItem output\packages -Name | Sort-Object | Select-Object -Last 1)
+   altamira-gen validate "output\packages\$zip"
+   altamira-gen inspect "output\packages\$zip"
+   ```
+
+La generación con `--provider openai` fue validada de punta a punta:
+`STRUCTURAL_VALID: true`, `PROFILE_VALID: true`.
+
+---
+
 ## Smoke test
 
 ```powershell

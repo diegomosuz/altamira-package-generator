@@ -30,8 +30,10 @@ class LLMProvider(Protocol):
 
 ## OpenAIProvider
 
-Usa el SDK oficial de OpenAI con salida estructurada nativa cuando el modelo la soporta
-(fallback a extracción JSON desde texto plano con validación Pydantic local).
+Usa el SDK oficial de OpenAI con `chat.completions.create()` y schema JSON normalizado
+explícito mediante `normalize_openai_strict_schema()`. La normalización garantiza que cada
+objeto del schema tenga `additionalProperties: false` y `required` con todas sus propiedades,
+cumpliendo el modo estricto de OpenAI Structured Outputs.
 
 ### Configuración
 
@@ -41,18 +43,32 @@ OPENAI_API_KEY=sk-...
 OPENAI_MODEL=gpt-4o
 ```
 
+Para generaciones largas (ALTA o MUY_ALTA) se recomienda aumentar el timeout:
+
+```dotenv
+LLM_TIMEOUT_SECONDS=300
+LLM_MAX_RETRIES=5
+```
+
 ### Comportamiento
 
+- Usa `chat.completions.create()` con `response_format.type = "json_schema"` y `strict: true`
+- Schema normalizado con `normalize_openai_strict_schema()` antes de cada llamada
 - Timeout configurable: `LLM_TIMEOUT_SECONDS` (por defecto 120s)
 - Reintentos en errores transitorios: `LLM_MAX_RETRIES` (por defecto 3)
 - No registra la clave en logs; usa el SDK que maneja auth internamente
 - Errores tipados: `LLMAuthError`, `LLMHTTPError`, `LLMTimeoutError`, etc.
 
+### Validación real
+
+La generación con `--provider openai` fue validada de punta a punta:
+`STRUCTURAL_VALID: true`, `PROFILE_VALID: true`.
+
 ### Modelos recomendados
 
 | Modelo | Calidad | Costo | Notas |
 |---|---|---|---|
-| `gpt-4o` | Alta | Alto | Salida estructurada nativa |
+| `gpt-4o` | Alta | Alto | Structured Outputs estricto; recomendado |
 | `gpt-4o-mini` | Media | Bajo | Más rápido, menor calidad semántica |
 
 ---

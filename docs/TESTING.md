@@ -36,11 +36,11 @@ Configuración en `pyproject.toml` → `[tool.ruff]`.
 
 ## `mypy src` — Chequeo de tipos
 
-Verifica anotaciones de tipos en los 94 módulos de `src/altamira_gen/`.
+Verifica anotaciones de tipos en los módulos de `src/altamira_gen/`.
 
 ```powershell
 python -m mypy src
-# Salida esperada: Success: no issues found in 94 source files
+# Salida esperada: Success: no issues found in N source files
 ```
 
 Configuración en `pyproject.toml` → `[tool.mypy]`. Incluye `disallow_untyped_defs=true` y
@@ -50,11 +50,11 @@ Configuración en `pyproject.toml` → `[tool.mypy]`. Incluye `disallow_untyped_
 
 ## `pytest` — Suite de pruebas
 
-820 tests unitarios e integración. No realizan llamadas LLM reales.
+840 tests unitarios e integración. No realizan llamadas LLM reales.
 
 ```powershell
 python -m pytest
-# Salida esperada: 820 passed in ~100s
+# Salida esperada: 840 passed in ~100s
 ```
 
 ### Ejecutar subconjuntos
@@ -158,3 +158,40 @@ Ver `fail_reasons` en el reporte JSON. Las causas más comunes son:
 - `coincide=False` por `classification_match=False` → el clasificador no coincide con el perfil
 
 Ver también [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
+
+---
+
+## Validación manual de provider real
+
+Esta prueba es opcional y requiere una clave de API válida. No forma parte de la suite
+estándar de CI.
+
+```powershell
+# 1. Verificar configuración
+altamira-gen providers
+
+# 2. Generar con OpenAI real
+altamira-gen generate `
+  --complexity BAJA `
+  --unit "Prestamos" `
+  --provider openai `
+  --seed 123 `
+  --output ./output
+
+# 3. Validar el ZIP resultante
+$zip = (Get-ChildItem output\packages -Name | Sort-Object | Select-Object -Last 1)
+altamira-gen validate "output\packages\$zip"
+```
+
+Criterio de aprobación:
+
+```
+[altamira-gen] STRUCTURAL_VALID: true
+[altamira-gen] PROFILE_VALID:    true
+```
+
+La generación con `--provider openai` fue validada de punta a punta:
+`STRUCTURAL_VALID: true`, `PROFILE_VALID: true`. El provider usa
+`chat.completions.create()` con schema JSON normalizado mediante
+`normalize_openai_strict_schema()` para garantizar compatibilidad con el modo
+estricto de OpenAI Structured Outputs.

@@ -108,14 +108,80 @@ Get-Content .env | Select-String "OPENAI_API_KEY"
 altamira-gen generate --blueprint-file ... --semantic-fixtures ...
 ```
 
+### `LLMHTTPError: Petición inválida a OpenAI (HTTP 400): Invalid schema for response_format`
+
+**Causa:** El schema JSON enviado a OpenAI no cumple el modo estricto (`strict: true`).
+Esto puede ocurrir con versiones anteriores del paquete que usaban `dict[str, str]`
+directamente en modelos Pydantic.
+
+**Solución:** Actualizar a la versión actual. El `OpenAIProvider` ahora usa
+`normalize_openai_strict_schema()` que garantiza compatibilidad con Structured Outputs.
+
 ### `LLMHTTPError: Rate limit de OpenAI (HTTP 429)`
 
 El modelo está saturado. El sistema reintenta automáticamente hasta `LLM_MAX_RETRIES` veces
 con backoff. Si persiste, aumentar `LLM_TIMEOUT_SECONDS` o reducir la frecuencia de llamadas.
 
+### `LLMTimeoutError` durante la generación
+
+La llamada al LLM superó el timeout configurado.
+
+```powershell
+# Aumentar el timeout en .env
+LLM_TIMEOUT_SECONDS=300
+LLM_MAX_RETRIES=5
+```
+
+Para perfiles ALTA o MUY_ALTA, el planificador puede tardar más de 2 minutos en responder.
+El valor por defecto (120s) es adecuado para BAJA y MEDIA.
+
 ### `LLMConnectionError: Error de conexión con el gateway PwC`
 
 Verificar que `PWC_GENAI_BASE_URL` es accesible desde la red actual y que la clave es válida.
+
+---
+
+## `generate` termina en "Blueprint preparado" sin crear ZIP
+
+**Síntoma:**
+
+```
+[altamira-gen] Blueprint preparado — run_id=<uuid>
+[altamira-gen] Sistemas: 1
+...
+(sin más salida; exit 0)
+```
+
+**Causa:** Versión anterior del paquete con un bug donde toda la pipeline (Fases 5-8)
+estaba condicionada a `--semantic-fixtures`. Con `--provider openai` sin fixtures, el
+comando terminaba tras el blueprint.
+
+**Solución:** Actualizar a la versión actual. La pipeline (render → métricas → validación →
+empaquetado) ahora siempre se ejecuta después del blueprint, independientemente de si se
+pasan `--semantic-fixtures` o no.
+
+---
+
+## `output/packages/` vacío tras una generación
+
+**Síntoma:** El comando `generate` termina con exit code 1 y el directorio `output/packages/`
+está vacío.
+
+**Causa más probable:** La Fase 7 (validación) detectó errores que impidieron el empaquetado.
+
+**Diagnóstico:**
+
+```powershell
+# Ver el último run_id en el log de salida o en ./runs/
+$run = (Get-ChildItem runs\ | Sort-Object LastWriteTime | Select-Object -Last 1).Name
+Get-Content "runs\$run\validation-report.json" | ConvertFrom-Json |
+    Select-Object -ExpandProperty issues |
+    Where-Object { $_.severity -eq "ERROR" }
+```
+
+Cada issue incluye `code`, `message`, `file` y `suggestion`. Corregir los ERRORs y regenerar.
+Si el error persiste tras 3 ciclos de reparación, ver la sección de reparación en
+[OPERATIONS_RUNBOOK.md](OPERATIONS_RUNBOOK.md).
 
 ---
 

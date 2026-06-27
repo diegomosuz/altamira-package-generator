@@ -94,6 +94,11 @@ Versionado: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - Fix: exit code 1 cuando hay errores de validación (no ZIP creado)
 - 7 tests nuevos en `test_cli.py`: pipeline completa, exit codes, `--output`, provider mock
 
+**Validación OpenAI real (end-to-end)**
+- Generación con `--provider openai` completada de punta a punta: STRUCTURAL_VALID=true, PROFILE_VALID=true
+- Pipeline completa ejecutada: planificación LLM → render → métricas → validación → ZIP + SHA-256
+- `OpenAIProvider` usa `chat.completions.create()` con `normalize_openai_strict_schema()` (strict mode)
+
 ### Tests
 
 - 840 tests unitarios e integración (sin llamadas LLM reales)
