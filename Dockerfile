@@ -13,6 +13,7 @@ COPY pyproject.toml README.md ./
 COPY src/ src/
 COPY config/ config/
 COPY templates/ templates/
+COPY tests/fixtures/ fixtures/
 
 # Actualizar pip y hatchling para garantizar compatibilidad con pyproject.toml
 RUN pip install --no-cache-dir --upgrade pip hatchling
@@ -21,7 +22,7 @@ RUN pip install --no-cache-dir --upgrade pip hatchling
 RUN pip install --no-cache-dir .
 
 # Directorios de trabajo en tiempo de ejecución
-RUN mkdir -p /app/output /app/runs /app/.cache/llm /app/examples /app/fixtures
+RUN mkdir -p /app/output /app/runs /app/.cache/llm /app/examples
 
 # Crear usuario no-root y ceder propiedad de los directorios mutables
 RUN groupadd --gid 1001 appuser \

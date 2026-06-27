@@ -19,13 +19,13 @@ _LOC_PACKAGE_BANDS: list[tuple[ComplexityLevel, int, int, int]] = [
 ]
 
 # Bandas de mediana ciclomática del sistema → clasificación por dimensión ciclomática.
-# Valores derivados de 2× el máximo por programa de cada perfil.
-# BAJA: mediana ≤ 26 (≈ 2 × 15 - margen); MEDIA: ≤ 50; ALTA: ≤ 110; MUY_ALTA: ≤ 156.
+# Valores tomados de cyclomatic_system_max en complexity_profiles.yaml.
+# BAJA: mediana ≤ 26; MEDIA: 27–32; ALTA: 33–41; MUY_ALTA: 42–78; >78 → MUY_ALTA.
 _CYCLO_SYSTEM_BANDS: list[tuple[ComplexityLevel, int]] = [
     (ComplexityLevel.BAJA,      26),
-    (ComplexityLevel.MEDIA,     50),
-    (ComplexityLevel.ALTA,     110),
-    (ComplexityLevel.MUY_ALTA, 156),
+    (ComplexityLevel.MEDIA,     32),
+    (ComplexityLevel.ALTA,      41),
+    (ComplexityLevel.MUY_ALTA,  78),
 ]
 
 _LEVEL_ORDER: dict[ComplexityLevel, int] = {

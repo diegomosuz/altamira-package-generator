@@ -13,7 +13,7 @@ from altamira_gen.generation.phase5_service import Phase5Error, Phase5Service
 from altamira_gen.generation.phase6_service import Phase6Service
 from altamira_gen.llm.factory import create_provider, provider_status
 from altamira_gen.packaging.package_builder import PackageBuilder, PackageBuildError
-from altamira_gen.packaging.zip_inspector import inspect_zip
+from altamira_gen.packaging.zip_inspector import inspect_zip, validate_zip_profile
 from altamira_gen.planning.complexity_profiles import ComplexityProfileRepository
 from altamira_gen.planning.functional_planner import FunctionalPlanner
 from altamira_gen.planning.name_allocator import PhysicalNameAllocator
@@ -308,6 +308,11 @@ def validate(
     # Rama ZIP
     if package.suffix.lower() == ".zip":
         result = inspect_zip(package)
+        is_structural_valid = result.is_valid
+
+        typer.echo(
+            f"[altamira-gen] STRUCTURAL_VALID: {'true' if is_structural_valid else 'false'}"
+        )
         typer.echo(
             f"[altamira-gen] manifest.xml: {'OK' if result.manifest_present else 'FALTA'}, "
             f"XML válido: {'sí' if result.manifest_valid_xml else 'no'}"
@@ -320,11 +325,34 @@ def validate(
             typer.echo(f"  {meta_key}: {meta_val}")
         for zip_issue in result.issues:
             typer.echo(f"  ISSUE: {zip_issue}", err=True)
-        if result.is_valid:
-            typer.echo("[altamira-gen] ZIP válido")
-            raise typer.Exit(code=0)
+
+        # PROFILE_VALID — solo se evalúa cuando la estructura es correcta
+        if is_structural_valid:
+            profile_valid, profile_reasons = validate_zip_profile(package)
         else:
-            typer.echo("[altamira-gen] ZIP con problemas", err=True)
+            profile_valid = False
+            profile_reasons = ["STRUCTURAL_VALID=false — validación de perfil omitida"]
+
+        typer.echo(
+            f"[altamira-gen] PROFILE_VALID:    {'true' if profile_valid else 'false'}"
+        )
+        for reason in profile_reasons:
+            if not profile_valid:
+                typer.echo(f"  {reason}", err=True)
+            else:
+                typer.echo(f"  {reason}")
+
+        if is_structural_valid and profile_valid:
+            typer.echo("[altamira-gen] ZIP válido — estructura y perfil correctos")
+            raise typer.Exit(code=0)
+        elif not is_structural_valid:
+            typer.echo("[altamira-gen] ZIP con problemas estructurales", err=True)
+            raise typer.Exit(code=1)
+        else:
+            typer.echo(
+                "[altamira-gen] ZIP estructuralmente válido pero métricas fuera de perfil",
+                err=True,
+            )
             raise typer.Exit(code=1)
 
     # Rama workspace

@@ -1,0 +1,3188 @@
+{
+  "id": "bp-tarjetas-alta-full-001",
+  "run_id": "run-tarjetas-alta-full-001",
+  "complexity": "ALTA",
+  "unit_name": "Tarjetas de Credito",
+  "module_code": "TCR",
+  "systems": [
+    {
+      "id": "SYS-001",
+      "physical_name": "TCRS01",
+      "description": "Sistema de gestion y liquidacion de tarjetas de credito",
+      "programs": [
+        {
+          "id": "PGM-001",
+          "physical_name": "ARPTCR001",
+          "program_type": "BATCH",
+          "description": "Programa 1 de tarjetas de credito",
+          "target_loc": 7000,
+          "target_cyclomatic": 33,
+          "target_coupling": 40,
+          "copybook_ids": [
+            "CPB-001"
+          ],
+          "table_ids": [
+            "TAB-001",
+            "TAB-002"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTAUDIT",
+            "SORT"
+          ],
+          "rule_ids": [
+            "RN-001",
+            "RN-002"
+          ]
+        },
+        {
+          "id": "PGM-002",
+          "physical_name": "ARPTCR002",
+          "program_type": "ONLINE",
+          "description": "Programa 2 de tarjetas de credito",
+          "target_loc": 7000,
+          "target_cyclomatic": 33,
+          "target_coupling": 40,
+          "copybook_ids": [
+            "CPB-002"
+          ],
+          "table_ids": [
+            "TAB-002",
+            "TAB-003"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTSECUR"
+          ],
+          "rule_ids": [
+            "RN-003",
+            "RN-004"
+          ]
+        },
+        {
+          "id": "PGM-003",
+          "physical_name": "ARPTCR003",
+          "program_type": "SUBROUTINE",
+          "description": "Programa 3 de tarjetas de credito",
+          "target_loc": 7000,
+          "target_cyclomatic": 33,
+          "target_coupling": 40,
+          "copybook_ids": [
+            "CPB-003"
+          ],
+          "table_ids": [
+            "TAB-003",
+            "TAB-004"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTCRYPT"
+          ],
+          "rule_ids": [
+            "RN-005",
+            "RN-006"
+          ]
+        },
+        {
+          "id": "PGM-004",
+          "physical_name": "ARPTCR004",
+          "program_type": "BATCH",
+          "description": "Programa 4 de tarjetas de credito",
+          "target_loc": 7000,
+          "target_cyclomatic": 33,
+          "target_coupling": 40,
+          "copybook_ids": [
+            "CPB-004"
+          ],
+          "table_ids": [
+            "TAB-004",
+            "TAB-005"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTAUDIT"
+          ],
+          "rule_ids": [
+            "RN-007",
+            "RN-008"
+          ]
+        },
+        {
+          "id": "PGM-005",
+          "physical_name": "ARPTCR005",
+          "program_type": "ONLINE",
+          "description": "Programa 5 de tarjetas de credito",
+          "target_loc": 7000,
+          "target_cyclomatic": 33,
+          "target_coupling": 40,
+          "copybook_ids": [
+            "CPB-005"
+          ],
+          "table_ids": [
+            "TAB-005",
+            "TAB-006"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "SORT",
+            "ALTSECUR"
+          ],
+          "rule_ids": [
+            "RN-009",
+            "RN-010"
+          ]
+        },
+        {
+          "id": "PGM-006",
+          "physical_name": "ARPTCR006",
+          "program_type": "SUBROUTINE",
+          "description": "Programa 6 de tarjetas de credito",
+          "target_loc": 7000,
+          "target_cyclomatic": 33,
+          "target_coupling": 40,
+          "copybook_ids": [
+            "CPB-006"
+          ],
+          "table_ids": [
+            "TAB-006",
+            "TAB-007"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTFRAUD"
+          ],
+          "rule_ids": [
+            "RN-011",
+            "RN-012"
+          ]
+        },
+        {
+          "id": "PGM-007",
+          "physical_name": "ARPTCR007",
+          "program_type": "BATCH",
+          "description": "Programa 7 de tarjetas de credito",
+          "target_loc": 7000,
+          "target_cyclomatic": 33,
+          "target_coupling": 40,
+          "copybook_ids": [
+            "CPB-007"
+          ],
+          "table_ids": [
+            "TAB-007",
+            "TAB-008"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTAUDIT",
+            "ALTCRYPT"
+          ],
+          "rule_ids": [
+            "RN-013",
+            "RN-014"
+          ]
+        },
+        {
+          "id": "PGM-008",
+          "physical_name": "ARPTCR008",
+          "program_type": "ONLINE",
+          "description": "Programa 8 de tarjetas de credito",
+          "target_loc": 7000,
+          "target_cyclomatic": 33,
+          "target_coupling": 40,
+          "copybook_ids": [
+            "CPB-008"
+          ],
+          "table_ids": [
+            "TAB-008",
+            "TAB-009"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "SORT"
+          ],
+          "rule_ids": [
+            "RN-015",
+            "RN-016"
+          ]
+        }
+      ],
+      "copybooks": [
+        {
+          "id": "CPB-001",
+          "physical_name": "ARCTCR001",
+          "description": "Copybook 1 sistema tarjetas",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-002",
+          "physical_name": "ARCTCR002",
+          "description": "Copybook 2 sistema tarjetas",
+          "copybook_type": "LINKAGE"
+        },
+        {
+          "id": "CPB-003",
+          "physical_name": "ARCTCR003",
+          "description": "Copybook 3 sistema tarjetas",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-004",
+          "physical_name": "ARCTCR004",
+          "description": "Copybook 4 sistema tarjetas",
+          "copybook_type": "LINKAGE"
+        },
+        {
+          "id": "CPB-005",
+          "physical_name": "ARCTCR005",
+          "description": "Copybook 5 sistema tarjetas",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-006",
+          "physical_name": "ARCTCR006",
+          "description": "Copybook 6 sistema tarjetas",
+          "copybook_type": "LINKAGE"
+        },
+        {
+          "id": "CPB-007",
+          "physical_name": "ARCTCR007",
+          "description": "Copybook 7 sistema tarjetas",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-008",
+          "physical_name": "ARCTCR008",
+          "description": "Copybook 8 sistema tarjetas",
+          "copybook_type": "LINKAGE"
+        }
+      ],
+      "tables": [
+        {
+          "id": "TAB-001",
+          "physical_name": "TCRT001",
+          "schema_name": "DBOALT",
+          "description": "Tabla 1 de tarjetas de credito",
+          "columns": [
+            {
+              "name": "ID_REG",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID del registro"
+            },
+            {
+              "name": "NRO_TARJETA",
+              "db2_type": "CHAR",
+              "length": 16,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Numero tarjeta enmascarado"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 15,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe operacion"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_REG"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-002",
+          "physical_name": "TCRT002",
+          "schema_name": "DBOALT",
+          "description": "Tabla 2 de tarjetas de credito",
+          "columns": [
+            {
+              "name": "ID_REG",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID del registro"
+            },
+            {
+              "name": "NRO_TARJETA",
+              "db2_type": "CHAR",
+              "length": 16,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Numero tarjeta enmascarado"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 15,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe operacion"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_REG"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-003",
+          "physical_name": "TCRT003",
+          "schema_name": "DBOALT",
+          "description": "Tabla 3 de tarjetas de credito",
+          "columns": [
+            {
+              "name": "ID_REG",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID del registro"
+            },
+            {
+              "name": "NRO_TARJETA",
+              "db2_type": "CHAR",
+              "length": 16,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Numero tarjeta enmascarado"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 15,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe operacion"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_REG"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-004",
+          "physical_name": "TCRT004",
+          "schema_name": "DBOALT",
+          "description": "Tabla 4 de tarjetas de credito",
+          "columns": [
+            {
+              "name": "ID_REG",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID del registro"
+            },
+            {
+              "name": "NRO_TARJETA",
+              "db2_type": "CHAR",
+              "length": 16,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Numero tarjeta enmascarado"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 15,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe operacion"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_REG"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-005",
+          "physical_name": "TCRT005",
+          "schema_name": "DBOALT",
+          "description": "Tabla 5 de tarjetas de credito",
+          "columns": [
+            {
+              "name": "ID_REG",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID del registro"
+            },
+            {
+              "name": "NRO_TARJETA",
+              "db2_type": "CHAR",
+              "length": 16,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Numero tarjeta enmascarado"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 15,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe operacion"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_REG"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-006",
+          "physical_name": "TCRT006",
+          "schema_name": "DBOALT",
+          "description": "Tabla 6 de tarjetas de credito",
+          "columns": [
+            {
+              "name": "ID_REG",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID del registro"
+            },
+            {
+              "name": "NRO_TARJETA",
+              "db2_type": "CHAR",
+              "length": 16,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Numero tarjeta enmascarado"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 15,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe operacion"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_REG"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-007",
+          "physical_name": "TCRT007",
+          "schema_name": "DBOALT",
+          "description": "Tabla 7 de tarjetas de credito",
+          "columns": [
+            {
+              "name": "ID_REG",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID del registro"
+            },
+            {
+              "name": "NRO_TARJETA",
+              "db2_type": "CHAR",
+              "length": 16,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Numero tarjeta enmascarado"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 15,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe operacion"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_REG"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-008",
+          "physical_name": "TCRT008",
+          "schema_name": "DBOALT",
+          "description": "Tabla 8 de tarjetas de credito",
+          "columns": [
+            {
+              "name": "ID_REG",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID del registro"
+            },
+            {
+              "name": "NRO_TARJETA",
+              "db2_type": "CHAR",
+              "length": 16,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Numero tarjeta enmascarado"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 15,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe operacion"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_REG"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-009",
+          "physical_name": "TCRT009",
+          "schema_name": "DBOALT",
+          "description": "Tabla 9 de tarjetas de credito",
+          "columns": [
+            {
+              "name": "ID_REG",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID del registro"
+            },
+            {
+              "name": "NRO_TARJETA",
+              "db2_type": "CHAR",
+              "length": 16,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Numero tarjeta enmascarado"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 15,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe operacion"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_REG"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-010",
+          "physical_name": "TCRT010",
+          "schema_name": "DBOALT",
+          "description": "Tabla 10 de tarjetas de credito",
+          "columns": [
+            {
+              "name": "ID_REG",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID del registro"
+            },
+            {
+              "name": "NRO_TARJETA",
+              "db2_type": "CHAR",
+              "length": 16,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Numero tarjeta enmascarado"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 15,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe operacion"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_REG"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-011",
+          "physical_name": "TCRT011",
+          "schema_name": "DBOALT",
+          "description": "Tabla 11 de tarjetas de credito",
+          "columns": [
+            {
+              "name": "ID_REG",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID del registro"
+            },
+            {
+              "name": "NRO_TARJETA",
+              "db2_type": "CHAR",
+              "length": 16,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Numero tarjeta enmascarado"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 15,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe operacion"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_REG"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-012",
+          "physical_name": "TCRT012",
+          "schema_name": "DBOALT",
+          "description": "Tabla 12 de tarjetas de credito",
+          "columns": [
+            {
+              "name": "ID_REG",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID del registro"
+            },
+            {
+              "name": "NRO_TARJETA",
+              "db2_type": "CHAR",
+              "length": 16,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Numero tarjeta enmascarado"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 15,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe operacion"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_REG"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-013",
+          "physical_name": "TCRT013",
+          "schema_name": "DBOALT",
+          "description": "Tabla 13 de tarjetas de credito",
+          "columns": [
+            {
+              "name": "ID_REG",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID del registro"
+            },
+            {
+              "name": "NRO_TARJETA",
+              "db2_type": "CHAR",
+              "length": 16,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Numero tarjeta enmascarado"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 15,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe operacion"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_REG"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-014",
+          "physical_name": "TCRT014",
+          "schema_name": "DBOALT",
+          "description": "Tabla 14 de tarjetas de credito",
+          "columns": [
+            {
+              "name": "ID_REG",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID del registro"
+            },
+            {
+              "name": "NRO_TARJETA",
+              "db2_type": "CHAR",
+              "length": 16,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Numero tarjeta enmascarado"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 15,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe operacion"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_REG"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-015",
+          "physical_name": "TCRT015",
+          "schema_name": "DBOALT",
+          "description": "Tabla 15 de tarjetas de credito",
+          "columns": [
+            {
+              "name": "ID_REG",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID del registro"
+            },
+            {
+              "name": "NRO_TARJETA",
+              "db2_type": "CHAR",
+              "length": 16,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Numero tarjeta enmascarado"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 15,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe operacion"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_REG"
+          ],
+          "indexes": []
+        }
+      ]
+    },
+    {
+      "id": "SYS-002",
+      "physical_name": "TCRS02",
+      "description": "Sistema de riesgo fraude y cumplimiento de tarjetas",
+      "programs": [
+        {
+          "id": "PGM-009",
+          "physical_name": "ARPTCR009",
+          "program_type": "BATCH",
+          "description": "Programa 9 de tarjetas de credito",
+          "target_loc": 7000,
+          "target_cyclomatic": 33,
+          "target_coupling": 40,
+          "copybook_ids": [
+            "CPB-009"
+          ],
+          "table_ids": [
+            "TAB-016",
+            "TAB-017"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTAUDIT",
+            "SORT"
+          ],
+          "rule_ids": [
+            "RN-017",
+            "RN-018"
+          ]
+        },
+        {
+          "id": "PGM-010",
+          "physical_name": "ARPTCR010",
+          "program_type": "ONLINE",
+          "description": "Programa 10 de tarjetas de credito",
+          "target_loc": 7000,
+          "target_cyclomatic": 33,
+          "target_coupling": 40,
+          "copybook_ids": [
+            "CPB-010"
+          ],
+          "table_ids": [
+            "TAB-017",
+            "TAB-018"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTSECUR"
+          ],
+          "rule_ids": [
+            "RN-019",
+            "RN-020"
+          ]
+        },
+        {
+          "id": "PGM-011",
+          "physical_name": "ARPTCR011",
+          "program_type": "SUBROUTINE",
+          "description": "Programa 11 de tarjetas de credito",
+          "target_loc": 7000,
+          "target_cyclomatic": 33,
+          "target_coupling": 40,
+          "copybook_ids": [
+            "CPB-011"
+          ],
+          "table_ids": [
+            "TAB-018",
+            "TAB-019"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTCRYPT"
+          ],
+          "rule_ids": [
+            "RN-021"
+          ]
+        },
+        {
+          "id": "PGM-012",
+          "physical_name": "ARPTCR012",
+          "program_type": "BATCH",
+          "description": "Programa 12 de tarjetas de credito",
+          "target_loc": 7000,
+          "target_cyclomatic": 33,
+          "target_coupling": 40,
+          "copybook_ids": [
+            "CPB-012"
+          ],
+          "table_ids": [
+            "TAB-019",
+            "TAB-020"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTAUDIT"
+          ],
+          "rule_ids": []
+        },
+        {
+          "id": "PGM-013",
+          "physical_name": "ARPTCR013",
+          "program_type": "ONLINE",
+          "description": "Programa 13 de tarjetas de credito",
+          "target_loc": 7000,
+          "target_cyclomatic": 33,
+          "target_coupling": 40,
+          "copybook_ids": [
+            "CPB-013"
+          ],
+          "table_ids": [
+            "TAB-020",
+            "TAB-021"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "SORT",
+            "ALTSECUR"
+          ],
+          "rule_ids": []
+        },
+        {
+          "id": "PGM-014",
+          "physical_name": "ARPTCR014",
+          "program_type": "SUBROUTINE",
+          "description": "Programa 14 de tarjetas de credito",
+          "target_loc": 7000,
+          "target_cyclomatic": 33,
+          "target_coupling": 40,
+          "copybook_ids": [
+            "CPB-014"
+          ],
+          "table_ids": [
+            "TAB-021",
+            "TAB-022"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTFRAUD"
+          ],
+          "rule_ids": []
+        },
+        {
+          "id": "PGM-015",
+          "physical_name": "ARPTCR015",
+          "program_type": "BATCH",
+          "description": "Programa 15 de tarjetas de credito",
+          "target_loc": 7000,
+          "target_cyclomatic": 33,
+          "target_coupling": 40,
+          "copybook_ids": [
+            "CPB-015"
+          ],
+          "table_ids": [
+            "TAB-022",
+            "TAB-023"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTAUDIT",
+            "ALTCRYPT"
+          ],
+          "rule_ids": []
+        },
+        {
+          "id": "PGM-016",
+          "physical_name": "ARPTCR016",
+          "program_type": "ONLINE",
+          "description": "Programa 16 de tarjetas de credito",
+          "target_loc": 7000,
+          "target_cyclomatic": 33,
+          "target_coupling": 40,
+          "copybook_ids": [
+            "CPB-016"
+          ],
+          "table_ids": [
+            "TAB-023",
+            "TAB-024"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "SORT"
+          ],
+          "rule_ids": []
+        }
+      ],
+      "copybooks": [
+        {
+          "id": "CPB-009",
+          "physical_name": "ARCTCR009",
+          "description": "Copybook 9 sistema riesgo tarjetas",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-010",
+          "physical_name": "ARCTCR010",
+          "description": "Copybook 10 sistema riesgo tarjetas",
+          "copybook_type": "LINKAGE"
+        },
+        {
+          "id": "CPB-011",
+          "physical_name": "ARCTCR011",
+          "description": "Copybook 11 sistema riesgo tarjetas",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-012",
+          "physical_name": "ARCTCR012",
+          "description": "Copybook 12 sistema riesgo tarjetas",
+          "copybook_type": "LINKAGE"
+        },
+        {
+          "id": "CPB-013",
+          "physical_name": "ARCTCR013",
+          "description": "Copybook 13 sistema riesgo tarjetas",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-014",
+          "physical_name": "ARCTCR014",
+          "description": "Copybook 14 sistema riesgo tarjetas",
+          "copybook_type": "LINKAGE"
+        },
+        {
+          "id": "CPB-015",
+          "physical_name": "ARCTCR015",
+          "description": "Copybook 15 sistema riesgo tarjetas",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-016",
+          "physical_name": "ARCTCR016",
+          "description": "Copybook 16 sistema riesgo tarjetas",
+          "copybook_type": "LINKAGE"
+        }
+      ],
+      "tables": [
+        {
+          "id": "TAB-016",
+          "physical_name": "TCRT016",
+          "schema_name": "DBOALT",
+          "description": "Tabla 16 de tarjetas de credito",
+          "columns": [
+            {
+              "name": "ID_REG",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID del registro"
+            },
+            {
+              "name": "NRO_TARJETA",
+              "db2_type": "CHAR",
+              "length": 16,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Numero tarjeta enmascarado"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 15,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe operacion"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_REG"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-017",
+          "physical_name": "TCRT017",
+          "schema_name": "DBOALT",
+          "description": "Tabla 17 de tarjetas de credito",
+          "columns": [
+            {
+              "name": "ID_REG",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID del registro"
+            },
+            {
+              "name": "NRO_TARJETA",
+              "db2_type": "CHAR",
+              "length": 16,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Numero tarjeta enmascarado"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 15,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe operacion"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_REG"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-018",
+          "physical_name": "TCRT018",
+          "schema_name": "DBOALT",
+          "description": "Tabla 18 de tarjetas de credito",
+          "columns": [
+            {
+              "name": "ID_REG",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID del registro"
+            },
+            {
+              "name": "NRO_TARJETA",
+              "db2_type": "CHAR",
+              "length": 16,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Numero tarjeta enmascarado"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 15,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe operacion"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_REG"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-019",
+          "physical_name": "TCRT019",
+          "schema_name": "DBOALT",
+          "description": "Tabla 19 de tarjetas de credito",
+          "columns": [
+            {
+              "name": "ID_REG",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID del registro"
+            },
+            {
+              "name": "NRO_TARJETA",
+              "db2_type": "CHAR",
+              "length": 16,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Numero tarjeta enmascarado"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 15,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe operacion"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_REG"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-020",
+          "physical_name": "TCRT020",
+          "schema_name": "DBOALT",
+          "description": "Tabla 20 de tarjetas de credito",
+          "columns": [
+            {
+              "name": "ID_REG",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID del registro"
+            },
+            {
+              "name": "NRO_TARJETA",
+              "db2_type": "CHAR",
+              "length": 16,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Numero tarjeta enmascarado"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 15,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe operacion"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_REG"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-021",
+          "physical_name": "TCRT021",
+          "schema_name": "DBOALT",
+          "description": "Tabla 21 de tarjetas de credito",
+          "columns": [
+            {
+              "name": "ID_REG",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID del registro"
+            },
+            {
+              "name": "NRO_TARJETA",
+              "db2_type": "CHAR",
+              "length": 16,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Numero tarjeta enmascarado"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 15,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe operacion"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_REG"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-022",
+          "physical_name": "TCRT022",
+          "schema_name": "DBOALT",
+          "description": "Tabla 22 de tarjetas de credito",
+          "columns": [
+            {
+              "name": "ID_REG",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID del registro"
+            },
+            {
+              "name": "NRO_TARJETA",
+              "db2_type": "CHAR",
+              "length": 16,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Numero tarjeta enmascarado"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 15,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe operacion"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_REG"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-023",
+          "physical_name": "TCRT023",
+          "schema_name": "DBOALT",
+          "description": "Tabla 23 de tarjetas de credito",
+          "columns": [
+            {
+              "name": "ID_REG",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID del registro"
+            },
+            {
+              "name": "NRO_TARJETA",
+              "db2_type": "CHAR",
+              "length": 16,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Numero tarjeta enmascarado"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 15,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe operacion"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_REG"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-024",
+          "physical_name": "TCRT024",
+          "schema_name": "DBOALT",
+          "description": "Tabla 24 de tarjetas de credito",
+          "columns": [
+            {
+              "name": "ID_REG",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID del registro"
+            },
+            {
+              "name": "NRO_TARJETA",
+              "db2_type": "CHAR",
+              "length": 16,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Numero tarjeta enmascarado"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 15,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe operacion"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_REG"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-025",
+          "physical_name": "TCRT025",
+          "schema_name": "DBOALT",
+          "description": "Tabla 25 de tarjetas de credito",
+          "columns": [
+            {
+              "name": "ID_REG",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID del registro"
+            },
+            {
+              "name": "NRO_TARJETA",
+              "db2_type": "CHAR",
+              "length": 16,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Numero tarjeta enmascarado"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 15,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe operacion"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_REG"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-026",
+          "physical_name": "TCRT026",
+          "schema_name": "DBOALT",
+          "description": "Tabla 26 de tarjetas de credito",
+          "columns": [
+            {
+              "name": "ID_REG",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID del registro"
+            },
+            {
+              "name": "NRO_TARJETA",
+              "db2_type": "CHAR",
+              "length": 16,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Numero tarjeta enmascarado"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 15,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe operacion"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_REG"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-027",
+          "physical_name": "TCRT027",
+          "schema_name": "DBOALT",
+          "description": "Tabla 27 de tarjetas de credito",
+          "columns": [
+            {
+              "name": "ID_REG",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID del registro"
+            },
+            {
+              "name": "NRO_TARJETA",
+              "db2_type": "CHAR",
+              "length": 16,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Numero tarjeta enmascarado"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 15,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe operacion"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_REG"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-028",
+          "physical_name": "TCRT028",
+          "schema_name": "DBOALT",
+          "description": "Tabla 28 de tarjetas de credito",
+          "columns": [
+            {
+              "name": "ID_REG",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID del registro"
+            },
+            {
+              "name": "NRO_TARJETA",
+              "db2_type": "CHAR",
+              "length": 16,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Numero tarjeta enmascarado"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 15,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe operacion"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_REG"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-029",
+          "physical_name": "TCRT029",
+          "schema_name": "DBOALT",
+          "description": "Tabla 29 de tarjetas de credito",
+          "columns": [
+            {
+              "name": "ID_REG",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID del registro"
+            },
+            {
+              "name": "NRO_TARJETA",
+              "db2_type": "CHAR",
+              "length": 16,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Numero tarjeta enmascarado"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 15,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe operacion"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_REG"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-030",
+          "physical_name": "TCRT030",
+          "schema_name": "DBOALT",
+          "description": "Tabla 30 de tarjetas de credito",
+          "columns": [
+            {
+              "name": "ID_REG",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID del registro"
+            },
+            {
+              "name": "NRO_TARJETA",
+              "db2_type": "CHAR",
+              "length": 16,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Numero tarjeta enmascarado"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 15,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe operacion"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_REG"
+          ],
+          "indexes": []
+        }
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "id": "JOB-001",
+      "physical_name": "ARJTCR001",
+      "description": "Job 1 tarjetas",
+      "step_program_ids": [
+        "PGM-001"
+      ]
+    },
+    {
+      "id": "JOB-002",
+      "physical_name": "ARJTCR002",
+      "description": "Job 2 tarjetas",
+      "step_program_ids": [
+        "PGM-002"
+      ]
+    },
+    {
+      "id": "JOB-003",
+      "physical_name": "ARJTCR003",
+      "description": "Job 3 tarjetas",
+      "step_program_ids": [
+        "PGM-003"
+      ]
+    },
+    {
+      "id": "JOB-004",
+      "physical_name": "ARJTCR004",
+      "description": "Job 4 tarjetas",
+      "step_program_ids": [
+        "PGM-004"
+      ]
+    },
+    {
+      "id": "JOB-005",
+      "physical_name": "ARJTCR005",
+      "description": "Job 5 tarjetas",
+      "step_program_ids": [
+        "PGM-005"
+      ]
+    }
+  ],
+  "procs": [
+    {
+      "id": "PRC-001",
+      "physical_name": "ARRTCR001",
+      "description": "Proc 1 tarjetas",
+      "parameters": [
+        "TARJETA",
+        "FECHA"
+      ]
+    },
+    {
+      "id": "PRC-002",
+      "physical_name": "ARRTCR002",
+      "description": "Proc 2 tarjetas",
+      "parameters": [
+        "TARJETA",
+        "FECHA"
+      ]
+    },
+    {
+      "id": "PRC-003",
+      "physical_name": "ARRTCR003",
+      "description": "Proc 3 tarjetas",
+      "parameters": [
+        "TARJETA",
+        "FECHA"
+      ]
+    }
+  ],
+  "bms_maps": [
+    {
+      "id": "BMS-001",
+      "physical_name": "ARMTCR001",
+      "map_name": "ARMTCR001",
+      "description": "BMS 1 tarjetas",
+      "transaction_id": "TC01"
+    },
+    {
+      "id": "BMS-002",
+      "physical_name": "ARMTCR002",
+      "map_name": "ARMTCR002",
+      "description": "BMS 2 tarjetas",
+      "transaction_id": "TC02"
+    },
+    {
+      "id": "BMS-003",
+      "physical_name": "ARMTCR003",
+      "map_name": "ARMTCR003",
+      "description": "BMS 3 tarjetas",
+      "transaction_id": "TC03"
+    },
+    {
+      "id": "BMS-004",
+      "physical_name": "ARMTCR004",
+      "map_name": "ARMTCR004",
+      "description": "BMS 4 tarjetas",
+      "transaction_id": "TC04"
+    },
+    {
+      "id": "BMS-005",
+      "physical_name": "ARMTCR005",
+      "map_name": "ARMTCR005",
+      "description": "BMS 5 tarjetas",
+      "transaction_id": "TC05"
+    }
+  ],
+  "batch_flows": [
+    {
+      "id": "BFL-001",
+      "name": "Batch 1 tarjetas",
+      "description": "Procesamiento batch 1",
+      "job_id": "JOB-001",
+      "step_program_ids": [
+        "PGM-001"
+      ],
+      "frequency": "DAILY"
+    },
+    {
+      "id": "BFL-002",
+      "name": "Batch 2 tarjetas",
+      "description": "Procesamiento batch 2",
+      "job_id": "JOB-002",
+      "step_program_ids": [
+        "PGM-002"
+      ],
+      "frequency": "DAILY"
+    },
+    {
+      "id": "BFL-003",
+      "name": "Batch 3 tarjetas",
+      "description": "Procesamiento batch 3",
+      "job_id": "JOB-003",
+      "step_program_ids": [
+        "PGM-003"
+      ],
+      "frequency": "DAILY"
+    },
+    {
+      "id": "BFL-004",
+      "name": "Batch 4 tarjetas",
+      "description": "Procesamiento batch 4",
+      "job_id": "JOB-004",
+      "step_program_ids": [
+        "PGM-004"
+      ],
+      "frequency": "DAILY"
+    },
+    {
+      "id": "BFL-005",
+      "name": "Batch 5 tarjetas",
+      "description": "Procesamiento batch 5",
+      "job_id": "JOB-005",
+      "step_program_ids": [
+        "PGM-005"
+      ],
+      "frequency": "DAILY"
+    }
+  ],
+  "online_flows": [
+    {
+      "id": "OFL-001",
+      "name": "Online 1 tarjetas",
+      "description": "Transaccion online 1",
+      "transaction_id": "TC01",
+      "bms_map_id": "BMS-001",
+      "dialog_program_id": "PGM-002"
+    },
+    {
+      "id": "OFL-002",
+      "name": "Online 2 tarjetas",
+      "description": "Transaccion online 2",
+      "transaction_id": "TC02",
+      "bms_map_id": "BMS-002",
+      "dialog_program_id": "PGM-003"
+    },
+    {
+      "id": "OFL-003",
+      "name": "Online 3 tarjetas",
+      "description": "Transaccion online 3",
+      "transaction_id": "TC03",
+      "bms_map_id": "BMS-003",
+      "dialog_program_id": "PGM-004"
+    },
+    {
+      "id": "OFL-004",
+      "name": "Online 4 tarjetas",
+      "description": "Transaccion online 4",
+      "transaction_id": "TC04",
+      "bms_map_id": "BMS-004",
+      "dialog_program_id": "PGM-005"
+    },
+    {
+      "id": "OFL-005",
+      "name": "Online 5 tarjetas",
+      "description": "Transaccion online 5",
+      "transaction_id": "TC05",
+      "bms_map_id": "BMS-005",
+      "dialog_program_id": "PGM-006"
+    }
+  ],
+  "rules": [
+    {
+      "id": "RN-001",
+      "name": "Validacion limite disponible",
+      "description": "Validacion limite disponible",
+      "condition": {
+        "expression": "COND-TCR-001 > UMBRAL",
+        "input_fields": [
+          "NRO-TARJETA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Aplicar accion para Validacion limite disponible",
+        "output_fields": [],
+        "error_code": "TCR-001",
+        "error_message": "Error TCR-001"
+      },
+      "priority": 1,
+      "input_data": [
+        "NRO-TARJETA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-001",
+      "paragraph": "PARA-RN001",
+      "xml_validation_id": "VAL-AR-TCR-001",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-002",
+      "name": "Bloqueo tarjeta cancelada",
+      "description": "Bloqueo tarjeta cancelada",
+      "condition": {
+        "expression": "COND-TCR-002 > UMBRAL",
+        "input_fields": [
+          "NRO-TARJETA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Aplicar accion para Bloqueo tarjeta cancelada",
+        "output_fields": [],
+        "error_code": "TCR-002",
+        "error_message": "Error TCR-002"
+      },
+      "priority": 2,
+      "input_data": [
+        "NRO-TARJETA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-002",
+      "paragraph": "PARA-RN002",
+      "xml_validation_id": "VAL-AR-TCR-002",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-003",
+      "name": "Calculo interes financiamiento",
+      "description": "Calculo interes financiamiento",
+      "condition": {
+        "expression": "COND-TCR-003 > UMBRAL",
+        "input_fields": [
+          "NRO-TARJETA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Aplicar accion para Calculo interes financiamiento",
+        "output_fields": [],
+        "error_code": null,
+        "error_message": null
+      },
+      "priority": 3,
+      "input_data": [
+        "NRO-TARJETA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-003",
+      "paragraph": "PARA-RN003",
+      "xml_validation_id": "VAL-AR-TCR-003",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-004",
+      "name": "Verificacion tarjeta activa",
+      "description": "Verificacion tarjeta activa",
+      "condition": {
+        "expression": "COND-TCR-004 > UMBRAL",
+        "input_fields": [
+          "NRO-TARJETA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Aplicar accion para Verificacion tarjeta activa",
+        "output_fields": [],
+        "error_code": "TCR-004",
+        "error_message": "Error TCR-004"
+      },
+      "priority": 4,
+      "input_data": [
+        "NRO-TARJETA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-004",
+      "paragraph": "PARA-RN004",
+      "xml_validation_id": "VAL-AR-TCR-004",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-005",
+      "name": "Tope autorizaciones diarias",
+      "description": "Tope autorizaciones diarias",
+      "condition": {
+        "expression": "COND-TCR-005 > UMBRAL",
+        "input_fields": [
+          "NRO-TARJETA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Aplicar accion para Tope autorizaciones diarias",
+        "output_fields": [],
+        "error_code": "TCR-005",
+        "error_message": "Error TCR-005"
+      },
+      "priority": 5,
+      "input_data": [
+        "NRO-TARJETA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-005",
+      "paragraph": "PARA-RN005",
+      "xml_validation_id": "VAL-AR-TCR-005",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-006",
+      "name": "Verificacion cuota minima",
+      "description": "Verificacion cuota minima",
+      "condition": {
+        "expression": "COND-TCR-006 > UMBRAL",
+        "input_fields": [
+          "NRO-TARJETA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Aplicar accion para Verificacion cuota minima",
+        "output_fields": [],
+        "error_code": null,
+        "error_message": null
+      },
+      "priority": 6,
+      "input_data": [
+        "NRO-TARJETA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-006",
+      "paragraph": "PARA-RN006",
+      "xml_validation_id": "VAL-AR-TCR-006",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-007",
+      "name": "Calculo disponible consumos",
+      "description": "Calculo disponible consumos",
+      "condition": {
+        "expression": "COND-TCR-007 > UMBRAL",
+        "input_fields": [
+          "NRO-TARJETA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Aplicar accion para Calculo disponible consumos",
+        "output_fields": [],
+        "error_code": "TCR-007",
+        "error_message": "Error TCR-007"
+      },
+      "priority": 7,
+      "input_data": [
+        "NRO-TARJETA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-007",
+      "paragraph": "PARA-RN007",
+      "xml_validation_id": "VAL-AR-TCR-007",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-008",
+      "name": "Control exterior perfil",
+      "description": "Control exterior perfil",
+      "condition": {
+        "expression": "COND-TCR-008 > UMBRAL",
+        "input_fields": [
+          "NRO-TARJETA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Aplicar accion para Control exterior perfil",
+        "output_fields": [],
+        "error_code": "TCR-008",
+        "error_message": "Error TCR-008"
+      },
+      "priority": 8,
+      "input_data": [
+        "NRO-TARJETA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-008",
+      "paragraph": "PARA-RN008",
+      "xml_validation_id": "VAL-AR-TCR-008",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-009",
+      "name": "Deteccion fraude frecuencia",
+      "description": "Deteccion fraude frecuencia",
+      "condition": {
+        "expression": "COND-TCR-009 > UMBRAL",
+        "input_fields": [
+          "NRO-TARJETA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Aplicar accion para Deteccion fraude frecuencia",
+        "output_fields": [],
+        "error_code": null,
+        "error_message": null
+      },
+      "priority": 9,
+      "input_data": [
+        "NRO-TARJETA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-009",
+      "paragraph": "PARA-RN009",
+      "xml_validation_id": "VAL-AR-TCR-009",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-010",
+      "name": "Alerta monto inusual",
+      "description": "Alerta monto inusual",
+      "condition": {
+        "expression": "COND-TCR-010 > UMBRAL",
+        "input_fields": [
+          "NRO-TARJETA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Aplicar accion para Alerta monto inusual",
+        "output_fields": [],
+        "error_code": "TCR-010",
+        "error_message": "Error TCR-010"
+      },
+      "priority": 10,
+      "input_data": [
+        "NRO-TARJETA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-010",
+      "paragraph": "PARA-RN010",
+      "xml_validation_id": "VAL-AR-TCR-010",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-011",
+      "name": "Exclusion alertas revisadas",
+      "description": "Exclusion alertas revisadas",
+      "condition": {
+        "expression": "COND-TCR-011 > UMBRAL",
+        "input_fields": [
+          "NRO-TARJETA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Aplicar accion para Exclusion alertas revisadas",
+        "output_fields": [],
+        "error_code": "TCR-011",
+        "error_message": "Error TCR-011"
+      },
+      "priority": 11,
+      "input_data": [
+        "NRO-TARJETA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-011",
+      "paragraph": "PARA-RN011",
+      "xml_validation_id": "VAL-AR-TCR-011",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-012",
+      "name": "Umbral AML efectivo",
+      "description": "Umbral AML efectivo",
+      "condition": {
+        "expression": "COND-TCR-012 > UMBRAL",
+        "input_fields": [
+          "NRO-TARJETA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Aplicar accion para Umbral AML efectivo",
+        "output_fields": [],
+        "error_code": null,
+        "error_message": null
+      },
+      "priority": 12,
+      "input_data": [
+        "NRO-TARJETA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-012",
+      "paragraph": "PARA-RN012",
+      "xml_validation_id": "VAL-AR-TCR-012",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-013",
+      "name": "Acumulacion operaciones AML",
+      "description": "Acumulacion operaciones AML",
+      "condition": {
+        "expression": "COND-TCR-013 > UMBRAL",
+        "input_fields": [
+          "NRO-TARJETA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Aplicar accion para Acumulacion operaciones AML",
+        "output_fields": [],
+        "error_code": "TCR-013",
+        "error_message": "Error TCR-013"
+      },
+      "priority": 13,
+      "input_data": [
+        "NRO-TARJETA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-013",
+      "paragraph": "PARA-RN013",
+      "xml_validation_id": "VAL-AR-TCR-013",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-014",
+      "name": "Bloqueo preventivo nivel3",
+      "description": "Bloqueo preventivo nivel3",
+      "condition": {
+        "expression": "COND-TCR-014 > UMBRAL",
+        "input_fields": [
+          "NRO-TARJETA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Aplicar accion para Bloqueo preventivo nivel3",
+        "output_fields": [],
+        "error_code": "TCR-014",
+        "error_message": "Error TCR-014"
+      },
+      "priority": 14,
+      "input_data": [
+        "NRO-TARJETA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-014",
+      "paragraph": "PARA-RN014",
+      "xml_validation_id": "VAL-AR-TCR-014",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-015",
+      "name": "Notificacion bloqueo titular",
+      "description": "Notificacion bloqueo titular",
+      "condition": {
+        "expression": "COND-TCR-015 > UMBRAL",
+        "input_fields": [
+          "NRO-TARJETA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Aplicar accion para Notificacion bloqueo titular",
+        "output_fields": [],
+        "error_code": null,
+        "error_message": null
+      },
+      "priority": 15,
+      "input_data": [
+        "NRO-TARJETA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-015",
+      "paragraph": "PARA-RN015",
+      "xml_validation_id": "VAL-AR-TCR-015",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-016",
+      "name": "Evaluacion riesgo AML",
+      "description": "Evaluacion riesgo AML",
+      "condition": {
+        "expression": "COND-TCR-016 > UMBRAL",
+        "input_fields": [
+          "NRO-TARJETA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Aplicar accion para Evaluacion riesgo AML",
+        "output_fields": [],
+        "error_code": "TCR-016",
+        "error_message": "Error TCR-016"
+      },
+      "priority": 16,
+      "input_data": [
+        "NRO-TARJETA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-016",
+      "paragraph": "PARA-RN016",
+      "xml_validation_id": "VAL-AR-TCR-016",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-017",
+      "name": "Control vencimiento tarjeta",
+      "description": "Control vencimiento tarjeta",
+      "condition": {
+        "expression": "COND-TCR-017 > UMBRAL",
+        "input_fields": [
+          "NRO-TARJETA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Aplicar accion para Control vencimiento tarjeta",
+        "output_fields": [],
+        "error_code": "TCR-017",
+        "error_message": "Error TCR-017"
+      },
+      "priority": 17,
+      "input_data": [
+        "NRO-TARJETA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-016",
+      "paragraph": "PARA-RN017",
+      "xml_validation_id": "VAL-AR-TCR-017",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-018",
+      "name": "Validacion CVV online",
+      "description": "Validacion CVV online",
+      "condition": {
+        "expression": "COND-TCR-018 > UMBRAL",
+        "input_fields": [
+          "NRO-TARJETA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Aplicar accion para Validacion CVV online",
+        "output_fields": [],
+        "error_code": null,
+        "error_message": null
+      },
+      "priority": 18,
+      "input_data": [
+        "NRO-TARJETA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-016",
+      "paragraph": "PARA-RN018",
+      "xml_validation_id": "VAL-AR-TCR-018",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-019",
+      "name": "Limite canal CNP",
+      "description": "Limite canal CNP",
+      "condition": {
+        "expression": "COND-TCR-019 > UMBRAL",
+        "input_fields": [
+          "NRO-TARJETA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Aplicar accion para Limite canal CNP",
+        "output_fields": [],
+        "error_code": "TCR-019",
+        "error_message": "Error TCR-019"
+      },
+      "priority": 19,
+      "input_data": [
+        "NRO-TARJETA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-016",
+      "paragraph": "PARA-RN019",
+      "xml_validation_id": "VAL-AR-TCR-019",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-020",
+      "name": "Control cuotas maximas",
+      "description": "Control cuotas maximas",
+      "condition": {
+        "expression": "COND-TCR-020 > UMBRAL",
+        "input_fields": [
+          "NRO-TARJETA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Aplicar accion para Control cuotas maximas",
+        "output_fields": [],
+        "error_code": "TCR-020",
+        "error_message": "Error TCR-020"
+      },
+      "priority": 20,
+      "input_data": [
+        "NRO-TARJETA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-016",
+      "paragraph": "PARA-RN020",
+      "xml_validation_id": "VAL-AR-TCR-020",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-021",
+      "name": "Devolucion reversa automatica",
+      "description": "Devolucion reversa automatica",
+      "condition": {
+        "expression": "COND-TCR-021 > UMBRAL",
+        "input_fields": [
+          "NRO-TARJETA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Aplicar accion para Devolucion reversa automatica",
+        "output_fields": [],
+        "error_code": null,
+        "error_message": null
+      },
+      "priority": 21,
+      "input_data": [
+        "NRO-TARJETA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-016",
+      "paragraph": "PARA-RN021",
+      "xml_validation_id": "VAL-AR-TCR-021",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    }
+  ],
+  "external_dependencies": [
+    {
+      "name": "ALTAUDIT",
+      "dep_type": "PROGRAM",
+      "description": "Auditoria Altamira"
+    },
+    {
+      "name": "ALTSECUR",
+      "dep_type": "PROGRAM",
+      "description": "Seguridad Altamira"
+    },
+    {
+      "name": "ALTCRYPT",
+      "dep_type": "PROGRAM",
+      "description": "Encriptacion Altamira"
+    },
+    {
+      "name": "SORT",
+      "dep_type": "PROGRAM",
+      "description": "IBM DFSORT"
+    },
+    {
+      "name": "ALTFRAUD",
+      "dep_type": "PROGRAM",
+      "description": "Fraude Altamira"
+    }
+  ],
+  "counts": {
+    "num_systems": 2,
+    "programs_per_system": [
+      8,
+      8
+    ],
+    "copybooks_per_system": [
+      8,
+      8
+    ],
+    "num_tables": 30,
+    "num_jobs": 5,
+    "num_procs": 3,
+    "num_bms_maps": 5,
+    "num_online_flows": 5,
+    "num_batch_flows": 5,
+    "num_rules": 21
+  },
+  "metric_targets": {
+    "loc_by_program": [
+      7000,
+      7000,
+      7000,
+      7000,
+      7000,
+      7000,
+      7000,
+      7000,
+      7000,
+      7000,
+      7000,
+      7000,
+      7000,
+      7000,
+      7000,
+      7000
+    ],
+    "cyclomatic_by_program": [
+      33,
+      33,
+      33,
+      33,
+      33,
+      33,
+      33,
+      33,
+      33,
+      33,
+      33,
+      33,
+      33,
+      33,
+      33,
+      33
+    ],
+    "coupling_by_program": [
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40
+    ]
+  },
+  "catalog_hashes": {},
+  "blueprint_hash": "",
+  "created_at": "2026-06-26T00:00:00+00:00"
+}

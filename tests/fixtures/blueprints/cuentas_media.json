@@ -128,6 +128,24 @@
           "physical_name": "ARCCTA003",
           "description": "Área de comunicación con módulo de intereses",
           "copybook_type": "LINKAGE"
+        },
+        {
+          "id": "CPB-006",
+          "physical_name": "ARCCTA006",
+          "description": "Layout de cabecera de cuenta para el sistema de cierre",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-007",
+          "physical_name": "ARCCTA007",
+          "description": "Área de comunicación con el módulo de depósitos",
+          "copybook_type": "LINKAGE"
+        },
+        {
+          "id": "CPB-008",
+          "physical_name": "ARCCTA008",
+          "description": "Layout de registro de auditoría de cuentas",
+          "copybook_type": "WORKING_STORAGE"
         }
       ],
       "tables": [
@@ -580,6 +598,30 @@
           "id": "CPB-005",
           "physical_name": "ARCCTA005",
           "description": "Layout de registro de alerta de fraude",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-009",
+          "physical_name": "ARCCTA009",
+          "description": "Layout de operación reportable AML",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-010",
+          "physical_name": "ARCCTA010",
+          "description": "Área de comunicación con módulo de bloqueos",
+          "copybook_type": "LINKAGE"
+        },
+        {
+          "id": "CPB-011",
+          "physical_name": "ARCCTA011",
+          "description": "Layout de perfil de riesgo de cliente para AML",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-012",
+          "physical_name": "ARCCTA012",
+          "description": "Área de trabajo de evaluación de riesgo operacional",
           "copybook_type": "WORKING_STORAGE"
         }
       ],
@@ -1554,8 +1596,8 @@
       4
     ],
     "copybooks_per_system": [
-      3,
-      2
+      6,
+      6
     ],
     "num_tables": 8,
     "num_jobs": 3,

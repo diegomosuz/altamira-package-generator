@@ -17,7 +17,19 @@ def _make_valid_zip(path: Path) -> Path:
         zf.writestr(
             "manifest.xml",
             '<?xml version="1.0"?>'
-            "<paquete><metadata><run_id>r1</run_id></metadata></paquete>",
+            "<paquete>"
+            "<metadata>"
+            "<run_id>r1</run_id>"
+            "<complejidad>BAJA</complejidad>"
+            "</metadata>"
+            "<metricas>"
+            "<total_loc>10000</total_loc>"
+            "<ciclomatica_mediana>8.00</ciclomatica_mediana>"
+            "<acoplamiento_total>15</acoplamiento_total>"
+            "<total_programas>3</total_programas>"
+            "<clasificacion>BAJA</clasificacion>"
+            "</metricas>"
+            "</paquete>",
         )
     return path
 

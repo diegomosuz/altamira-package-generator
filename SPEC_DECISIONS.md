@@ -59,22 +59,75 @@ Sólo se permiten referencias incluidas en un catálogo local versionado y revis
 ## 7. Métricas
 Las métricas válidas son las calculadas sobre los artefactos finales. Los objetivos del blueprint son sólo metas de generación.
 
-## 8. Incompatibilidad de acoplamiento en smoke tests a escala reducida
+## 8. Smoke tests ALTA y MUY_ALTA — pipeline completa (actualizado 2026-06-26)
 
-El modelo de acoplamiento definido en §14 de CLAUDE.md cuenta destinos únicos (CALLs, tablas DB2, colas MQ, datasets). Este modelo es correcto y reproducible.
+A partir de la corrección de Fase 9, los perfiles ALTA y MUY_ALTA ejecutan la **pipeline
+completa (Fases 5-8)** usando blueprints a escala real:
 
-Sin embargo, los smoke tests de ALTA y MUY_ALTA ejecutan pipelines reducidas (3-4 programas) por tiempo y recursos. A esta escala, la suma de acoplamientos por sistema no puede alcanzar los rangos mínimos de `coupling_component`:
+| Perfil   | Blueprint fixture              | Sistemas | Programas | Tablas |
+|----------|-------------------------------|----------|-----------|--------|
+| ALTA     | `tarjetas_alta_full.json`     | 2        | 16        | 30     |
+| MUY_ALTA | `pagos_muy_alta_full.json`    | 4        | 80        | 40     |
 
-| Perfil   | coupling_component min | Programas fixture | Max alcanzable |
-|----------|----------------------|-------------------|----------------|
-| ALTA     | 278                  | 4                 | ~40            |
-| MUY_ALTA | 1318                 | 3                 | ~27            |
+### Feasibility del acoplamiento a escala completa
 
-A escala completa:
-- MEDIA: 4-8 programas × 10 couplings = 40-80 ✓ dentro de [52, 277]
-- ALTA: 8-20 programas × 10 couplings = 80-200 (parcial; llegar a 278 requiere ≥28 programas)
-- MUY_ALTA: 20-50 programas × 10 couplings = 200-500 (parcial; 1318 requiere ≥132 programas únicos)
+- **ALTA** (16 programas, 30 tablas): cada programa tiene 15 internos + 28 candidatos de tabla
+  = 43 candidatos; `coupling_per_program.min=40` → necesita 36 < 43 ✓
+  Por sistema: 8 × 40 = 320 ≥ 278 (`coupling_component.min`) ✓
 
-**Decisión:** Los perfiles ALTA y MUY_ALTA siempre producen `status=REDUCED_ONLY` en smoke tests porque no se puede ejecutar la pipeline completa a escala real. Nunca se fabrican métricas para simular cumplimiento. El SPEC marca FAIL en lugar de PASS para cualquier condición incumplida real.
+- **MUY_ALTA** (80 programas, 40 tablas): cada programa tiene 79 internos + 38 candidatos de tabla
+  = 117; `coupling_per_program.min=100` → necesita 96 < 117 ✓
+  Por sistema: 20 × 100 = 2000 ≥ 1318 (`coupling_component.min`) ✓
 
-Para certificar ALTA y MUY_ALTA se requieren fixtures de blueprint a escala completa y ejecución de Fases 5-8 completas. Los tests lentos (`@pytest.mark.slow`) son el punto de entrada para esto una vez disponibles los fixtures.
+### Corrección de `loc_system.max` en MUY_ALTA
+
+El valor original `loc_system.max=600 000` era aritméticamente incompatible:
+`20 × 4 × 8000 = 640 000 > 600 000`. Actualizado a `10 000 000`.
+
+## 9. `coincide` — definición formal
+
+`coincide` es la conjunción de **todas** las condiciones de PASS:
+
+```
+coincide = (
+    program_target_loc_met
+    AND package_loc_range_met
+    AND system_cyclomatic_range_met
+    AND system_coupling_range_met
+    AND quantity_matrix_met
+    AND package_generated       # ZIP + SHA-256 existen
+    AND package_validated       # package_generated + validation_errors == 0
+    AND fm.package_classification == requested_complexity
+    AND validation_errors == 0
+)
+```
+
+`_determine_full_status` retorna `PASS` si y solo si `all(flags.values()) and not fail_reasons`.
+
+## 10. STRUCTURAL_VALID vs PROFILE_VALID en `validate <zip>`
+
+| Flag               | Qué verifica                                                         |
+|--------------------|----------------------------------------------------------------------|
+| `STRUCTURAL_VALID` | ZIP íntegro, `manifest.xml` presente y XML válido, sin path traversal |
+| `PROFILE_VALID`    | LOC total, ciclomática mediana y campo `clasificacion` del manifest coherentes con el perfil declarado |
+
+- Ambos `true` → exit 0
+- `STRUCTURAL_VALID=false` → exit 1
+- `STRUCTURAL_VALID=true`, `PROFILE_VALID=false` → exit 1
+
+## 11. Totales del paquete en `_check_compliance`
+
+`programs_total` y `copybooks_total` del perfil se comparan contra los **totales del paquete**
+(suma de todos los sistemas), no contra rangos por sistema. Los rangos `programs_per_system` y
+`copybooks_per_system` son usados solo por `QuantityAllocator`.
+
+## 12. Bandas ciclomáticas del sistema
+
+Derivadas de `cyclomatic_system_max` en `config/complexity_profiles.yaml`:
+
+| Nivel    | `cyclomatic_system_max` | Mediana del sistema |
+|----------|------------------------|---------------------|
+| BAJA     | 26                     | ≤ 26                |
+| MEDIA    | 32                     | 27 – 32             |
+| ALTA     | 41                     | 33 – 41             |
+| MUY_ALTA | 78                     | ≥ 42 (sin límite)   |

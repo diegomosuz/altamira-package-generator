@@ -19,6 +19,7 @@ import shutil
 import tempfile
 import time
 from dataclasses import dataclass, field
+from datetime import datetime
 from pathlib import Path
 
 from altamira_gen._paths import find_fixtures_dir
@@ -178,10 +179,11 @@ def _check_compliance(
     sha256: str | None,
     per_program: list[SmokeProgramMetrics],
 ) -> tuple[dict[str, bool], list[str]]:
-    """Verifica el cumplimiento de las 14 condiciones de PASS.
+    """Verifica el cumplimiento de las condiciones de PASS.
 
     Retorna (flags_dict, fail_reasons).
     Nunca fabrica métricas: solo lee fm (PackageMetrics) y bp (PackageBlueprint).
+    coincide es la conjunción de TODOS los demás flags.
     """
     fail: list[str] = []
     requested = fm.complexity_requested
@@ -204,15 +206,18 @@ def _check_compliance(
             f"fuera de [{profile.loc_system.min},{profile.loc_system.max}]"
         )
 
-    # 3. Ciclomática por sistema: la mediana del paquete debe clasificar >= nivel solicitado
+    # 3. Ciclomática: la mediana del paquete debe clasificar >= nivel solicitado.
+    #    Bandas (YAML cyclomatic_system_max): BAJA≤26, MEDIA 27-32, ALTA 33-41, MUY_ALTA≥42.
     median_cyc = int(fm.median_cyclomatic)
     cyc_level = classify_by_cyclomatic(median_cyc)
     system_cyclomatic_range_met = _LEVEL_ORDER[cyc_level] >= _LEVEL_ORDER[requested]
     if not system_cyclomatic_range_met:
+        # Derivar umbral del perfil solicitado desde cyclomatic_system_max
         fail.append(
-            f"system_cyclomatic_range_met=False: mediana ciclomática={fm.median_cyclomatic} "
+            f"system_cyclomatic_range_met=False: mediana ciclomatica={fm.median_cyclomatic} "
             f"clasifica como {cyc_level} (requerido >={requested}); "
-            f"se necesita mediana >26 para MEDIA, >50 para ALTA, >110 para MUY_ALTA"
+            f"se necesita mediana >{profile.cyclomatic_system_max - 1} para {requested.value} "
+            f"(cyclomatic_system_max del nivel anterior)"
         )
 
     # 4. Acoplamiento por sistema: suma de coupling de todos los programas del sistema
@@ -229,10 +234,10 @@ def _check_compliance(
             )
     system_coupling_range_met = sys_coupling_ok
 
-    # 5. Matriz de cantidades
+    # 5. Matriz de cantidades — totales del paquete
     if bp.counts is None:
         fail.append("quantity_matrix_met=False: blueprint.counts es None")
-        return {
+        flags = {
             "program_target_loc_met": program_target_loc_met,
             "package_loc_range_met": package_loc_range_met,
             "system_cyclomatic_range_met": system_cyclomatic_range_met,
@@ -240,8 +245,10 @@ def _check_compliance(
             "quantity_matrix_met": False,
             "package_generated": False,
             "package_validated": False,
-            "coincide": False,
-        }, fail
+        }
+        flags["coincide"] = False
+        return flags, fail
+
     counts = bp.counts
     qty_ok = True
 
@@ -251,20 +258,23 @@ def _check_compliance(
             f"quantity_matrix_met=False: sistemas={counts.num_systems} "
             f"fuera de [{profile.systems.min},{profile.systems.max}]"
         )
-    for i, n in enumerate(counts.programs_per_system):
-        if not profile.programs_per_system.contains(n):
-            qty_ok = False
-            fail.append(
-                f"quantity_matrix_met=False: programas_sistema[{i}]={n} "
-                f"fuera de [{profile.programs_per_system.min},{profile.programs_per_system.max}]"
-            )
-    for i, n in enumerate(counts.copybooks_per_system):
-        if not profile.copybooks_per_system.contains(n):
-            qty_ok = False
-            fail.append(
-                f"quantity_matrix_met=False: copybooks_sistema[{i}]={n} "
-                f"fuera de [{profile.copybooks_per_system.min},{profile.copybooks_per_system.max}]"
-            )
+
+    total_programs = counts.total_programs
+    if not profile.programs_total.contains(total_programs):
+        qty_ok = False
+        fail.append(
+            f"quantity_matrix_met=False: total_programas={total_programs} "
+            f"fuera de [{profile.programs_total.min},{profile.programs_total.max}]"
+        )
+
+    total_copybooks = counts.total_copybooks
+    if not profile.copybooks_total.contains(total_copybooks):
+        qty_ok = False
+        fail.append(
+            f"quantity_matrix_met=False: total_copybooks={total_copybooks} "
+            f"fuera de [{profile.copybooks_total.min},{profile.copybooks_total.max}]"
+        )
+
     if not profile.tables.contains(counts.num_tables):
         qty_ok = False
         fail.append(
@@ -300,17 +310,17 @@ def _check_compliance(
     package_validated = package_generated and validation_errors == 0
     if not package_validated:
         if package_generated and validation_errors > 0:
-            fail.append(f"package_validated=False: {validation_errors} error(es) de validación")
+            fail.append(f"package_validated=False: {validation_errors} error(es) de validacion")
 
     # 8. Complejidad calculada coincide con la solicitada
-    coincide = fm.package_classification == requested
-    if not coincide:
+    classification_match = fm.package_classification == requested
+    if not classification_match:
         fail.append(
-            f"coincide=False: clasificación calculada={fm.package_classification} "
+            f"clasificacion calculada={fm.package_classification} "
             f"!= solicitada={requested}"
         )
 
-    flags: dict[str, bool] = {
+    flags = {
         "program_target_loc_met": program_target_loc_met,
         "package_loc_range_met": package_loc_range_met,
         "system_cyclomatic_range_met": system_cyclomatic_range_met,
@@ -318,8 +328,22 @@ def _check_compliance(
         "quantity_matrix_met": quantity_matrix_met,
         "package_generated": package_generated,
         "package_validated": package_validated,
-        "coincide": coincide,
     }
+
+    # coincide = conjunción de TODOS los flags + classification_match
+    # Si coincide=True y no hay razones de fallo → PASS
+    flags["coincide"] = (
+        all(flags.values())
+        and classification_match
+        and validation_errors == 0
+    )
+    if not flags["coincide"] and classification_match and all(
+        flags[k] for k in flags if k != "coincide"
+    ) and validation_errors == 0:
+        pass  # coincide ya es False por otro flag
+    elif not flags["coincide"] and not classification_match:
+        pass  # ya se registró arriba
+
     return flags, fail
 
 
@@ -351,10 +375,16 @@ class SmokeTestRunner:
         self._baja_sem = fx / "semantic" / "prestamos_baja"
         self._media_bp = fx / "blueprints" / "cuentas_media.json"
         self._media_sem = fx / "semantic" / "cuentas_media"
-        self._alta_bp = fx / "blueprints" / "tarjetas_alta_smoke.json"
-        self._muy_alta_bp = fx / "blueprints" / "pagos_muy_alta_smoke.json"
+        self._alta_bp = fx / "blueprints" / "tarjetas_alta_full.json"
+        self._muy_alta_bp = fx / "blueprints" / "pagos_muy_alta_full.json"
 
     def run(self, profiles: list[str]) -> list[SmokeTestResult]:
+        # Directorio de salida aislado por ejecución de smoke test
+        ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+        smoke_out = self._runs_dir / "smoke-tests" / ts / "output"
+        smoke_out.mkdir(parents=True, exist_ok=True)
+        self._current_smoke_out = smoke_out
+
         results = []
         for profile in profiles:
             runner = getattr(self, f"_run_{profile.lower()}", None)
@@ -386,7 +416,7 @@ class SmokeTestRunner:
         return results
 
     # ------------------------------------------------------------------
-    # Pipeline completa (BAJA / MEDIA)
+    # Pipeline completa (todos los perfiles)
     # ------------------------------------------------------------------
 
     def _run_baja(self) -> SmokeTestResult:
@@ -405,12 +435,28 @@ class SmokeTestRunner:
             semantic_fixtures=self._media_sem,
         )
 
+    def _run_alta(self) -> SmokeTestResult:
+        return self._run_full(
+            profile=ComplexityLevel.ALTA,
+            unit="Tarjetas de Crédito",
+            blueprint_path=self._alta_bp,
+            semantic_fixtures=None,
+        )
+
+    def _run_muy_alta(self) -> SmokeTestResult:
+        return self._run_full(
+            profile=ComplexityLevel.MUY_ALTA,
+            unit="Pagos",
+            blueprint_path=self._muy_alta_bp,
+            semantic_fixtures=None,
+        )
+
     def _run_full(
         self,
         profile: ComplexityLevel,
         unit: str,
         blueprint_path: Path,
-        semantic_fixtures: Path,
+        semantic_fixtures: Path | None,
     ) -> SmokeTestResult:
         t0 = time.monotonic()
         tmpdir = Path(tempfile.mkdtemp(prefix="alt_smoke_"))
@@ -441,7 +487,7 @@ class SmokeTestRunner:
         profile: ComplexityLevel,
         unit: str,
         blueprint_path: Path,
-        semantic_fixtures: Path,
+        semantic_fixtures: Path | None,
         tmpdir: Path,
     ) -> SmokeTestResult:
         t0 = time.monotonic()
@@ -453,7 +499,7 @@ class SmokeTestRunner:
         registry = ArtifactRegistry(bp)
         profile_obj = ComplexityProfileRepository().get(profile)
 
-        # Fase 5
+        # Fase 5 — fixture_dir=None usa generación determinística para todos los programas
         svc5 = Phase5Service(
             blueprint=bp,
             run_dir=run_dir,
@@ -495,6 +541,7 @@ class SmokeTestRunner:
         sha256: str | None = None
         zip_size: int | None = None
 
+        smoke_out = getattr(self, "_current_smoke_out", self._output_dir)
         if not report.has_errors:
             try:
                 pkg = PackageBuilder(
@@ -504,7 +551,7 @@ class SmokeTestRunner:
                     run_dir=run_dir,
                     metrics=fm,
                     validation_report=report,
-                    output_dir=self._output_dir,
+                    output_dir=smoke_out,
                     seed=self._seed,
                 ).build()
                 zip_path = str(pkg.zip_path)
@@ -528,10 +575,9 @@ class SmokeTestRunner:
             per_program=per_program,
         )
 
-        # Cantidades reales (bp.counts ya validado en _check_compliance)
         counts = bp.counts
-        total_copybooks = sum(counts.copybooks_per_system) if counts else 0
-        total_programs_bp = sum(counts.programs_per_system) if counts else 0
+        total_copybooks = counts.total_copybooks if counts else 0
+        total_programs_bp = counts.total_programs if counts else 0
 
         status = _determine_full_status(flags, fail_reasons)
 
@@ -569,148 +615,6 @@ class SmokeTestRunner:
             sha256=sha256,
             per_program_metrics=per_program,
             fail_reasons=fail_reasons,
-            duration_seconds=time.monotonic() - t0,
-        )
-
-    # ------------------------------------------------------------------
-    # Pipeline reducida (ALTA / MUY_ALTA) — Fases 5-6 sin packaging
-    # Resultado siempre REDUCED_ONLY: no certifica el perfil.
-    # ------------------------------------------------------------------
-
-    def _run_alta(self) -> SmokeTestResult:
-        return self._run_reduced(
-            profile=ComplexityLevel.ALTA,
-            unit="Tarjetas de Crédito",
-            blueprint_path=self._alta_bp,
-        )
-
-    def _run_muy_alta(self) -> SmokeTestResult:
-        return self._run_reduced(
-            profile=ComplexityLevel.MUY_ALTA,
-            unit="Pagos",
-            blueprint_path=self._muy_alta_bp,
-        )
-
-    def _run_reduced(
-        self,
-        profile: ComplexityLevel,
-        unit: str,
-        blueprint_path: Path,
-    ) -> SmokeTestResult:
-        t0 = time.monotonic()
-        tmpdir = Path(tempfile.mkdtemp(prefix="alt_smoke_"))
-        try:
-            return self._execute_reduced(
-                profile=profile,
-                unit=unit,
-                blueprint_path=blueprint_path,
-                tmpdir=tmpdir,
-                t0=t0,
-            )
-        except Exception as exc:
-            log.exception("Pipeline reducida %s falló", profile.value)
-            return SmokeTestResult(
-                profile=profile.value,
-                unit=unit,
-                seed=self._seed,
-                status=STATUS_ERROR,
-                reduced_scale=True,
-                error_messages=[str(exc)],
-                duration_seconds=time.monotonic() - t0,
-            )
-        finally:
-            shutil.rmtree(tmpdir, ignore_errors=True)
-
-    def _execute_reduced(
-        self,
-        profile: ComplexityLevel,
-        unit: str,
-        blueprint_path: Path,
-        tmpdir: Path,
-        t0: float,
-    ) -> SmokeTestResult:
-        run_dir = tmpdir / "run"
-        workspace = tmpdir / "workspace"
-        run_dir.mkdir(parents=True)
-
-        bp = self._load_blueprint(blueprint_path)
-        registry = ArtifactRegistry(bp)
-        profile_obj = ComplexityProfileRepository().get(profile)
-
-        # Fase 5 sin fixtures — usa _build_deterministic
-        svc5 = Phase5Service(
-            blueprint=bp,
-            run_dir=run_dir,
-            fixture_dir=None,
-            seed=self._seed,
-            workspace_dir=workspace,
-        )
-        result5 = svc5.run()
-
-        # Fase 6 — expansión hasta targets del blueprint
-        svc6 = Phase6Service(
-            blueprint=bp,
-            registry=registry,
-            workspace=result5.workspace,
-            profile=profile_obj,
-            models=result5.built_models,
-            seed=self._seed,
-        )
-        metrics_result = svc6.run(run_dir)
-        fm = metrics_result.metrics
-
-        per_program = self._extract_per_program(fm, profile_obj)
-
-        # Métricas por programa (verificación técnica, no certifica perfil completo)
-        per_prog_notes = []
-        for p in per_program:
-            ok_loc = "OK" if p.loc_in_range else "FUERA-RANGO"
-            ok_cyc = "OK" if p.cyclomatic_in_range else "FUERA-RANGO"
-            per_prog_notes.append(
-                f"{p.physical_name}: LOC={p.loc}[{ok_loc}] cyc={p.cyclomatic}[{ok_cyc}]"
-            )
-
-        total_coupling = sum(pm.coupling for sys_m in fm.systems for pm in sys_m.programs)
-
-        counts = bp.counts
-        return SmokeTestResult(
-            profile=profile.value,
-            unit=unit,
-            seed=self._seed,
-            status=STATUS_REDUCED_ONLY,
-            reduced_scale=True,
-            total_systems=counts.num_systems if counts else 0,
-            total_programs=sum(counts.programs_per_system) if counts else 0,
-            total_copybooks=sum(counts.copybooks_per_system) if counts else 0,
-            total_jcl=counts.num_jobs if counts else 0,
-            total_procs=counts.num_procs if counts else 0,
-            total_tables=counts.num_tables if counts else 0,
-            total_rules=counts.num_rules if counts else 0,
-            total_loc=fm.total_business_loc,
-            median_cyclomatic=fm.median_cyclomatic,
-            total_coupling=total_coupling,
-            package_score=fm.package_score,
-            calculated_complexity=fm.package_classification.value,
-            requested_complexity=profile.value,
-            coincide=fm.package_classification == fm.complexity_requested,
-            # Flags de cumplimiento parcial (solo técnico, no certifican el perfil)
-            program_target_loc_met=all(p.loc_in_range for p in per_program),
-            package_loc_range_met=False,   # no aplica: sin pipeline completa
-            system_cyclomatic_range_met=False,  # no aplica: escala reducida
-            system_coupling_range_met=False,    # no aplica: escala reducida
-            quantity_matrix_met=False,          # no aplica: escala reducida
-            package_generated=False,
-            package_validated=False,
-            per_program_metrics=per_program,
-            fail_reasons=[
-                "reduced_scale=True: esta prueba no certifica el perfil completo. "
-                "Se requiere pipeline completa (Fases 5-8) con fixture a escala real.",
-                f"Escala reducida: {len(per_program)} programa(s) de "
-                f"[{profile_obj.programs_per_system.min}–"
-                f"{profile_obj.programs_per_system.max}] requeridos por sistema.",
-                "Métricas por programa (verificación técnica):",
-                *per_prog_notes,
-            ],
             duration_seconds=time.monotonic() - t0,
         )
 

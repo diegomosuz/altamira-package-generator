@@ -1,0 +1,6702 @@
+{
+  "id": "bp-pagos-muy-alta-full-001",
+  "run_id": "run-pagos-muy-alta-full-001",
+  "complexity": "MUY_ALTA",
+  "unit_name": "Pagos",
+  "module_code": "PAG",
+  "systems": [
+    {
+      "id": "SYS-001",
+      "physical_name": "PAGS01",
+      "description": "Sistema principal de procesamiento de pagos",
+      "programs": [
+        {
+          "id": "PGM-001",
+          "physical_name": "ARPPAG001",
+          "program_type": "BATCH",
+          "description": "Programa 1 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-001"
+          ],
+          "table_ids": [
+            "TAB-001",
+            "TAB-002"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTAUDIT",
+            "SORT"
+          ],
+          "rule_ids": [
+            "RN-001"
+          ]
+        },
+        {
+          "id": "PGM-002",
+          "physical_name": "ARPPAG002",
+          "program_type": "ONLINE",
+          "description": "Programa 2 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-002"
+          ],
+          "table_ids": [
+            "TAB-002",
+            "TAB-003"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTSECUR"
+          ],
+          "rule_ids": [
+            "RN-002"
+          ]
+        },
+        {
+          "id": "PGM-003",
+          "physical_name": "ARPPAG003",
+          "program_type": "SUBROUTINE",
+          "description": "Programa 3 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-003"
+          ],
+          "table_ids": [
+            "TAB-003",
+            "TAB-004"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTCRYPT",
+            "ALTAUDIT"
+          ],
+          "rule_ids": [
+            "RN-003"
+          ]
+        },
+        {
+          "id": "PGM-004",
+          "physical_name": "ARPPAG004",
+          "program_type": "BATCH",
+          "description": "Programa 4 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-004"
+          ],
+          "table_ids": [
+            "TAB-004",
+            "TAB-005"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "SORT"
+          ],
+          "rule_ids": [
+            "RN-004"
+          ]
+        },
+        {
+          "id": "PGM-005",
+          "physical_name": "ARPPAG005",
+          "program_type": "ONLINE",
+          "description": "Programa 5 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-005"
+          ],
+          "table_ids": [
+            "TAB-005",
+            "TAB-006"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTFRAUD",
+            "ALTSECUR"
+          ],
+          "rule_ids": [
+            "RN-005"
+          ]
+        },
+        {
+          "id": "PGM-006",
+          "physical_name": "ARPPAG006",
+          "program_type": "SUBROUTINE",
+          "description": "Programa 6 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-006"
+          ],
+          "table_ids": [
+            "TAB-006",
+            "TAB-007"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTAUDIT",
+            "SORT"
+          ],
+          "rule_ids": [
+            "RN-006"
+          ]
+        },
+        {
+          "id": "PGM-007",
+          "physical_name": "ARPPAG007",
+          "program_type": "BATCH",
+          "description": "Programa 7 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-007"
+          ],
+          "table_ids": [
+            "TAB-007",
+            "TAB-008"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTSECUR"
+          ],
+          "rule_ids": [
+            "RN-007"
+          ]
+        },
+        {
+          "id": "PGM-008",
+          "physical_name": "ARPPAG008",
+          "program_type": "ONLINE",
+          "description": "Programa 8 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-008"
+          ],
+          "table_ids": [
+            "TAB-008",
+            "TAB-009"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTCRYPT",
+            "ALTAUDIT"
+          ],
+          "rule_ids": [
+            "RN-008"
+          ]
+        },
+        {
+          "id": "PGM-009",
+          "physical_name": "ARPPAG009",
+          "program_type": "SUBROUTINE",
+          "description": "Programa 9 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-009"
+          ],
+          "table_ids": [
+            "TAB-009",
+            "TAB-010"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "SORT"
+          ],
+          "rule_ids": [
+            "RN-009"
+          ]
+        },
+        {
+          "id": "PGM-010",
+          "physical_name": "ARPPAG010",
+          "program_type": "BATCH",
+          "description": "Programa 10 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-010"
+          ],
+          "table_ids": [
+            "TAB-010",
+            "TAB-001"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTFRAUD",
+            "ALTSECUR"
+          ],
+          "rule_ids": [
+            "RN-010"
+          ]
+        },
+        {
+          "id": "PGM-011",
+          "physical_name": "ARPPAG011",
+          "program_type": "ONLINE",
+          "description": "Programa 11 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-011"
+          ],
+          "table_ids": [
+            "TAB-001",
+            "TAB-002"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTAUDIT",
+            "SORT"
+          ],
+          "rule_ids": [
+            "RN-011"
+          ]
+        },
+        {
+          "id": "PGM-012",
+          "physical_name": "ARPPAG012",
+          "program_type": "SUBROUTINE",
+          "description": "Programa 12 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-012"
+          ],
+          "table_ids": [
+            "TAB-002",
+            "TAB-003"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTSECUR"
+          ],
+          "rule_ids": [
+            "RN-012"
+          ]
+        },
+        {
+          "id": "PGM-013",
+          "physical_name": "ARPPAG013",
+          "program_type": "BATCH",
+          "description": "Programa 13 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-013"
+          ],
+          "table_ids": [
+            "TAB-003",
+            "TAB-004"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTCRYPT",
+            "ALTAUDIT"
+          ],
+          "rule_ids": [
+            "RN-013"
+          ]
+        },
+        {
+          "id": "PGM-014",
+          "physical_name": "ARPPAG014",
+          "program_type": "ONLINE",
+          "description": "Programa 14 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-014"
+          ],
+          "table_ids": [
+            "TAB-004",
+            "TAB-005"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "SORT"
+          ],
+          "rule_ids": [
+            "RN-014"
+          ]
+        },
+        {
+          "id": "PGM-015",
+          "physical_name": "ARPPAG015",
+          "program_type": "SUBROUTINE",
+          "description": "Programa 15 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-015"
+          ],
+          "table_ids": [
+            "TAB-005",
+            "TAB-006"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTFRAUD",
+            "ALTSECUR"
+          ],
+          "rule_ids": [
+            "RN-015"
+          ]
+        },
+        {
+          "id": "PGM-016",
+          "physical_name": "ARPPAG016",
+          "program_type": "BATCH",
+          "description": "Programa 16 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-001"
+          ],
+          "table_ids": [
+            "TAB-006",
+            "TAB-007"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTAUDIT",
+            "SORT"
+          ],
+          "rule_ids": [
+            "RN-016"
+          ]
+        },
+        {
+          "id": "PGM-017",
+          "physical_name": "ARPPAG017",
+          "program_type": "ONLINE",
+          "description": "Programa 17 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-002"
+          ],
+          "table_ids": [
+            "TAB-007",
+            "TAB-008"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTSECUR"
+          ],
+          "rule_ids": [
+            "RN-017"
+          ]
+        },
+        {
+          "id": "PGM-018",
+          "physical_name": "ARPPAG018",
+          "program_type": "SUBROUTINE",
+          "description": "Programa 18 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-003"
+          ],
+          "table_ids": [
+            "TAB-008",
+            "TAB-009"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTCRYPT",
+            "ALTAUDIT"
+          ],
+          "rule_ids": [
+            "RN-018"
+          ]
+        },
+        {
+          "id": "PGM-019",
+          "physical_name": "ARPPAG019",
+          "program_type": "BATCH",
+          "description": "Programa 19 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-004"
+          ],
+          "table_ids": [
+            "TAB-009",
+            "TAB-010"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "SORT"
+          ],
+          "rule_ids": [
+            "RN-019"
+          ]
+        },
+        {
+          "id": "PGM-020",
+          "physical_name": "ARPPAG020",
+          "program_type": "ONLINE",
+          "description": "Programa 20 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-005"
+          ],
+          "table_ids": [
+            "TAB-010",
+            "TAB-001"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTFRAUD",
+            "ALTSECUR"
+          ],
+          "rule_ids": [
+            "RN-020"
+          ]
+        }
+      ],
+      "copybooks": [
+        {
+          "id": "CPB-001",
+          "physical_name": "ARCPAG001",
+          "description": "Copybook 1 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-002",
+          "physical_name": "ARCPAG002",
+          "description": "Copybook 2 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-003",
+          "physical_name": "ARCPAG003",
+          "description": "Copybook 3 del sistema de pagos",
+          "copybook_type": "LINKAGE"
+        },
+        {
+          "id": "CPB-004",
+          "physical_name": "ARCPAG004",
+          "description": "Copybook 4 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-005",
+          "physical_name": "ARCPAG005",
+          "description": "Copybook 5 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-006",
+          "physical_name": "ARCPAG006",
+          "description": "Copybook 6 del sistema de pagos",
+          "copybook_type": "LINKAGE"
+        },
+        {
+          "id": "CPB-007",
+          "physical_name": "ARCPAG007",
+          "description": "Copybook 7 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-008",
+          "physical_name": "ARCPAG008",
+          "description": "Copybook 8 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-009",
+          "physical_name": "ARCPAG009",
+          "description": "Copybook 9 del sistema de pagos",
+          "copybook_type": "LINKAGE"
+        },
+        {
+          "id": "CPB-010",
+          "physical_name": "ARCPAG010",
+          "description": "Copybook 10 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-011",
+          "physical_name": "ARCPAG011",
+          "description": "Copybook 11 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-012",
+          "physical_name": "ARCPAG012",
+          "description": "Copybook 12 del sistema de pagos",
+          "copybook_type": "LINKAGE"
+        },
+        {
+          "id": "CPB-013",
+          "physical_name": "ARCPAG013",
+          "description": "Copybook 13 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-014",
+          "physical_name": "ARCPAG014",
+          "description": "Copybook 14 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-015",
+          "physical_name": "ARCPAG015",
+          "description": "Copybook 15 del sistema de pagos",
+          "copybook_type": "LINKAGE"
+        }
+      ],
+      "tables": [
+        {
+          "id": "TAB-001",
+          "physical_name": "PAGT001",
+          "schema_name": "DBOALT",
+          "description": "Tabla 1 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-002",
+          "physical_name": "PAGT002",
+          "schema_name": "DBOALT",
+          "description": "Tabla 2 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-003",
+          "physical_name": "PAGT003",
+          "schema_name": "DBOALT",
+          "description": "Tabla 3 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-004",
+          "physical_name": "PAGT004",
+          "schema_name": "DBOALT",
+          "description": "Tabla 4 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-005",
+          "physical_name": "PAGT005",
+          "schema_name": "DBOALT",
+          "description": "Tabla 5 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-006",
+          "physical_name": "PAGT006",
+          "schema_name": "DBOALT",
+          "description": "Tabla 6 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-007",
+          "physical_name": "PAGT007",
+          "schema_name": "DBOALT",
+          "description": "Tabla 7 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-008",
+          "physical_name": "PAGT008",
+          "schema_name": "DBOALT",
+          "description": "Tabla 8 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-009",
+          "physical_name": "PAGT009",
+          "schema_name": "DBOALT",
+          "description": "Tabla 9 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-010",
+          "physical_name": "PAGT010",
+          "schema_name": "DBOALT",
+          "description": "Tabla 10 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        }
+      ]
+    },
+    {
+      "id": "SYS-002",
+      "physical_name": "PAGS02",
+      "description": "Sistema de compensacion y liquidacion interbancaria",
+      "programs": [
+        {
+          "id": "PGM-021",
+          "physical_name": "ARPPAG021",
+          "program_type": "BATCH",
+          "description": "Programa 21 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-016"
+          ],
+          "table_ids": [
+            "TAB-011",
+            "TAB-012"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTAUDIT",
+            "SORT"
+          ],
+          "rule_ids": [
+            "RN-021"
+          ]
+        },
+        {
+          "id": "PGM-022",
+          "physical_name": "ARPPAG022",
+          "program_type": "ONLINE",
+          "description": "Programa 22 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-017"
+          ],
+          "table_ids": [
+            "TAB-012",
+            "TAB-013"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTSECUR"
+          ],
+          "rule_ids": [
+            "RN-022"
+          ]
+        },
+        {
+          "id": "PGM-023",
+          "physical_name": "ARPPAG023",
+          "program_type": "SUBROUTINE",
+          "description": "Programa 23 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-018"
+          ],
+          "table_ids": [
+            "TAB-013",
+            "TAB-014"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTCRYPT",
+            "ALTAUDIT"
+          ],
+          "rule_ids": [
+            "RN-023"
+          ]
+        },
+        {
+          "id": "PGM-024",
+          "physical_name": "ARPPAG024",
+          "program_type": "BATCH",
+          "description": "Programa 24 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-019"
+          ],
+          "table_ids": [
+            "TAB-014",
+            "TAB-015"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "SORT"
+          ],
+          "rule_ids": [
+            "RN-024"
+          ]
+        },
+        {
+          "id": "PGM-025",
+          "physical_name": "ARPPAG025",
+          "program_type": "ONLINE",
+          "description": "Programa 25 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-020"
+          ],
+          "table_ids": [
+            "TAB-015",
+            "TAB-016"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTFRAUD",
+            "ALTSECUR"
+          ],
+          "rule_ids": [
+            "RN-025"
+          ]
+        },
+        {
+          "id": "PGM-026",
+          "physical_name": "ARPPAG026",
+          "program_type": "SUBROUTINE",
+          "description": "Programa 26 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-021"
+          ],
+          "table_ids": [
+            "TAB-016",
+            "TAB-017"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTAUDIT",
+            "SORT"
+          ],
+          "rule_ids": [
+            "RN-026"
+          ]
+        },
+        {
+          "id": "PGM-027",
+          "physical_name": "ARPPAG027",
+          "program_type": "BATCH",
+          "description": "Programa 27 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-022"
+          ],
+          "table_ids": [
+            "TAB-017",
+            "TAB-018"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTSECUR"
+          ],
+          "rule_ids": [
+            "RN-027"
+          ]
+        },
+        {
+          "id": "PGM-028",
+          "physical_name": "ARPPAG028",
+          "program_type": "ONLINE",
+          "description": "Programa 28 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-023"
+          ],
+          "table_ids": [
+            "TAB-018",
+            "TAB-019"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTCRYPT",
+            "ALTAUDIT"
+          ],
+          "rule_ids": [
+            "RN-028"
+          ]
+        },
+        {
+          "id": "PGM-029",
+          "physical_name": "ARPPAG029",
+          "program_type": "SUBROUTINE",
+          "description": "Programa 29 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-024"
+          ],
+          "table_ids": [
+            "TAB-019",
+            "TAB-020"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "SORT"
+          ],
+          "rule_ids": [
+            "RN-029"
+          ]
+        },
+        {
+          "id": "PGM-030",
+          "physical_name": "ARPPAG030",
+          "program_type": "BATCH",
+          "description": "Programa 30 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-025"
+          ],
+          "table_ids": [
+            "TAB-020",
+            "TAB-011"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTFRAUD",
+            "ALTSECUR"
+          ],
+          "rule_ids": [
+            "RN-030"
+          ]
+        },
+        {
+          "id": "PGM-031",
+          "physical_name": "ARPPAG031",
+          "program_type": "ONLINE",
+          "description": "Programa 31 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-026"
+          ],
+          "table_ids": [
+            "TAB-011",
+            "TAB-012"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTAUDIT",
+            "SORT"
+          ],
+          "rule_ids": [
+            "RN-031"
+          ]
+        },
+        {
+          "id": "PGM-032",
+          "physical_name": "ARPPAG032",
+          "program_type": "SUBROUTINE",
+          "description": "Programa 32 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-027"
+          ],
+          "table_ids": [
+            "TAB-012",
+            "TAB-013"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTSECUR"
+          ],
+          "rule_ids": [
+            "RN-001"
+          ]
+        },
+        {
+          "id": "PGM-033",
+          "physical_name": "ARPPAG033",
+          "program_type": "BATCH",
+          "description": "Programa 33 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-028"
+          ],
+          "table_ids": [
+            "TAB-013",
+            "TAB-014"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTCRYPT",
+            "ALTAUDIT"
+          ],
+          "rule_ids": [
+            "RN-002"
+          ]
+        },
+        {
+          "id": "PGM-034",
+          "physical_name": "ARPPAG034",
+          "program_type": "ONLINE",
+          "description": "Programa 34 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-029"
+          ],
+          "table_ids": [
+            "TAB-014",
+            "TAB-015"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "SORT"
+          ],
+          "rule_ids": [
+            "RN-003"
+          ]
+        },
+        {
+          "id": "PGM-035",
+          "physical_name": "ARPPAG035",
+          "program_type": "SUBROUTINE",
+          "description": "Programa 35 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-030"
+          ],
+          "table_ids": [
+            "TAB-015",
+            "TAB-016"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTFRAUD",
+            "ALTSECUR"
+          ],
+          "rule_ids": [
+            "RN-004"
+          ]
+        },
+        {
+          "id": "PGM-036",
+          "physical_name": "ARPPAG036",
+          "program_type": "BATCH",
+          "description": "Programa 36 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-016"
+          ],
+          "table_ids": [
+            "TAB-016",
+            "TAB-017"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTAUDIT",
+            "SORT"
+          ],
+          "rule_ids": [
+            "RN-005"
+          ]
+        },
+        {
+          "id": "PGM-037",
+          "physical_name": "ARPPAG037",
+          "program_type": "ONLINE",
+          "description": "Programa 37 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-017"
+          ],
+          "table_ids": [
+            "TAB-017",
+            "TAB-018"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTSECUR"
+          ],
+          "rule_ids": [
+            "RN-006"
+          ]
+        },
+        {
+          "id": "PGM-038",
+          "physical_name": "ARPPAG038",
+          "program_type": "SUBROUTINE",
+          "description": "Programa 38 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-018"
+          ],
+          "table_ids": [
+            "TAB-018",
+            "TAB-019"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTCRYPT",
+            "ALTAUDIT"
+          ],
+          "rule_ids": [
+            "RN-007"
+          ]
+        },
+        {
+          "id": "PGM-039",
+          "physical_name": "ARPPAG039",
+          "program_type": "BATCH",
+          "description": "Programa 39 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-019"
+          ],
+          "table_ids": [
+            "TAB-019",
+            "TAB-020"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "SORT"
+          ],
+          "rule_ids": [
+            "RN-008"
+          ]
+        },
+        {
+          "id": "PGM-040",
+          "physical_name": "ARPPAG040",
+          "program_type": "ONLINE",
+          "description": "Programa 40 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-020"
+          ],
+          "table_ids": [
+            "TAB-020",
+            "TAB-011"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTFRAUD",
+            "ALTSECUR"
+          ],
+          "rule_ids": [
+            "RN-009"
+          ]
+        }
+      ],
+      "copybooks": [
+        {
+          "id": "CPB-016",
+          "physical_name": "ARCPAG016",
+          "description": "Copybook 16 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-017",
+          "physical_name": "ARCPAG017",
+          "description": "Copybook 17 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-018",
+          "physical_name": "ARCPAG018",
+          "description": "Copybook 18 del sistema de pagos",
+          "copybook_type": "LINKAGE"
+        },
+        {
+          "id": "CPB-019",
+          "physical_name": "ARCPAG019",
+          "description": "Copybook 19 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-020",
+          "physical_name": "ARCPAG020",
+          "description": "Copybook 20 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-021",
+          "physical_name": "ARCPAG021",
+          "description": "Copybook 21 del sistema de pagos",
+          "copybook_type": "LINKAGE"
+        },
+        {
+          "id": "CPB-022",
+          "physical_name": "ARCPAG022",
+          "description": "Copybook 22 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-023",
+          "physical_name": "ARCPAG023",
+          "description": "Copybook 23 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-024",
+          "physical_name": "ARCPAG024",
+          "description": "Copybook 24 del sistema de pagos",
+          "copybook_type": "LINKAGE"
+        },
+        {
+          "id": "CPB-025",
+          "physical_name": "ARCPAG025",
+          "description": "Copybook 25 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-026",
+          "physical_name": "ARCPAG026",
+          "description": "Copybook 26 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-027",
+          "physical_name": "ARCPAG027",
+          "description": "Copybook 27 del sistema de pagos",
+          "copybook_type": "LINKAGE"
+        },
+        {
+          "id": "CPB-028",
+          "physical_name": "ARCPAG028",
+          "description": "Copybook 28 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-029",
+          "physical_name": "ARCPAG029",
+          "description": "Copybook 29 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-030",
+          "physical_name": "ARCPAG030",
+          "description": "Copybook 30 del sistema de pagos",
+          "copybook_type": "LINKAGE"
+        }
+      ],
+      "tables": [
+        {
+          "id": "TAB-011",
+          "physical_name": "PAGT011",
+          "schema_name": "DBOALT",
+          "description": "Tabla 11 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-012",
+          "physical_name": "PAGT012",
+          "schema_name": "DBOALT",
+          "description": "Tabla 12 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-013",
+          "physical_name": "PAGT013",
+          "schema_name": "DBOALT",
+          "description": "Tabla 13 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-014",
+          "physical_name": "PAGT014",
+          "schema_name": "DBOALT",
+          "description": "Tabla 14 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-015",
+          "physical_name": "PAGT015",
+          "schema_name": "DBOALT",
+          "description": "Tabla 15 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-016",
+          "physical_name": "PAGT016",
+          "schema_name": "DBOALT",
+          "description": "Tabla 16 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-017",
+          "physical_name": "PAGT017",
+          "schema_name": "DBOALT",
+          "description": "Tabla 17 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-018",
+          "physical_name": "PAGT018",
+          "schema_name": "DBOALT",
+          "description": "Tabla 18 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-019",
+          "physical_name": "PAGT019",
+          "schema_name": "DBOALT",
+          "description": "Tabla 19 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-020",
+          "physical_name": "PAGT020",
+          "schema_name": "DBOALT",
+          "description": "Tabla 20 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        }
+      ]
+    },
+    {
+      "id": "SYS-003",
+      "physical_name": "PAGS03",
+      "description": "Sistema de cumplimiento y riesgos en pagos",
+      "programs": [
+        {
+          "id": "PGM-041",
+          "physical_name": "ARPPAG041",
+          "program_type": "BATCH",
+          "description": "Programa 41 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-031"
+          ],
+          "table_ids": [
+            "TAB-021",
+            "TAB-022"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTAUDIT",
+            "SORT"
+          ],
+          "rule_ids": [
+            "RN-010"
+          ]
+        },
+        {
+          "id": "PGM-042",
+          "physical_name": "ARPPAG042",
+          "program_type": "ONLINE",
+          "description": "Programa 42 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-032"
+          ],
+          "table_ids": [
+            "TAB-022",
+            "TAB-023"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTSECUR"
+          ],
+          "rule_ids": [
+            "RN-011"
+          ]
+        },
+        {
+          "id": "PGM-043",
+          "physical_name": "ARPPAG043",
+          "program_type": "SUBROUTINE",
+          "description": "Programa 43 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-033"
+          ],
+          "table_ids": [
+            "TAB-023",
+            "TAB-024"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTCRYPT",
+            "ALTAUDIT"
+          ],
+          "rule_ids": [
+            "RN-012"
+          ]
+        },
+        {
+          "id": "PGM-044",
+          "physical_name": "ARPPAG044",
+          "program_type": "BATCH",
+          "description": "Programa 44 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-034"
+          ],
+          "table_ids": [
+            "TAB-024",
+            "TAB-025"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "SORT"
+          ],
+          "rule_ids": [
+            "RN-013"
+          ]
+        },
+        {
+          "id": "PGM-045",
+          "physical_name": "ARPPAG045",
+          "program_type": "ONLINE",
+          "description": "Programa 45 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-035"
+          ],
+          "table_ids": [
+            "TAB-025",
+            "TAB-026"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTFRAUD",
+            "ALTSECUR"
+          ],
+          "rule_ids": [
+            "RN-014"
+          ]
+        },
+        {
+          "id": "PGM-046",
+          "physical_name": "ARPPAG046",
+          "program_type": "SUBROUTINE",
+          "description": "Programa 46 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-036"
+          ],
+          "table_ids": [
+            "TAB-026",
+            "TAB-027"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTAUDIT",
+            "SORT"
+          ],
+          "rule_ids": [
+            "RN-015"
+          ]
+        },
+        {
+          "id": "PGM-047",
+          "physical_name": "ARPPAG047",
+          "program_type": "BATCH",
+          "description": "Programa 47 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-037"
+          ],
+          "table_ids": [
+            "TAB-027",
+            "TAB-028"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTSECUR"
+          ],
+          "rule_ids": [
+            "RN-016"
+          ]
+        },
+        {
+          "id": "PGM-048",
+          "physical_name": "ARPPAG048",
+          "program_type": "ONLINE",
+          "description": "Programa 48 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-038"
+          ],
+          "table_ids": [
+            "TAB-028",
+            "TAB-029"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTCRYPT",
+            "ALTAUDIT"
+          ],
+          "rule_ids": [
+            "RN-017"
+          ]
+        },
+        {
+          "id": "PGM-049",
+          "physical_name": "ARPPAG049",
+          "program_type": "SUBROUTINE",
+          "description": "Programa 49 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-039"
+          ],
+          "table_ids": [
+            "TAB-029",
+            "TAB-030"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "SORT"
+          ],
+          "rule_ids": [
+            "RN-018"
+          ]
+        },
+        {
+          "id": "PGM-050",
+          "physical_name": "ARPPAG050",
+          "program_type": "BATCH",
+          "description": "Programa 50 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-040"
+          ],
+          "table_ids": [
+            "TAB-030",
+            "TAB-021"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTFRAUD",
+            "ALTSECUR"
+          ],
+          "rule_ids": [
+            "RN-019"
+          ]
+        },
+        {
+          "id": "PGM-051",
+          "physical_name": "ARPPAG051",
+          "program_type": "ONLINE",
+          "description": "Programa 51 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-041"
+          ],
+          "table_ids": [
+            "TAB-021",
+            "TAB-022"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTAUDIT",
+            "SORT"
+          ],
+          "rule_ids": [
+            "RN-020"
+          ]
+        },
+        {
+          "id": "PGM-052",
+          "physical_name": "ARPPAG052",
+          "program_type": "SUBROUTINE",
+          "description": "Programa 52 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-042"
+          ],
+          "table_ids": [
+            "TAB-022",
+            "TAB-023"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTSECUR"
+          ],
+          "rule_ids": [
+            "RN-021"
+          ]
+        },
+        {
+          "id": "PGM-053",
+          "physical_name": "ARPPAG053",
+          "program_type": "BATCH",
+          "description": "Programa 53 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-043"
+          ],
+          "table_ids": [
+            "TAB-023",
+            "TAB-024"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTCRYPT",
+            "ALTAUDIT"
+          ],
+          "rule_ids": [
+            "RN-022"
+          ]
+        },
+        {
+          "id": "PGM-054",
+          "physical_name": "ARPPAG054",
+          "program_type": "ONLINE",
+          "description": "Programa 54 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-044"
+          ],
+          "table_ids": [
+            "TAB-024",
+            "TAB-025"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "SORT"
+          ],
+          "rule_ids": [
+            "RN-023"
+          ]
+        },
+        {
+          "id": "PGM-055",
+          "physical_name": "ARPPAG055",
+          "program_type": "SUBROUTINE",
+          "description": "Programa 55 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-045"
+          ],
+          "table_ids": [
+            "TAB-025",
+            "TAB-026"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTFRAUD",
+            "ALTSECUR"
+          ],
+          "rule_ids": [
+            "RN-024"
+          ]
+        },
+        {
+          "id": "PGM-056",
+          "physical_name": "ARPPAG056",
+          "program_type": "BATCH",
+          "description": "Programa 56 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-031"
+          ],
+          "table_ids": [
+            "TAB-026",
+            "TAB-027"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTAUDIT",
+            "SORT"
+          ],
+          "rule_ids": [
+            "RN-025"
+          ]
+        },
+        {
+          "id": "PGM-057",
+          "physical_name": "ARPPAG057",
+          "program_type": "ONLINE",
+          "description": "Programa 57 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-032"
+          ],
+          "table_ids": [
+            "TAB-027",
+            "TAB-028"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTSECUR"
+          ],
+          "rule_ids": [
+            "RN-026"
+          ]
+        },
+        {
+          "id": "PGM-058",
+          "physical_name": "ARPPAG058",
+          "program_type": "SUBROUTINE",
+          "description": "Programa 58 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-033"
+          ],
+          "table_ids": [
+            "TAB-028",
+            "TAB-029"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTCRYPT",
+            "ALTAUDIT"
+          ],
+          "rule_ids": [
+            "RN-027"
+          ]
+        },
+        {
+          "id": "PGM-059",
+          "physical_name": "ARPPAG059",
+          "program_type": "BATCH",
+          "description": "Programa 59 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-034"
+          ],
+          "table_ids": [
+            "TAB-029",
+            "TAB-030"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "SORT"
+          ],
+          "rule_ids": [
+            "RN-028"
+          ]
+        },
+        {
+          "id": "PGM-060",
+          "physical_name": "ARPPAG060",
+          "program_type": "ONLINE",
+          "description": "Programa 60 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-035"
+          ],
+          "table_ids": [
+            "TAB-030",
+            "TAB-021"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTFRAUD",
+            "ALTSECUR"
+          ],
+          "rule_ids": [
+            "RN-029"
+          ]
+        }
+      ],
+      "copybooks": [
+        {
+          "id": "CPB-031",
+          "physical_name": "ARCPAG031",
+          "description": "Copybook 31 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-032",
+          "physical_name": "ARCPAG032",
+          "description": "Copybook 32 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-033",
+          "physical_name": "ARCPAG033",
+          "description": "Copybook 33 del sistema de pagos",
+          "copybook_type": "LINKAGE"
+        },
+        {
+          "id": "CPB-034",
+          "physical_name": "ARCPAG034",
+          "description": "Copybook 34 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-035",
+          "physical_name": "ARCPAG035",
+          "description": "Copybook 35 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-036",
+          "physical_name": "ARCPAG036",
+          "description": "Copybook 36 del sistema de pagos",
+          "copybook_type": "LINKAGE"
+        },
+        {
+          "id": "CPB-037",
+          "physical_name": "ARCPAG037",
+          "description": "Copybook 37 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-038",
+          "physical_name": "ARCPAG038",
+          "description": "Copybook 38 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-039",
+          "physical_name": "ARCPAG039",
+          "description": "Copybook 39 del sistema de pagos",
+          "copybook_type": "LINKAGE"
+        },
+        {
+          "id": "CPB-040",
+          "physical_name": "ARCPAG040",
+          "description": "Copybook 40 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-041",
+          "physical_name": "ARCPAG041",
+          "description": "Copybook 41 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-042",
+          "physical_name": "ARCPAG042",
+          "description": "Copybook 42 del sistema de pagos",
+          "copybook_type": "LINKAGE"
+        },
+        {
+          "id": "CPB-043",
+          "physical_name": "ARCPAG043",
+          "description": "Copybook 43 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-044",
+          "physical_name": "ARCPAG044",
+          "description": "Copybook 44 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-045",
+          "physical_name": "ARCPAG045",
+          "description": "Copybook 45 del sistema de pagos",
+          "copybook_type": "LINKAGE"
+        }
+      ],
+      "tables": [
+        {
+          "id": "TAB-021",
+          "physical_name": "PAGT021",
+          "schema_name": "DBOALT",
+          "description": "Tabla 21 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-022",
+          "physical_name": "PAGT022",
+          "schema_name": "DBOALT",
+          "description": "Tabla 22 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-023",
+          "physical_name": "PAGT023",
+          "schema_name": "DBOALT",
+          "description": "Tabla 23 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-024",
+          "physical_name": "PAGT024",
+          "schema_name": "DBOALT",
+          "description": "Tabla 24 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-025",
+          "physical_name": "PAGT025",
+          "schema_name": "DBOALT",
+          "description": "Tabla 25 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-026",
+          "physical_name": "PAGT026",
+          "schema_name": "DBOALT",
+          "description": "Tabla 26 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-027",
+          "physical_name": "PAGT027",
+          "schema_name": "DBOALT",
+          "description": "Tabla 27 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-028",
+          "physical_name": "PAGT028",
+          "schema_name": "DBOALT",
+          "description": "Tabla 28 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-029",
+          "physical_name": "PAGT029",
+          "schema_name": "DBOALT",
+          "description": "Tabla 29 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-030",
+          "physical_name": "PAGT030",
+          "schema_name": "DBOALT",
+          "description": "Tabla 30 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        }
+      ]
+    },
+    {
+      "id": "SYS-004",
+      "physical_name": "PAGS04",
+      "description": "Sistema de monitoreo y auditoria de pagos",
+      "programs": [
+        {
+          "id": "PGM-061",
+          "physical_name": "ARPPAG061",
+          "program_type": "BATCH",
+          "description": "Programa 61 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-046"
+          ],
+          "table_ids": [
+            "TAB-031",
+            "TAB-032"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTAUDIT",
+            "SORT"
+          ],
+          "rule_ids": [
+            "RN-030"
+          ]
+        },
+        {
+          "id": "PGM-062",
+          "physical_name": "ARPPAG062",
+          "program_type": "ONLINE",
+          "description": "Programa 62 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-047"
+          ],
+          "table_ids": [
+            "TAB-032",
+            "TAB-033"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTSECUR"
+          ],
+          "rule_ids": [
+            "RN-031"
+          ]
+        },
+        {
+          "id": "PGM-063",
+          "physical_name": "ARPPAG063",
+          "program_type": "SUBROUTINE",
+          "description": "Programa 63 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-048"
+          ],
+          "table_ids": [
+            "TAB-033",
+            "TAB-034"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTCRYPT",
+            "ALTAUDIT"
+          ],
+          "rule_ids": [
+            "RN-001"
+          ]
+        },
+        {
+          "id": "PGM-064",
+          "physical_name": "ARPPAG064",
+          "program_type": "BATCH",
+          "description": "Programa 64 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-049"
+          ],
+          "table_ids": [
+            "TAB-034",
+            "TAB-035"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "SORT"
+          ],
+          "rule_ids": [
+            "RN-002"
+          ]
+        },
+        {
+          "id": "PGM-065",
+          "physical_name": "ARPPAG065",
+          "program_type": "ONLINE",
+          "description": "Programa 65 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-050"
+          ],
+          "table_ids": [
+            "TAB-035",
+            "TAB-036"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTFRAUD",
+            "ALTSECUR"
+          ],
+          "rule_ids": [
+            "RN-003"
+          ]
+        },
+        {
+          "id": "PGM-066",
+          "physical_name": "ARPPAG066",
+          "program_type": "SUBROUTINE",
+          "description": "Programa 66 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-051"
+          ],
+          "table_ids": [
+            "TAB-036",
+            "TAB-037"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTAUDIT",
+            "SORT"
+          ],
+          "rule_ids": [
+            "RN-004"
+          ]
+        },
+        {
+          "id": "PGM-067",
+          "physical_name": "ARPPAG067",
+          "program_type": "BATCH",
+          "description": "Programa 67 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-052"
+          ],
+          "table_ids": [
+            "TAB-037",
+            "TAB-038"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTSECUR"
+          ],
+          "rule_ids": [
+            "RN-005"
+          ]
+        },
+        {
+          "id": "PGM-068",
+          "physical_name": "ARPPAG068",
+          "program_type": "ONLINE",
+          "description": "Programa 68 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-053"
+          ],
+          "table_ids": [
+            "TAB-038",
+            "TAB-039"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTCRYPT",
+            "ALTAUDIT"
+          ],
+          "rule_ids": [
+            "RN-006"
+          ]
+        },
+        {
+          "id": "PGM-069",
+          "physical_name": "ARPPAG069",
+          "program_type": "SUBROUTINE",
+          "description": "Programa 69 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-054"
+          ],
+          "table_ids": [
+            "TAB-039",
+            "TAB-040"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "SORT"
+          ],
+          "rule_ids": [
+            "RN-007"
+          ]
+        },
+        {
+          "id": "PGM-070",
+          "physical_name": "ARPPAG070",
+          "program_type": "BATCH",
+          "description": "Programa 70 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-055"
+          ],
+          "table_ids": [
+            "TAB-040",
+            "TAB-031"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTFRAUD",
+            "ALTSECUR"
+          ],
+          "rule_ids": [
+            "RN-008"
+          ]
+        },
+        {
+          "id": "PGM-071",
+          "physical_name": "ARPPAG071",
+          "program_type": "ONLINE",
+          "description": "Programa 71 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-056"
+          ],
+          "table_ids": [
+            "TAB-031",
+            "TAB-032"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTAUDIT",
+            "SORT"
+          ],
+          "rule_ids": [
+            "RN-009"
+          ]
+        },
+        {
+          "id": "PGM-072",
+          "physical_name": "ARPPAG072",
+          "program_type": "SUBROUTINE",
+          "description": "Programa 72 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-057"
+          ],
+          "table_ids": [
+            "TAB-032",
+            "TAB-033"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTSECUR"
+          ],
+          "rule_ids": [
+            "RN-010"
+          ]
+        },
+        {
+          "id": "PGM-073",
+          "physical_name": "ARPPAG073",
+          "program_type": "BATCH",
+          "description": "Programa 73 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-058"
+          ],
+          "table_ids": [
+            "TAB-033",
+            "TAB-034"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTCRYPT",
+            "ALTAUDIT"
+          ],
+          "rule_ids": [
+            "RN-011"
+          ]
+        },
+        {
+          "id": "PGM-074",
+          "physical_name": "ARPPAG074",
+          "program_type": "ONLINE",
+          "description": "Programa 74 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-059"
+          ],
+          "table_ids": [
+            "TAB-034",
+            "TAB-035"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "SORT"
+          ],
+          "rule_ids": [
+            "RN-012"
+          ]
+        },
+        {
+          "id": "PGM-075",
+          "physical_name": "ARPPAG075",
+          "program_type": "SUBROUTINE",
+          "description": "Programa 75 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-060"
+          ],
+          "table_ids": [
+            "TAB-035",
+            "TAB-036"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTFRAUD",
+            "ALTSECUR"
+          ],
+          "rule_ids": [
+            "RN-013"
+          ]
+        },
+        {
+          "id": "PGM-076",
+          "physical_name": "ARPPAG076",
+          "program_type": "BATCH",
+          "description": "Programa 76 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-046"
+          ],
+          "table_ids": [
+            "TAB-036",
+            "TAB-037"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTAUDIT",
+            "SORT"
+          ],
+          "rule_ids": [
+            "RN-014"
+          ]
+        },
+        {
+          "id": "PGM-077",
+          "physical_name": "ARPPAG077",
+          "program_type": "ONLINE",
+          "description": "Programa 77 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-047"
+          ],
+          "table_ids": [
+            "TAB-037",
+            "TAB-038"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTSECUR"
+          ],
+          "rule_ids": [
+            "RN-015"
+          ]
+        },
+        {
+          "id": "PGM-078",
+          "physical_name": "ARPPAG078",
+          "program_type": "SUBROUTINE",
+          "description": "Programa 78 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-048"
+          ],
+          "table_ids": [
+            "TAB-038",
+            "TAB-039"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTCRYPT",
+            "ALTAUDIT"
+          ],
+          "rule_ids": [
+            "RN-016"
+          ]
+        },
+        {
+          "id": "PGM-079",
+          "physical_name": "ARPPAG079",
+          "program_type": "BATCH",
+          "description": "Programa 79 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-049"
+          ],
+          "table_ids": [
+            "TAB-039",
+            "TAB-040"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "SORT"
+          ],
+          "rule_ids": [
+            "RN-017"
+          ]
+        },
+        {
+          "id": "PGM-080",
+          "physical_name": "ARPPAG080",
+          "program_type": "ONLINE",
+          "description": "Programa 80 del sistema de pagos",
+          "target_loc": 9000,
+          "target_cyclomatic": 42,
+          "target_coupling": 100,
+          "copybook_ids": [
+            "CPB-050"
+          ],
+          "table_ids": [
+            "TAB-040",
+            "TAB-031"
+          ],
+          "calls_internal": [],
+          "calls_external": [
+            "ALTFRAUD",
+            "ALTSECUR"
+          ],
+          "rule_ids": [
+            "RN-018"
+          ]
+        }
+      ],
+      "copybooks": [
+        {
+          "id": "CPB-046",
+          "physical_name": "ARCPAG046",
+          "description": "Copybook 46 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-047",
+          "physical_name": "ARCPAG047",
+          "description": "Copybook 47 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-048",
+          "physical_name": "ARCPAG048",
+          "description": "Copybook 48 del sistema de pagos",
+          "copybook_type": "LINKAGE"
+        },
+        {
+          "id": "CPB-049",
+          "physical_name": "ARCPAG049",
+          "description": "Copybook 49 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-050",
+          "physical_name": "ARCPAG050",
+          "description": "Copybook 50 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-051",
+          "physical_name": "ARCPAG051",
+          "description": "Copybook 51 del sistema de pagos",
+          "copybook_type": "LINKAGE"
+        },
+        {
+          "id": "CPB-052",
+          "physical_name": "ARCPAG052",
+          "description": "Copybook 52 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-053",
+          "physical_name": "ARCPAG053",
+          "description": "Copybook 53 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-054",
+          "physical_name": "ARCPAG054",
+          "description": "Copybook 54 del sistema de pagos",
+          "copybook_type": "LINKAGE"
+        },
+        {
+          "id": "CPB-055",
+          "physical_name": "ARCPAG055",
+          "description": "Copybook 55 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-056",
+          "physical_name": "ARCPAG056",
+          "description": "Copybook 56 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-057",
+          "physical_name": "ARCPAG057",
+          "description": "Copybook 57 del sistema de pagos",
+          "copybook_type": "LINKAGE"
+        },
+        {
+          "id": "CPB-058",
+          "physical_name": "ARCPAG058",
+          "description": "Copybook 58 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-059",
+          "physical_name": "ARCPAG059",
+          "description": "Copybook 59 del sistema de pagos",
+          "copybook_type": "WORKING_STORAGE"
+        },
+        {
+          "id": "CPB-060",
+          "physical_name": "ARCPAG060",
+          "description": "Copybook 60 del sistema de pagos",
+          "copybook_type": "LINKAGE"
+        }
+      ],
+      "tables": [
+        {
+          "id": "TAB-031",
+          "physical_name": "PAGT031",
+          "schema_name": "DBOALT",
+          "description": "Tabla 31 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-032",
+          "physical_name": "PAGT032",
+          "schema_name": "DBOALT",
+          "description": "Tabla 32 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-033",
+          "physical_name": "PAGT033",
+          "schema_name": "DBOALT",
+          "description": "Tabla 33 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-034",
+          "physical_name": "PAGT034",
+          "schema_name": "DBOALT",
+          "description": "Tabla 34 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-035",
+          "physical_name": "PAGT035",
+          "schema_name": "DBOALT",
+          "description": "Tabla 35 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-036",
+          "physical_name": "PAGT036",
+          "schema_name": "DBOALT",
+          "description": "Tabla 36 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-037",
+          "physical_name": "PAGT037",
+          "schema_name": "DBOALT",
+          "description": "Tabla 37 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-038",
+          "physical_name": "PAGT038",
+          "schema_name": "DBOALT",
+          "description": "Tabla 38 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-039",
+          "physical_name": "PAGT039",
+          "schema_name": "DBOALT",
+          "description": "Tabla 39 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        },
+        {
+          "id": "TAB-040",
+          "physical_name": "PAGT040",
+          "schema_name": "DBOALT",
+          "description": "Tabla 40 del sistema de pagos",
+          "columns": [
+            {
+              "name": "ID_PAGO",
+              "db2_type": "INTEGER",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": true,
+              "description": "ID pago"
+            },
+            {
+              "name": "NRO_CTA_DB",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta debito"
+            },
+            {
+              "name": "NRO_CTA_CR",
+              "db2_type": "CHAR",
+              "length": 22,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Cuenta credito"
+            },
+            {
+              "name": "IMPORTE",
+              "db2_type": "DECIMAL",
+              "length": 18,
+              "precision": null,
+              "scale": 2,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Importe"
+            },
+            {
+              "name": "COD_ESTADO",
+              "db2_type": "CHAR",
+              "length": 2,
+              "precision": null,
+              "scale": null,
+              "nullable": false,
+              "primary_key": false,
+              "description": "Estado"
+            }
+          ],
+          "primary_keys": [
+            "ID_PAGO"
+          ],
+          "indexes": []
+        }
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "id": "JOB-001",
+      "physical_name": "ARJPAG001",
+      "description": "Job 1 pagos",
+      "step_program_ids": [
+        "PGM-001"
+      ]
+    },
+    {
+      "id": "JOB-002",
+      "physical_name": "ARJPAG002",
+      "description": "Job 2 pagos",
+      "step_program_ids": [
+        "PGM-002"
+      ]
+    },
+    {
+      "id": "JOB-003",
+      "physical_name": "ARJPAG003",
+      "description": "Job 3 pagos",
+      "step_program_ids": [
+        "PGM-003"
+      ]
+    },
+    {
+      "id": "JOB-004",
+      "physical_name": "ARJPAG004",
+      "description": "Job 4 pagos",
+      "step_program_ids": [
+        "PGM-004"
+      ]
+    },
+    {
+      "id": "JOB-005",
+      "physical_name": "ARJPAG005",
+      "description": "Job 5 pagos",
+      "step_program_ids": [
+        "PGM-005"
+      ]
+    },
+    {
+      "id": "JOB-006",
+      "physical_name": "ARJPAG006",
+      "description": "Job 6 pagos",
+      "step_program_ids": [
+        "PGM-006"
+      ]
+    },
+    {
+      "id": "JOB-007",
+      "physical_name": "ARJPAG007",
+      "description": "Job 7 pagos",
+      "step_program_ids": [
+        "PGM-007"
+      ]
+    },
+    {
+      "id": "JOB-008",
+      "physical_name": "ARJPAG008",
+      "description": "Job 8 pagos",
+      "step_program_ids": [
+        "PGM-008"
+      ]
+    },
+    {
+      "id": "JOB-009",
+      "physical_name": "ARJPAG009",
+      "description": "Job 9 pagos",
+      "step_program_ids": [
+        "PGM-009"
+      ]
+    },
+    {
+      "id": "JOB-010",
+      "physical_name": "ARJPAG010",
+      "description": "Job 10 pagos",
+      "step_program_ids": [
+        "PGM-010"
+      ]
+    },
+    {
+      "id": "JOB-011",
+      "physical_name": "ARJPAG011",
+      "description": "Job 11 pagos",
+      "step_program_ids": [
+        "PGM-011"
+      ]
+    },
+    {
+      "id": "JOB-012",
+      "physical_name": "ARJPAG012",
+      "description": "Job 12 pagos",
+      "step_program_ids": [
+        "PGM-012"
+      ]
+    },
+    {
+      "id": "JOB-013",
+      "physical_name": "ARJPAG013",
+      "description": "Job 13 pagos",
+      "step_program_ids": [
+        "PGM-013"
+      ]
+    },
+    {
+      "id": "JOB-014",
+      "physical_name": "ARJPAG014",
+      "description": "Job 14 pagos",
+      "step_program_ids": [
+        "PGM-014"
+      ]
+    },
+    {
+      "id": "JOB-015",
+      "physical_name": "ARJPAG015",
+      "description": "Job 15 pagos",
+      "step_program_ids": [
+        "PGM-015"
+      ]
+    }
+  ],
+  "procs": [
+    {
+      "id": "PRC-001",
+      "physical_name": "ARRPAG001",
+      "description": "Proc 1 pagos",
+      "parameters": [
+        "CUENTA",
+        "FECHA",
+        "IMPORTE"
+      ]
+    },
+    {
+      "id": "PRC-002",
+      "physical_name": "ARRPAG002",
+      "description": "Proc 2 pagos",
+      "parameters": [
+        "CUENTA",
+        "FECHA",
+        "IMPORTE"
+      ]
+    },
+    {
+      "id": "PRC-003",
+      "physical_name": "ARRPAG003",
+      "description": "Proc 3 pagos",
+      "parameters": [
+        "CUENTA",
+        "FECHA",
+        "IMPORTE"
+      ]
+    },
+    {
+      "id": "PRC-004",
+      "physical_name": "ARRPAG004",
+      "description": "Proc 4 pagos",
+      "parameters": [
+        "CUENTA",
+        "FECHA",
+        "IMPORTE"
+      ]
+    },
+    {
+      "id": "PRC-005",
+      "physical_name": "ARRPAG005",
+      "description": "Proc 5 pagos",
+      "parameters": [
+        "CUENTA",
+        "FECHA",
+        "IMPORTE"
+      ]
+    },
+    {
+      "id": "PRC-006",
+      "physical_name": "ARRPAG006",
+      "description": "Proc 6 pagos",
+      "parameters": [
+        "CUENTA",
+        "FECHA",
+        "IMPORTE"
+      ]
+    },
+    {
+      "id": "PRC-007",
+      "physical_name": "ARRPAG007",
+      "description": "Proc 7 pagos",
+      "parameters": [
+        "CUENTA",
+        "FECHA",
+        "IMPORTE"
+      ]
+    },
+    {
+      "id": "PRC-008",
+      "physical_name": "ARRPAG008",
+      "description": "Proc 8 pagos",
+      "parameters": [
+        "CUENTA",
+        "FECHA",
+        "IMPORTE"
+      ]
+    }
+  ],
+  "bms_maps": [
+    {
+      "id": "BMS-001",
+      "physical_name": "ARMPAG001",
+      "map_name": "ARMPAG001",
+      "description": "BMS 1 pagos",
+      "transaction_id": "PA01"
+    },
+    {
+      "id": "BMS-002",
+      "physical_name": "ARMPAG002",
+      "map_name": "ARMPAG002",
+      "description": "BMS 2 pagos",
+      "transaction_id": "PA02"
+    },
+    {
+      "id": "BMS-003",
+      "physical_name": "ARMPAG003",
+      "map_name": "ARMPAG003",
+      "description": "BMS 3 pagos",
+      "transaction_id": "PA03"
+    },
+    {
+      "id": "BMS-004",
+      "physical_name": "ARMPAG004",
+      "map_name": "ARMPAG004",
+      "description": "BMS 4 pagos",
+      "transaction_id": "PA04"
+    },
+    {
+      "id": "BMS-005",
+      "physical_name": "ARMPAG005",
+      "map_name": "ARMPAG005",
+      "description": "BMS 5 pagos",
+      "transaction_id": "PA05"
+    },
+    {
+      "id": "BMS-006",
+      "physical_name": "ARMPAG006",
+      "map_name": "ARMPAG006",
+      "description": "BMS 6 pagos",
+      "transaction_id": "PA06"
+    },
+    {
+      "id": "BMS-007",
+      "physical_name": "ARMPAG007",
+      "map_name": "ARMPAG007",
+      "description": "BMS 7 pagos",
+      "transaction_id": "PA07"
+    },
+    {
+      "id": "BMS-008",
+      "physical_name": "ARMPAG008",
+      "map_name": "ARMPAG008",
+      "description": "BMS 8 pagos",
+      "transaction_id": "PA08"
+    }
+  ],
+  "batch_flows": [
+    {
+      "id": "BFL-001",
+      "name": "Batch 1 pagos",
+      "description": "Procesamiento batch 1",
+      "job_id": "JOB-001",
+      "step_program_ids": [
+        "PGM-001"
+      ],
+      "frequency": "DAILY"
+    },
+    {
+      "id": "BFL-002",
+      "name": "Batch 2 pagos",
+      "description": "Procesamiento batch 2",
+      "job_id": "JOB-002",
+      "step_program_ids": [
+        "PGM-002"
+      ],
+      "frequency": "DAILY"
+    },
+    {
+      "id": "BFL-003",
+      "name": "Batch 3 pagos",
+      "description": "Procesamiento batch 3",
+      "job_id": "JOB-003",
+      "step_program_ids": [
+        "PGM-003"
+      ],
+      "frequency": "DAILY"
+    },
+    {
+      "id": "BFL-004",
+      "name": "Batch 4 pagos",
+      "description": "Procesamiento batch 4",
+      "job_id": "JOB-004",
+      "step_program_ids": [
+        "PGM-004"
+      ],
+      "frequency": "DAILY"
+    },
+    {
+      "id": "BFL-005",
+      "name": "Batch 5 pagos",
+      "description": "Procesamiento batch 5",
+      "job_id": "JOB-005",
+      "step_program_ids": [
+        "PGM-005"
+      ],
+      "frequency": "DAILY"
+    },
+    {
+      "id": "BFL-006",
+      "name": "Batch 6 pagos",
+      "description": "Procesamiento batch 6",
+      "job_id": "JOB-006",
+      "step_program_ids": [
+        "PGM-006"
+      ],
+      "frequency": "DAILY"
+    },
+    {
+      "id": "BFL-007",
+      "name": "Batch 7 pagos",
+      "description": "Procesamiento batch 7",
+      "job_id": "JOB-007",
+      "step_program_ids": [
+        "PGM-007"
+      ],
+      "frequency": "DAILY"
+    },
+    {
+      "id": "BFL-008",
+      "name": "Batch 8 pagos",
+      "description": "Procesamiento batch 8",
+      "job_id": "JOB-008",
+      "step_program_ids": [
+        "PGM-008"
+      ],
+      "frequency": "DAILY"
+    }
+  ],
+  "online_flows": [
+    {
+      "id": "OFL-001",
+      "name": "Online 1 pagos",
+      "description": "Transaccion online 1",
+      "transaction_id": "PA01",
+      "bms_map_id": "BMS-001",
+      "dialog_program_id": "PGM-002"
+    },
+    {
+      "id": "OFL-002",
+      "name": "Online 2 pagos",
+      "description": "Transaccion online 2",
+      "transaction_id": "PA02",
+      "bms_map_id": "BMS-002",
+      "dialog_program_id": "PGM-003"
+    },
+    {
+      "id": "OFL-003",
+      "name": "Online 3 pagos",
+      "description": "Transaccion online 3",
+      "transaction_id": "PA03",
+      "bms_map_id": "BMS-003",
+      "dialog_program_id": "PGM-004"
+    },
+    {
+      "id": "OFL-004",
+      "name": "Online 4 pagos",
+      "description": "Transaccion online 4",
+      "transaction_id": "PA04",
+      "bms_map_id": "BMS-004",
+      "dialog_program_id": "PGM-005"
+    },
+    {
+      "id": "OFL-005",
+      "name": "Online 5 pagos",
+      "description": "Transaccion online 5",
+      "transaction_id": "PA05",
+      "bms_map_id": "BMS-005",
+      "dialog_program_id": "PGM-006"
+    },
+    {
+      "id": "OFL-006",
+      "name": "Online 6 pagos",
+      "description": "Transaccion online 6",
+      "transaction_id": "PA06",
+      "bms_map_id": "BMS-006",
+      "dialog_program_id": "PGM-007"
+    },
+    {
+      "id": "OFL-007",
+      "name": "Online 7 pagos",
+      "description": "Transaccion online 7",
+      "transaction_id": "PA07",
+      "bms_map_id": "BMS-007",
+      "dialog_program_id": "PGM-008"
+    },
+    {
+      "id": "OFL-008",
+      "name": "Online 8 pagos",
+      "description": "Transaccion online 8",
+      "transaction_id": "PA08",
+      "bms_map_id": "BMS-008",
+      "dialog_program_id": "PGM-009"
+    }
+  ],
+  "rules": [
+    {
+      "id": "RN-001",
+      "name": "Validacion fondos disponibles",
+      "description": "Validacion fondos disponibles",
+      "condition": {
+        "expression": "COND-PAG-001 > UMBRAL",
+        "input_fields": [
+          "NRO-CUENTA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Accion para Validacion fondos disponibles",
+        "output_fields": [],
+        "error_code": "PAG-001",
+        "error_message": "Error PAG-001"
+      },
+      "priority": 1,
+      "input_data": [
+        "NRO-CUENTA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-001",
+      "paragraph": "PARA-RN001",
+      "xml_validation_id": "VAL-AR-PAG-001",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-002",
+      "name": "Autorizacion por riesgo cliente",
+      "description": "Autorizacion por riesgo cliente",
+      "condition": {
+        "expression": "COND-PAG-002 > UMBRAL",
+        "input_fields": [
+          "NRO-CUENTA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Accion para Autorizacion por riesgo cliente",
+        "output_fields": [],
+        "error_code": "PAG-002",
+        "error_message": "Error PAG-002"
+      },
+      "priority": 2,
+      "input_data": [
+        "NRO-CUENTA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-002",
+      "paragraph": "PARA-RN002",
+      "xml_validation_id": "VAL-AR-PAG-002",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-003",
+      "name": "Limite pago por canal",
+      "description": "Limite pago por canal",
+      "condition": {
+        "expression": "COND-PAG-003 > UMBRAL",
+        "input_fields": [
+          "NRO-CUENTA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Accion para Limite pago por canal",
+        "output_fields": [],
+        "error_code": null,
+        "error_message": null
+      },
+      "priority": 3,
+      "input_data": [
+        "NRO-CUENTA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-003",
+      "paragraph": "PARA-RN003",
+      "xml_validation_id": "VAL-AR-PAG-003",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-004",
+      "name": "Control beneficiarios habilitados",
+      "description": "Control beneficiarios habilitados",
+      "condition": {
+        "expression": "COND-PAG-004 > UMBRAL",
+        "input_fields": [
+          "NRO-CUENTA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Accion para Control beneficiarios habilitados",
+        "output_fields": [],
+        "error_code": "PAG-004",
+        "error_message": "Error PAG-004"
+      },
+      "priority": 4,
+      "input_data": [
+        "NRO-CUENTA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-004",
+      "paragraph": "PARA-RN004",
+      "xml_validation_id": "VAL-AR-PAG-004",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-005",
+      "name": "Validacion CUIT CUIL en AFIP",
+      "description": "Validacion CUIT CUIL en AFIP",
+      "condition": {
+        "expression": "COND-PAG-005 > UMBRAL",
+        "input_fields": [
+          "NRO-CUENTA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Accion para Validacion CUIT CUIL en AFIP",
+        "output_fields": [],
+        "error_code": "PAG-005",
+        "error_message": "Error PAG-005"
+      },
+      "priority": 5,
+      "input_data": [
+        "NRO-CUENTA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-005",
+      "paragraph": "PARA-RN005",
+      "xml_validation_id": "VAL-AR-PAG-005",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-006",
+      "name": "Tope diario de pagos",
+      "description": "Tope diario de pagos",
+      "condition": {
+        "expression": "COND-PAG-006 > UMBRAL",
+        "input_fields": [
+          "NRO-CUENTA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Accion para Tope diario de pagos",
+        "output_fields": [],
+        "error_code": null,
+        "error_message": null
+      },
+      "priority": 6,
+      "input_data": [
+        "NRO-CUENTA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-006",
+      "paragraph": "PARA-RN006",
+      "xml_validation_id": "VAL-AR-PAG-006",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-007",
+      "name": "Verificacion cuenta destino activa",
+      "description": "Verificacion cuenta destino activa",
+      "condition": {
+        "expression": "COND-PAG-007 > UMBRAL",
+        "input_fields": [
+          "NRO-CUENTA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Accion para Verificacion cuenta destino activa",
+        "output_fields": [],
+        "error_code": "PAG-007",
+        "error_message": "Error PAG-007"
+      },
+      "priority": 7,
+      "input_data": [
+        "NRO-CUENTA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-007",
+      "paragraph": "PARA-RN007",
+      "xml_validation_id": "VAL-AR-PAG-007",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-008",
+      "name": "Control duplicidad de pago",
+      "description": "Control duplicidad de pago",
+      "condition": {
+        "expression": "COND-PAG-008 > UMBRAL",
+        "input_fields": [
+          "NRO-CUENTA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Accion para Control duplicidad de pago",
+        "output_fields": [],
+        "error_code": "PAG-008",
+        "error_message": "Error PAG-008"
+      },
+      "priority": 8,
+      "input_data": [
+        "NRO-CUENTA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-008",
+      "paragraph": "PARA-RN008",
+      "xml_validation_id": "VAL-AR-PAG-008",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-009",
+      "name": "Validacion CBU destino BCRA",
+      "description": "Validacion CBU destino BCRA",
+      "condition": {
+        "expression": "COND-PAG-009 > UMBRAL",
+        "input_fields": [
+          "NRO-CUENTA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Accion para Validacion CBU destino BCRA",
+        "output_fields": [],
+        "error_code": null,
+        "error_message": null
+      },
+      "priority": 9,
+      "input_data": [
+        "NRO-CUENTA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-009",
+      "paragraph": "PARA-RN009",
+      "xml_validation_id": "VAL-AR-PAG-009",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-010",
+      "name": "Retencion fiscal proveedores",
+      "description": "Retencion fiscal proveedores",
+      "condition": {
+        "expression": "COND-PAG-010 > UMBRAL",
+        "input_fields": [
+          "NRO-CUENTA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Accion para Retencion fiscal proveedores",
+        "output_fields": [],
+        "error_code": "PAG-010",
+        "error_message": "Error PAG-010"
+      },
+      "priority": 10,
+      "input_data": [
+        "NRO-CUENTA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-010",
+      "paragraph": "PARA-RN010",
+      "xml_validation_id": "VAL-AR-PAG-010",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-011",
+      "name": "Control moneda extranjera",
+      "description": "Control moneda extranjera",
+      "condition": {
+        "expression": "COND-PAG-011 > UMBRAL",
+        "input_fields": [
+          "NRO-CUENTA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Accion para Control moneda extranjera",
+        "output_fields": [],
+        "error_code": "PAG-011",
+        "error_message": "Error PAG-011"
+      },
+      "priority": 11,
+      "input_data": [
+        "NRO-CUENTA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-011",
+      "paragraph": "PARA-RN011",
+      "xml_validation_id": "VAL-AR-PAG-011",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-012",
+      "name": "Deteccion fraccionamiento AML",
+      "description": "Deteccion fraccionamiento AML",
+      "condition": {
+        "expression": "COND-PAG-012 > UMBRAL",
+        "input_fields": [
+          "NRO-CUENTA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Accion para Deteccion fraccionamiento AML",
+        "output_fields": [],
+        "error_code": null,
+        "error_message": null
+      },
+      "priority": 12,
+      "input_data": [
+        "NRO-CUENTA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-012",
+      "paragraph": "PARA-RN012",
+      "xml_validation_id": "VAL-AR-PAG-012",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-013",
+      "name": "Umbral reporte AML diario",
+      "description": "Umbral reporte AML diario",
+      "condition": {
+        "expression": "COND-PAG-013 > UMBRAL",
+        "input_fields": [
+          "NRO-CUENTA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Accion para Umbral reporte AML diario",
+        "output_fields": [],
+        "error_code": "PAG-013",
+        "error_message": "Error PAG-013"
+      },
+      "priority": 13,
+      "input_data": [
+        "NRO-CUENTA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-013",
+      "paragraph": "PARA-RN013",
+      "xml_validation_id": "VAL-AR-PAG-013",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-014",
+      "name": "Verificacion lista inhabilitados",
+      "description": "Verificacion lista inhabilitados",
+      "condition": {
+        "expression": "COND-PAG-014 > UMBRAL",
+        "input_fields": [
+          "NRO-CUENTA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Accion para Verificacion lista inhabilitados",
+        "output_fields": [],
+        "error_code": "PAG-014",
+        "error_message": "Error PAG-014"
+      },
+      "priority": 14,
+      "input_data": [
+        "NRO-CUENTA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-014",
+      "paragraph": "PARA-RN014",
+      "xml_validation_id": "VAL-AR-PAG-014",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-015",
+      "name": "Control horario habil",
+      "description": "Control horario habil",
+      "condition": {
+        "expression": "COND-PAG-015 > UMBRAL",
+        "input_fields": [
+          "NRO-CUENTA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Accion para Control horario habil",
+        "output_fields": [],
+        "error_code": null,
+        "error_message": null
+      },
+      "priority": 15,
+      "input_data": [
+        "NRO-CUENTA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-015",
+      "paragraph": "PARA-RN015",
+      "xml_validation_id": "VAL-AR-PAG-015",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-016",
+      "name": "Validacion convenio interbancario",
+      "description": "Validacion convenio interbancario",
+      "condition": {
+        "expression": "COND-PAG-016 > UMBRAL",
+        "input_fields": [
+          "NRO-CUENTA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Accion para Validacion convenio interbancario",
+        "output_fields": [],
+        "error_code": "PAG-016",
+        "error_message": "Error PAG-016"
+      },
+      "priority": 16,
+      "input_data": [
+        "NRO-CUENTA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-016",
+      "paragraph": "PARA-RN016",
+      "xml_validation_id": "VAL-AR-PAG-016",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-017",
+      "name": "Reversion por timeout red",
+      "description": "Reversion por timeout red",
+      "condition": {
+        "expression": "COND-PAG-017 > UMBRAL",
+        "input_fields": [
+          "NRO-CUENTA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Accion para Reversion por timeout red",
+        "output_fields": [],
+        "error_code": "PAG-017",
+        "error_message": "Error PAG-017"
+      },
+      "priority": 17,
+      "input_data": [
+        "NRO-CUENTA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-017",
+      "paragraph": "PARA-RN017",
+      "xml_validation_id": "VAL-AR-PAG-017",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-018",
+      "name": "Control comision por tipo",
+      "description": "Control comision por tipo",
+      "condition": {
+        "expression": "COND-PAG-018 > UMBRAL",
+        "input_fields": [
+          "NRO-CUENTA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Accion para Control comision por tipo",
+        "output_fields": [],
+        "error_code": null,
+        "error_message": null
+      },
+      "priority": 18,
+      "input_data": [
+        "NRO-CUENTA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-018",
+      "paragraph": "PARA-RN018",
+      "xml_validation_id": "VAL-AR-PAG-018",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-019",
+      "name": "Liquidacion neta camara",
+      "description": "Liquidacion neta camara",
+      "condition": {
+        "expression": "COND-PAG-019 > UMBRAL",
+        "input_fields": [
+          "NRO-CUENTA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Accion para Liquidacion neta camara",
+        "output_fields": [],
+        "error_code": "PAG-019",
+        "error_message": "Error PAG-019"
+      },
+      "priority": 19,
+      "input_data": [
+        "NRO-CUENTA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-019",
+      "paragraph": "PARA-RN019",
+      "xml_validation_id": "VAL-AR-PAG-019",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-020",
+      "name": "Conciliacion posicion interbancaria",
+      "description": "Conciliacion posicion interbancaria",
+      "condition": {
+        "expression": "COND-PAG-020 > UMBRAL",
+        "input_fields": [
+          "NRO-CUENTA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Accion para Conciliacion posicion interbancaria",
+        "output_fields": [],
+        "error_code": "PAG-020",
+        "error_message": "Error PAG-020"
+      },
+      "priority": 20,
+      "input_data": [
+        "NRO-CUENTA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-020",
+      "paragraph": "PARA-RN020",
+      "xml_validation_id": "VAL-AR-PAG-020",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-021",
+      "name": "Reporte excepcion liquidacion",
+      "description": "Reporte excepcion liquidacion",
+      "condition": {
+        "expression": "COND-PAG-021 > UMBRAL",
+        "input_fields": [
+          "NRO-CUENTA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Accion para Reporte excepcion liquidacion",
+        "output_fields": [],
+        "error_code": null,
+        "error_message": null
+      },
+      "priority": 21,
+      "input_data": [
+        "NRO-CUENTA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-021",
+      "paragraph": "PARA-RN021",
+      "xml_validation_id": "VAL-AR-PAG-021",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-022",
+      "name": "Verificacion integridad ISO8583",
+      "description": "Verificacion integridad ISO8583",
+      "condition": {
+        "expression": "COND-PAG-022 > UMBRAL",
+        "input_fields": [
+          "NRO-CUENTA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Accion para Verificacion integridad ISO8583",
+        "output_fields": [],
+        "error_code": "PAG-022",
+        "error_message": "Error PAG-022"
+      },
+      "priority": 22,
+      "input_data": [
+        "NRO-CUENTA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-022",
+      "paragraph": "PARA-RN022",
+      "xml_validation_id": "VAL-AR-PAG-022",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-023",
+      "name": "Control secuencia SWIFT",
+      "description": "Control secuencia SWIFT",
+      "condition": {
+        "expression": "COND-PAG-023 > UMBRAL",
+        "input_fields": [
+          "NRO-CUENTA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Accion para Control secuencia SWIFT",
+        "output_fields": [],
+        "error_code": "PAG-023",
+        "error_message": "Error PAG-023"
+      },
+      "priority": 23,
+      "input_data": [
+        "NRO-CUENTA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-023",
+      "paragraph": "PARA-RN023",
+      "xml_validation_id": "VAL-AR-PAG-023",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-024",
+      "name": "Autenticacion fuerte pagador",
+      "description": "Autenticacion fuerte pagador",
+      "condition": {
+        "expression": "COND-PAG-024 > UMBRAL",
+        "input_fields": [
+          "NRO-CUENTA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Accion para Autenticacion fuerte pagador",
+        "output_fields": [],
+        "error_code": null,
+        "error_message": null
+      },
+      "priority": 24,
+      "input_data": [
+        "NRO-CUENTA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-024",
+      "paragraph": "PARA-RN024",
+      "xml_validation_id": "VAL-AR-PAG-024",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-025",
+      "name": "Limite intentos fallidos",
+      "description": "Limite intentos fallidos",
+      "condition": {
+        "expression": "COND-PAG-025 > UMBRAL",
+        "input_fields": [
+          "NRO-CUENTA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Accion para Limite intentos fallidos",
+        "output_fields": [],
+        "error_code": "PAG-025",
+        "error_message": "Error PAG-025"
+      },
+      "priority": 25,
+      "input_data": [
+        "NRO-CUENTA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-025",
+      "paragraph": "PARA-RN025",
+      "xml_validation_id": "VAL-AR-PAG-025",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-026",
+      "name": "Control periodo gracia servicios",
+      "description": "Control periodo gracia servicios",
+      "condition": {
+        "expression": "COND-PAG-026 > UMBRAL",
+        "input_fields": [
+          "NRO-CUENTA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Accion para Control periodo gracia servicios",
+        "output_fields": [],
+        "error_code": "PAG-026",
+        "error_message": "Error PAG-026"
+      },
+      "priority": 26,
+      "input_data": [
+        "NRO-CUENTA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-026",
+      "paragraph": "PARA-RN026",
+      "xml_validation_id": "VAL-AR-PAG-026",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-027",
+      "name": "Interes punitorio por mora",
+      "description": "Interes punitorio por mora",
+      "condition": {
+        "expression": "COND-PAG-027 > UMBRAL",
+        "input_fields": [
+          "NRO-CUENTA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Accion para Interes punitorio por mora",
+        "output_fields": [],
+        "error_code": null,
+        "error_message": null
+      },
+      "priority": 27,
+      "input_data": [
+        "NRO-CUENTA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-027",
+      "paragraph": "PARA-RN027",
+      "xml_validation_id": "VAL-AR-PAG-027",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-028",
+      "name": "Notificacion pago exitoso",
+      "description": "Notificacion pago exitoso",
+      "condition": {
+        "expression": "COND-PAG-028 > UMBRAL",
+        "input_fields": [
+          "NRO-CUENTA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Accion para Notificacion pago exitoso",
+        "output_fields": [],
+        "error_code": "PAG-028",
+        "error_message": "Error PAG-028"
+      },
+      "priority": 28,
+      "input_data": [
+        "NRO-CUENTA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-028",
+      "paragraph": "PARA-RN028",
+      "xml_validation_id": "VAL-AR-PAG-028",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-029",
+      "name": "Registro auditoria pagos regulados",
+      "description": "Registro auditoria pagos regulados",
+      "condition": {
+        "expression": "COND-PAG-029 > UMBRAL",
+        "input_fields": [
+          "NRO-CUENTA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Accion para Registro auditoria pagos regulados",
+        "output_fields": [],
+        "error_code": "PAG-029",
+        "error_message": "Error PAG-029"
+      },
+      "priority": 29,
+      "input_data": [
+        "NRO-CUENTA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-029",
+      "paragraph": "PARA-RN029",
+      "xml_validation_id": "VAL-AR-PAG-029",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-030",
+      "name": "Comprobante electronico pago",
+      "description": "Comprobante electronico pago",
+      "condition": {
+        "expression": "COND-PAG-030 > UMBRAL",
+        "input_fields": [
+          "NRO-CUENTA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Accion para Comprobante electronico pago",
+        "output_fields": [],
+        "error_code": null,
+        "error_message": null
+      },
+      "priority": 30,
+      "input_data": [
+        "NRO-CUENTA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-030",
+      "paragraph": "PARA-RN030",
+      "xml_validation_id": "VAL-AR-PAG-030",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    },
+    {
+      "id": "RN-031",
+      "name": "Rechazo insuficiencia fondos",
+      "description": "Rechazo insuficiencia fondos",
+      "condition": {
+        "expression": "COND-PAG-031 > UMBRAL",
+        "input_fields": [
+          "NRO-CUENTA",
+          "IMPORTE"
+        ]
+      },
+      "action": {
+        "description": "Accion para Rechazo insuficiencia fondos",
+        "output_fields": [],
+        "error_code": "PAG-031",
+        "error_message": "Error PAG-031"
+      },
+      "priority": 31,
+      "input_data": [
+        "NRO-CUENTA",
+        "IMPORTE"
+      ],
+      "parameters": {},
+      "regulation_id": null,
+      "program_id": "PGM-031",
+      "paragraph": "PARA-RN031",
+      "xml_validation_id": "VAL-AR-PAG-031",
+      "table_parameter_id": null,
+      "test_cases": [
+        {
+          "scenario": "Caso nominal",
+          "expected": "Procesado"
+        },
+        {
+          "scenario": "Caso alternativo",
+          "expected": "Error controlado"
+        }
+      ]
+    }
+  ],
+  "external_dependencies": [
+    {
+      "name": "ALTAUDIT",
+      "dep_type": "PROGRAM",
+      "description": "Auditoria Altamira"
+    },
+    {
+      "name": "ALTSECUR",
+      "dep_type": "PROGRAM",
+      "description": "Seguridad Altamira"
+    },
+    {
+      "name": "ALTCRYPT",
+      "dep_type": "PROGRAM",
+      "description": "Encriptacion Altamira"
+    },
+    {
+      "name": "SORT",
+      "dep_type": "PROGRAM",
+      "description": "IBM DFSORT"
+    },
+    {
+      "name": "ALTFRAUD",
+      "dep_type": "PROGRAM",
+      "description": "Fraude Altamira"
+    }
+  ],
+  "counts": {
+    "num_systems": 4,
+    "programs_per_system": [
+      20,
+      20,
+      20,
+      20
+    ],
+    "copybooks_per_system": [
+      15,
+      15,
+      15,
+      15
+    ],
+    "num_tables": 40,
+    "num_jobs": 15,
+    "num_procs": 8,
+    "num_bms_maps": 8,
+    "num_online_flows": 8,
+    "num_batch_flows": 8,
+    "num_rules": 31
+  },
+  "metric_targets": {
+    "loc_by_program": [
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000,
+      9000
+    ],
+    "cyclomatic_by_program": [
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42
+    ],
+    "coupling_by_program": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ]
+  },
+  "catalog_hashes": {},
+  "blueprint_hash": "",
+  "created_at": "2026-06-26T00:00:00+00:00"
+}

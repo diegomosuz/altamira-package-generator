@@ -1,5 +1,11 @@
 # Perfiles de complejidad canónicos — SPEC_DECISIONS.md §1
 # Todos los rangos son inclusivos. El QuantityAllocator elige valores dentro de cada rango.
+#
+# cyclomatic_system_max: umbral superior de la mediana ciclomática del sistema para
+#   clasificar en este nivel. Bandas: BAJA ≤26, MEDIA ≤32, ALTA ≤41, MUY_ALTA ≤78 (luego MUY_ALTA).
+# programs_total: rango del total de programas en el paquete completo (suma de todos los sistemas).
+# copybooks_total: rango del total de copybooks en el paquete completo.
+# loc_system: rango del LOC total del paquete (no por sistema individual).
 profiles:
   BAJA:
     level: BAJA
@@ -22,6 +28,12 @@ profiles:
       min: 2
       max: 4
     copybooks_per_system:
+      min: 4
+      max: 8
+    programs_total:
+      min: 2
+      max: 4
+    copybooks_total:
       min: 4
       max: 8
     tables:
@@ -47,7 +59,8 @@ profiles:
       max: 4000
     cyclomatic_per_program:
       min: 2
-      max: 15
+      max: 26
+    cyclomatic_system_max: 26
     coupling_per_program:
       min: 2
       max: 20
@@ -75,6 +88,12 @@ profiles:
     copybooks_per_system:
       min: 4
       max: 10
+    programs_total:
+      min: 8
+      max: 18
+    copybooks_total:
+      min: 10
+      max: 25
     tables:
       min: 5
       max: 15
@@ -97,10 +116,11 @@ profiles:
       min: 2000
       max: 8000
     cyclomatic_per_program:
-      min: 10
-      max: 40
+      min: 27
+      max: 32
+    cyclomatic_system_max: 32
     coupling_per_program:
-      min: 10
+      min: 14
       max: 60
 
   ALTA:
@@ -126,6 +146,12 @@ profiles:
     copybooks_per_system:
       min: 8
       max: 20
+    programs_total:
+      min: 16
+      max: 80
+    copybooks_total:
+      min: 16
+      max: 80
     tables:
       min: 15
       max: 40
@@ -148,8 +174,9 @@ profiles:
       min: 4000
       max: 20000
     cyclomatic_per_program:
-      min: 30
+      min: 33
       max: 100
+    cyclomatic_system_max: 41
     coupling_per_program:
       min: 40
       max: 200
@@ -157,8 +184,8 @@ profiles:
   MUY_ALTA:
     level: MUY_ALTA
     loc_system:
-      min: 248548
-      max: 600000
+      min: 640000
+      max: 10000000
     coupling_component:
       min: 1318
       max: 5000
@@ -177,6 +204,12 @@ profiles:
     copybooks_per_system:
       min: 15
       max: 40
+    programs_total:
+      min: 80
+      max: 400
+    copybooks_total:
+      min: 60
+      max: 320
     tables:
       min: 40
       max: 100
@@ -199,8 +232,9 @@ profiles:
       min: 8000
       max: 30000
     cyclomatic_per_program:
-      min: 80
+      min: 42
       max: 300
+    cyclomatic_system_max: 78
     coupling_per_program:
       min: 100
       max: 500

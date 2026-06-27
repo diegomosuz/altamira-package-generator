@@ -9,6 +9,7 @@ from altamira_gen.expansion.coupling_expander import CouplingExpander
 from altamira_gen.expansion.cyclomatic_expander import CyclomaticExpander
 from altamira_gen.expansion.loc_expander import LocExpander
 from altamira_gen.generation.semantic_model import ProgramSemanticModel
+from altamira_gen.metrics.cyclomatic_analyzer import cyclomatic as _measure_cyclomatic
 from altamira_gen.metrics.metrics_engine import MetricsEngine
 from altamira_gen.metrics.models import MetricStatus, PackageMetrics
 from altamira_gen.registry.artifact_registry import ArtifactRegistry
@@ -140,19 +141,31 @@ class ExpansionCoordinator:
                 devs, key=lambda d: _EXPANSION_ORDER.index(d.metric)
             )
 
+            coupling_expanded = False
             for dev in sorted_devs:
                 if dev.metric == "coupling":
                     self._coup_exp.expand(
                         model, program_id, dev.actual, dev.target_min
                     )
+                    coupling_expanded = True
                 elif dev.metric == "cyclomatic":
+                    # El template COBOL añade un IF SQLCODE por cada SQL del CouplingExpander.
+                    # Re-renderizar y re-medir la ciclomática actual cuando el coupling
+                    # expandió el modelo en esta misma iteración para evitar sobrepasar target_max.
+                    current_cyc = dev.actual
+                    if coupling_expanded:
+                        self._rerender(program_id, model)
+                        entry = self._registry.get_program(program_id)
+                        path = self._ws / entry.relative_path
+                        lines = path.read_text(encoding="utf-8").splitlines()
+                        current_cyc = _measure_cyclomatic(lines)
                     self._cyc_exp.expand(
-                        model, dev.actual, dev.target_min, dev.target_max
+                        model, current_cyc, dev.target_min, dev.target_max
                     )
                 elif dev.metric == "loc":
                     self._loc_exp.expand(model, dev.actual, dev.target_min)
 
-            # Re-renderizar solo este programa
+            # Re-renderizar solo este programa (incluye todos los cambios de esta iteración)
             self._rerender(program_id, model)
 
     def _rerender(self, program_id: str, model: ProgramSemanticModel) -> None:

@@ -75,9 +75,10 @@ def test_alta_loc_system_range() -> None:
     assert p.loc_system.max == 248547
 
 
-def test_muy_alta_loc_system_min_is_248548() -> None:
+def test_muy_alta_loc_system_min_is_arithmetic_floor() -> None:
+    # 20 programs/system × 4 systems × 8000 min LOC = 640000 (arithmetic floor for MUY_ALTA)
     repo = ComplexityProfileRepository()
-    assert repo.get(ComplexityLevel.MUY_ALTA).loc_system.min == 248548
+    assert repo.get(ComplexityLevel.MUY_ALTA).loc_system.min == 640000
 
 
 def test_baja_coupling_max_is_51() -> None:
@@ -156,7 +157,10 @@ def test_partial_profiles_raises_missing_levels(tmp_path: "pytest.TempPathFactor
         "batch_flows": {"min": 1, "max": 2},
         "loc_per_program": {"min": 100, "max": 200},
         "cyclomatic_per_program": {"min": 1, "max": 5},
+        "cyclomatic_system_max": 26,
         "coupling_per_program": {"min": 1, "max": 5},
+        "programs_total": {"min": 1, "max": 2},
+        "copybooks_total": {"min": 1, "max": 2},
     }}}
     (tmp_path / "complexity_profiles.yaml").write_text(yaml.dump(content), encoding="utf-8")
     with pytest.raises(ValueError, match="Faltan niveles"):
@@ -224,7 +228,10 @@ def test_complexity_profile_model_validates_correctly() -> None:
         "batch_flows": {"min": 1, "max": 2},
         "loc_per_program": {"min": 500, "max": 4000},
         "cyclomatic_per_program": {"min": 2, "max": 15},
+        "cyclomatic_system_max": 26,
         "coupling_per_program": {"min": 2, "max": 20},
+        "programs_total": {"min": 2, "max": 4},
+        "copybooks_total": {"min": 2, "max": 5},
     }
     profile = ComplexityProfile.model_validate(data)
     assert profile.level == ComplexityLevel.BAJA

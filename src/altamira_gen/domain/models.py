@@ -123,6 +123,8 @@ class ComplexityProfile(BaseModel):
     systems: IntRange
     programs_per_system: IntRange
     copybooks_per_system: IntRange
+    programs_total: IntRange
+    copybooks_total: IntRange
     tables: IntRange
     jobs: IntRange
     procs: IntRange
@@ -131,6 +133,7 @@ class ComplexityProfile(BaseModel):
     batch_flows: IntRange
     loc_per_program: IntRange
     cyclomatic_per_program: IntRange
+    cyclomatic_system_max: int
     coupling_per_program: IntRange
 
 

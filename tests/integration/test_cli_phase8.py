@@ -37,6 +37,13 @@ def _make_valid_zip(path: Path) -> Path:
             "<version_generador>dev</version_generador>"
             "<seed>42</seed>"
             "</metadata>"
+            "<metricas>"
+            "<total_loc>10000</total_loc>"
+            "<ciclomatica_mediana>8.00</ciclomatica_mediana>"
+            "<acoplamiento_total>15</acoplamiento_total>"
+            "<total_programas>3</total_programas>"
+            "<clasificacion>BAJA</clasificacion>"
+            "</metricas>"
             "</paquete>",
         )
         zf.writestr("01-codigo/cobol/TSTP001.cbl", "IDENTIFICATION DIVISION.\n")

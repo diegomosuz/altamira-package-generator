@@ -15,6 +15,7 @@ import yaml
 from altamira_gen.domain.models import ComplexityLevel
 from altamira_gen.metrics.classifier import _LEVEL_ORDER, classify_by_cyclomatic
 from altamira_gen.metrics.models import MetricStatus, PackageMetrics, ProgramMetrics, SystemMetrics
+from altamira_gen.packaging.zip_inspector import validate_zip_profile
 from altamira_gen.planning.complexity_profiles import ComplexityProfileRepository
 from altamira_gen.smoke.report import write_report
 from altamira_gen.smoke.runner import (
@@ -374,12 +375,11 @@ def test_muy_alta_3_programs_below_minimum() -> None:
     )
 
 
-# 9. MUY_ALTA: cyclomatic=82 clasifica como ALTA (≤110), no como MUY_ALTA (>110)
-def test_muy_alta_cyclomatic_82_classifies_as_alta_not_muy_alta() -> None:
-    """Mediana ciclomática 82 clasifica como ALTA (≤110), por lo tanto no certifica MUY_ALTA."""
+# 9. MUY_ALTA: cyclomatic=82 clasifica como MUY_ALTA (>78)
+def test_muy_alta_cyclomatic_82_classifies_as_muy_alta() -> None:
+    """Mediana ciclomática 82 > 78 (límite ALTA) → clasifica como MUY_ALTA."""
     level = classify_by_cyclomatic(82)
-    assert level == ComplexityLevel.ALTA, f"Esperado ALTA, obtenido {level}"
-    assert _LEVEL_ORDER[level] < _LEVEL_ORDER[ComplexityLevel.MUY_ALTA]
+    assert level == ComplexityLevel.MUY_ALTA, f"Esperado MUY_ALTA, obtenido {level}"
 
 
 # 10. overall_status=PASS solo cuando TODOS los perfiles full-scale son PASS y hay ≥1
@@ -572,34 +572,269 @@ def test_check_compliance_reads_from_real_metrics_not_blueprint_targets() -> Non
 
 
 @pytest.mark.slow
-def test_smoke_alta_pipeline_reduced(tmp_path: Path) -> None:
-    """Smoke test ALTA: Fases 5-6 sin packaging. Verifica métricas por programa."""
+def test_smoke_alta_pipeline_full(tmp_path: Path) -> None:
+    """Smoke test ALTA: pipeline completa (Fases 5-8), ZIP y SHA-256."""
     runner = SmokeTestRunner(seed=42, output_dir=tmp_path / "output", runs_dir=tmp_path / "runs")
     results = runner.run(["ALTA"])
     assert len(results) == 1
     r = results[0]
-    assert r.status == STATUS_REDUCED_ONLY, (
-        f"Smoke ALTA debería ser REDUCED_ONLY: {r.error_messages}"
+    assert r.reduced_scale is False, "ALTA debe usar pipeline completa (reduced_scale=False)"
+    assert r.status in (STATUS_PASS, STATUS_FAIL), (
+        f"Smoke ALTA debe ser PASS o FAIL, obtenido {r.status}: {r.error_messages}"
     )
-    assert r.reduced_scale is True
     assert r.total_programs >= 1
     for pm in r.per_program_metrics:
         assert 4000 <= pm.loc <= 20000, f"{pm.physical_name}: LOC={pm.loc} fuera de ALTA"
-        assert 30 <= pm.cyclomatic <= 100, f"{pm.physical_name}: cyc={pm.cyclomatic} fuera ALTA"
+        assert 33 <= pm.cyclomatic <= 100, (
+            f"{pm.physical_name}: cyc={pm.cyclomatic} fuera ALTA [33,100]"
+        )
 
 
 @pytest.mark.slow
-def test_smoke_muy_alta_pipeline_reduced(tmp_path: Path) -> None:
-    """Smoke test MUY_ALTA: Fases 5-6 sin packaging. Verifica métricas por programa."""
+def test_smoke_muy_alta_pipeline_full(tmp_path: Path) -> None:
+    """Smoke test MUY_ALTA: pipeline completa (Fases 5-8), ZIP y SHA-256."""
     runner = SmokeTestRunner(seed=42, output_dir=tmp_path / "output", runs_dir=tmp_path / "runs")
     results = runner.run(["MUY_ALTA"])
     assert len(results) == 1
     r = results[0]
-    assert r.status == STATUS_REDUCED_ONLY, (
-        f"Smoke MUY_ALTA debería ser REDUCED_ONLY: {r.error_messages}"
+    assert r.reduced_scale is False, "MUY_ALTA debe usar pipeline completa (reduced_scale=False)"
+    assert r.status in (STATUS_PASS, STATUS_FAIL), (
+        f"Smoke MUY_ALTA debe ser PASS o FAIL, obtenido {r.status}: {r.error_messages}"
     )
-    assert r.reduced_scale is True
     assert r.total_programs >= 1
     for pm in r.per_program_metrics:
         assert 8000 <= pm.loc <= 30000, f"{pm.physical_name}: LOC={pm.loc} fuera MUY_ALTA"
-        assert 80 <= pm.cyclomatic <= 300, f"{pm.physical_name}: cyc={pm.cyclomatic} fuera"
+        assert 42 <= pm.cyclomatic <= 300, (
+            f"{pm.physical_name}: cyc={pm.cyclomatic} fuera MUY_ALTA [42,300]"
+        )
+
+
+# ---------------------------------------------------------------------------
+# 10 nuevos tests — Sección 8 de correcciones Fase 9
+# ---------------------------------------------------------------------------
+
+
+# N1. coincide=False cuando cualquier condición falla
+def test_coincide_false_when_any_condition_fails() -> None:
+    """coincide es False si CUALQUIER flag es False, aunque classification_match=True."""
+    bp = SmokeTestRunner._load_blueprint(_BAJA_BP)
+    repo = ComplexityProfileRepository()
+    profile_baja = repo.get(ComplexityLevel.BAJA)
+
+    prog = _make_program_metrics(loc=3000, loc_status=MetricStatus.IN_RANGE)
+    sys_m = _make_system_metrics("PRES01", [prog], median_cyclomatic=8.0)
+    # LOC total = 100, muy por debajo del mínimo de BAJA loc_system
+    fm = _make_package_metrics(
+        requested=ComplexityLevel.BAJA,
+        classification=ComplexityLevel.BAJA,
+        total_loc=100,
+        median_cyclomatic=8.0,
+        systems=[sys_m],
+    )
+    per_prog = [
+        SmokeProgramMetrics(
+            physical_name="ARPPRE001", loc=3000, cyclomatic=8.0, coupling=3,
+            loc_in_range=True, cyclomatic_in_range=True,
+        )
+    ]
+
+    flags, reasons = _check_compliance(
+        profile=profile_baja, fm=fm, bp=bp,
+        validation_errors=0, zip_path="/fake/PAQ.zip", sha256="abc123",
+        per_program=per_prog,
+    )
+
+    assert not flags["coincide"], "coincide debe ser False si package_loc_range_met=False"
+    assert not flags["package_loc_range_met"]
+    assert any("package_loc_range_met=False" in r for r in reasons)
+
+
+# N2. MEDIA: 5 copybooks totales falla el rango [10,25]
+def test_copybooks_total_5_fails_media_range() -> None:
+    """MEDIA.copybooks_total.min=10; 5 copybooks totales → fuera de rango."""
+    repo = ComplexityProfileRepository()
+    profile_media = repo.get(ComplexityLevel.MEDIA)
+    assert profile_media.copybooks_total.min == 10, (
+        f"copybooks_total.min esperado=10, obtenido={profile_media.copybooks_total.min}"
+    )
+    rng = f"[{profile_media.copybooks_total.min},{profile_media.copybooks_total.max}]"
+    assert not profile_media.copybooks_total.contains(5), f"5 no debería estar en {rng}"
+
+
+# N3. Rangos ciclomáticos vienen del YAML, no de valores hardcodeados
+def test_cyclomatic_ranges_from_yaml_not_hardcoded() -> None:
+    """cyclomatic_system_max se carga desde YAML: BAJA=26, MEDIA=32, ALTA=41, MUY_ALTA=78."""
+    repo = ComplexityProfileRepository()
+    assert repo.get(ComplexityLevel.BAJA).cyclomatic_system_max == 26
+    assert repo.get(ComplexityLevel.MEDIA).cyclomatic_system_max == 32
+    assert repo.get(ComplexityLevel.ALTA).cyclomatic_system_max == 41
+    assert repo.get(ComplexityLevel.MUY_ALTA).cyclomatic_system_max == 78
+
+
+# N4. Banda ciclomática ALTA: 33–41
+def test_alta_cyclomatic_band_33_to_41() -> None:
+    """ALTA cyclomatic band: 33 ≤ mediana ≤ 41."""
+    assert classify_by_cyclomatic(32) == ComplexityLevel.MEDIA
+    assert classify_by_cyclomatic(33) == ComplexityLevel.ALTA
+    assert classify_by_cyclomatic(41) == ComplexityLevel.ALTA
+    assert classify_by_cyclomatic(42) == ComplexityLevel.MUY_ALTA
+
+
+# N5. Banda ciclomática MUY_ALTA: ≥ 42 (incluyendo > 78)
+def test_muy_alta_cyclomatic_band_42_and_above() -> None:
+    """MUY_ALTA cyclomatic band: mediana >= 42, sin límite superior."""
+    assert classify_by_cyclomatic(42) == ComplexityLevel.MUY_ALTA
+    assert classify_by_cyclomatic(78) == ComplexityLevel.MUY_ALTA
+    assert classify_by_cyclomatic(79) == ComplexityLevel.MUY_ALTA
+    assert classify_by_cyclomatic(200) == ComplexityLevel.MUY_ALTA
+
+
+# N6. Acoplamiento: agregación única por sistema (suma de programas)
+def test_coupling_single_aggregation_per_system() -> None:
+    """El acoplamiento por sistema es la suma de couplings individuales por programa."""
+    progs = [_make_program_metrics(coupling=c) for c in [10, 12, 15, 8]]
+    sys_m = _make_system_metrics("SYS01", progs)
+    sys_total = sum(pm.coupling for pm in sys_m.programs)
+    assert sys_total == 45  # 10+12+15+8
+
+    # La validación por sistema usa esta suma directamente
+    repo = ComplexityProfileRepository()
+    profile_media = repo.get(ComplexityLevel.MEDIA)
+    # 45 < 52 (coupling_component.min) → falla
+    assert not profile_media.coupling_component.contains(45)
+
+
+# N7. validate_zip_profile: ZIP con métricas válidas → profile_valid=True
+def test_validate_zip_profile_valid_zip_returns_true(tmp_path: Path) -> None:
+    """ZIP con manifest.xml con LOC y clasificación en rango BAJA → PROFILE_VALID=True."""
+    import zipfile as _zipfile
+
+    repo = ComplexityProfileRepository()
+    profile_baja = repo.get(ComplexityLevel.BAJA)
+    # LOC dentro de [8000, 54847]
+    valid_loc = profile_baja.loc_system.min + 100
+    manifest_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<paquete>
+  <metadata>
+    <run_id>test-run-001</run_id>
+    <generado_en>2026-01-01T00:00:00+00:00</generado_en>
+    <complejidad>BAJA</complejidad>
+    <unidad>Préstamos</unidad>
+    <modulo>PRE</modulo>
+    <version_generador>test</version_generador>
+    <seed>42</seed>
+  </metadata>
+  <metricas>
+    <total_loc>{valid_loc}</total_loc>
+    <ciclomatica_mediana>8.00</ciclomatica_mediana>
+    <acoplamiento_total>15</acoplamiento_total>
+    <total_programas>3</total_programas>
+    <clasificacion>BAJA</clasificacion>
+  </metricas>
+</paquete>"""
+    zip_path = tmp_path / "test_valid.zip"
+    with _zipfile.ZipFile(zip_path, "w") as zf:
+        zf.writestr("manifest.xml", manifest_xml)
+
+    profile_valid, reasons = validate_zip_profile(zip_path)
+    assert profile_valid, f"Debería ser profile_valid=True; reasons={reasons}"
+    assert reasons == [], f"No debería haber razones de fallo; reasons={reasons}"
+
+
+# N8. validate_zip_profile: LOC fuera de rango → PROFILE_VALID=False + exit code 1
+def test_validate_zip_profile_wrong_loc_returns_false(tmp_path: Path) -> None:
+    """ZIP con LOC fuera del rango del perfil declarado → profile_valid=False."""
+    import zipfile as _zipfile
+
+    manifest_xml = """<?xml version="1.0" encoding="UTF-8"?>
+<paquete>
+  <metadata>
+    <run_id>test-run-002</run_id>
+    <generado_en>2026-01-01T00:00:00+00:00</generado_en>
+    <complejidad>MEDIA</complejidad>
+    <unidad>Cuentas</unidad>
+    <modulo>CTA</modulo>
+    <version_generador>test</version_generador>
+    <seed>42</seed>
+  </metadata>
+  <metricas>
+    <total_loc>100</total_loc>
+    <ciclomatica_mediana>30.00</ciclomatica_mediana>
+    <acoplamiento_total>50</acoplamiento_total>
+    <total_programas>8</total_programas>
+    <clasificacion>BAJA</clasificacion>
+  </metricas>
+</paquete>"""
+    zip_path = tmp_path / "test_wrong_metrics.zip"
+    with _zipfile.ZipFile(zip_path, "w") as zf:
+        zf.writestr("manifest.xml", manifest_xml)
+
+    profile_valid, reasons = validate_zip_profile(zip_path)
+    assert not profile_valid, "Debería ser profile_valid=False (LOC=100 < MEDIA.min)"
+    assert any("100" in r for r in reasons), (
+        f"Las razones deben citar el LOC real: {reasons}"
+    )
+    # Además, clasificacion=BAJA != solicitada=MEDIA → segunda razón
+    assert any("BAJA" in r for r in reasons), (
+        f"Las razones deben mencionar clasificacion: {reasons}"
+    )
+
+
+# N9. Cada run de smoke crea directorio de salida aislado con timestamp
+def test_smoke_run_creates_isolated_output_dir(tmp_path: Path) -> None:
+    """Cada run() crea runs/smoke-tests/<timestamp>/output/, no acumula en el directorio raíz."""
+    runner = SmokeTestRunner(
+        seed=42,
+        output_dir=tmp_path / "output",
+        runs_dir=tmp_path / "runs",
+    )
+    # Ejecutar con perfil inválido para terminar rápido sin pipeline real
+    runner.run(["DESCONOCIDO"])
+
+    smoke_root = tmp_path / "runs" / "smoke-tests"
+    assert smoke_root.is_dir(), f"Directorio smoke-tests no creado en {smoke_root}"
+
+    timestamp_dirs = [d for d in smoke_root.iterdir() if d.is_dir()]
+    assert len(timestamp_dirs) >= 1, "Debe existir al menos un directorio de timestamp"
+
+    for ts_dir in timestamp_dirs:
+        output_subdir = ts_dir / "output"
+        assert output_subdir.is_dir(), (
+            f"El directorio de salida aislado no existe: {output_subdir}"
+        )
+    # El directorio raíz output/ NO debe contener packages directamente
+    global_pkgs = tmp_path / "output" / "packages"
+    if global_pkgs.exists():
+        pkgs = list(global_pkgs.glob("*.zip"))
+        assert len(pkgs) == 0, (
+            f"No deben existir ZIPs en el directorio global de output: {pkgs}"
+        )
+
+
+# N10. overall_status=PASS solo cuando los 4 perfiles full-scale tienen status=PASS
+def test_overall_pass_requires_four_full_profiles_pass(tmp_path: Path) -> None:
+    """overall_status=PASS solo si todos los full-scale son PASS y hay al menos uno."""
+    _kw = {"seed": 42, "status": STATUS_PASS, "reduced_scale": False}
+    results_4_pass = [
+        SmokeTestResult(profile="BAJA", unit="P", **_kw),
+        SmokeTestResult(profile="MEDIA", unit="C", **_kw),
+        SmokeTestResult(profile="ALTA", unit="T", **_kw),
+        SmokeTestResult(profile="MUY_ALTA", unit="Pa", **_kw),
+    ]
+    rep = json.loads(write_report(results_4_pass, tmp_path / "rep").read_text(encoding="utf-8"))
+    assert rep["overall_status"] == STATUS_PASS
+    assert rep["profiles_passed"] == 4
+    assert rep["profiles_failed"] == 0
+
+    # Un fallo → overall FAIL
+    results_3_pass_1_fail = list(results_4_pass)
+    results_3_pass_1_fail[3] = SmokeTestResult(
+        profile="MUY_ALTA", unit="Pa", seed=42, status=STATUS_FAIL, reduced_scale=False,
+        fail_reasons=["quantity_matrix_met=False"],
+    )
+    rep2 = json.loads(
+        write_report(results_3_pass_1_fail, tmp_path / "rep2").read_text(encoding="utf-8")
+    )
+    assert rep2["overall_status"] == STATUS_FAIL
+    assert rep2["profiles_passed"] == 3
+    assert rep2["profiles_failed"] == 1

@@ -51,3 +51,5 @@ Thumbs.db
 
 # Tests — no forman parte de la imagen de producción
 tests/
+# Excepción: fixtures de blueprints necesarios para smoke-test
+!tests/fixtures/
