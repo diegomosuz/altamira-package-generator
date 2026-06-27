@@ -129,7 +129,7 @@ Un cambio se considera terminado solo cuando:
 - [ ] Tiene tests
 - [ ] `ruff check .` pasa
 - [ ] `mypy src` pasa
-- [ ] `pytest` pasa (820+ tests)
+- [ ] `pytest` pasa (840+ tests)
 - [ ] `smoke-test --profiles BAJA,MEDIA,ALTA,MUY_ALTA` pasa
 - [ ] `CHANGELOG.md` actualizado
 - [ ] Documentación relevante actualizada

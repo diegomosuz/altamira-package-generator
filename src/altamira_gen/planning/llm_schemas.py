@@ -25,6 +25,14 @@ class ProgramSemantic(BaseModel):
     rule_ids: list[str] = Field(default_factory=list)
 
 
+class TestCase(BaseModel):
+    """Caso de prueba sintético para una regla de negocio."""
+
+    input_condition: str = ""
+    expected_result: str = ""
+    description: str = ""
+
+
 class RuleSemantic(BaseModel):
     """Contenido semántico que el LLM produce para una regla preasignada."""
 
@@ -41,7 +49,7 @@ class RuleSemantic(BaseModel):
     regulation_id: str | None = None
     requires_table_parameter: bool = False
     requires_xml_validation: bool = False
-    test_cases: list[dict[str, str]] = Field(default_factory=list)
+    test_cases: list[TestCase] = Field(default_factory=list)
 
 
 class ColumnSemantic(BaseModel):

@@ -1,6 +1,7 @@
-"""Proveedor LLM usando la API oficial de OpenAI (SDK v2, Responses API)."""
+"""Proveedor LLM usando la Chat Completions API de OpenAI con JSON Schema normalizado."""
 
 import logging
+from typing import Any
 
 import openai
 from pydantic import BaseModel, ValidationError
@@ -8,6 +9,7 @@ from pydantic import BaseModel, ValidationError
 from altamira_gen.config import Settings
 from altamira_gen.llm._json_extract import extract_json
 from altamira_gen.llm._retry import with_retry
+from altamira_gen.llm._schema import normalize_openai_strict_schema
 from altamira_gen.llm.exceptions import (
     LLMAuthError,
     LLMConfigError,
@@ -22,7 +24,7 @@ logger = logging.getLogger(__name__)
 
 
 class OpenAIProvider:
-    """Proveedor que usa la Responses API de OpenAI con salida estructurada Pydantic."""
+    """Proveedor que usa Chat Completions API de OpenAI con Structured Outputs (strict mode)."""
 
     def __init__(self, settings: Settings) -> None:
         if not settings.openai_api_key:
@@ -62,18 +64,30 @@ class OpenAIProvider:
         response_model: type[BaseModel],
         temperature: float,
     ) -> BaseModel:
+        schema = response_model.model_json_schema()
+        normalized: dict[str, Any] = normalize_openai_strict_schema(schema)
+
         logger.debug(
-            "OpenAI Responses API — modelo=%s temperatura=%.2f schema=%s",
+            "OpenAI Chat Completions — modelo=%s temperatura=%.2f schema=%s",
             self._model,
             temperature,
             response_model.__name__,
         )
         try:
-            response = self._client.responses.parse(
+            response = self._client.chat.completions.create(
                 model=self._model,
-                instructions=system_prompt,
-                input=user_prompt,
-                text_format=response_model,
+                messages=[
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt},
+                ],
+                response_format={  # type: ignore[arg-type]
+                    "type": "json_schema",
+                    "json_schema": {
+                        "name": response_model.__name__,
+                        "strict": True,
+                        "schema": normalized,
+                    },
+                },
                 temperature=temperature,
             )
         except openai.APITimeoutError as exc:
@@ -91,18 +105,10 @@ class OpenAIProvider:
                 f"Error HTTP {exc.status_code} de OpenAI", exc.status_code
             ) from exc
 
-        # Intento 1: salida estructurada nativa del SDK
-        if response.output_parsed is not None:
-            logger.debug("Respuesta con salida estructurada nativa.")
-            return response.output_parsed  # type: ignore[return-value]
-
-        # Intento 2: extracción desde texto plano + validación Pydantic
-        raw_text = response.output_text or ""
-        logger.debug(
-            "output_parsed=None; extrayendo JSON desde output_text (%d chars).", len(raw_text)
-        )
+        content = response.choices[0].message.content or ""
+        logger.debug("Respuesta recibida (%d chars).", len(content))
         try:
-            data = extract_json(raw_text)
+            data = extract_json(content)
         except LLMInvalidJSONError:
             raise
         try:

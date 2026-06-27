@@ -81,9 +81,22 @@ Versionado: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - `FINAL_AUDIT_REPORT.md` — auditoría formal, estado APROBADO
 - Documentación completa en `docs/`
 
+**Fix OpenAI Structured Outputs (HTTP 400)**
+- `TestCase` modelo Pydantic reemplaza `dict[str, str]` en `RuleSemantic.test_cases`
+- `normalize_openai_strict_schema()` en `src/altamira_gen/llm/_schema.py`
+- `OpenAIProvider` migrado a `chat.completions.create()` con schema normalizado explícito
+- 13 tests nuevos: schema normalization + provider con la nueva API
+
+**Fix generate — pipeline completa con proveedor LLM real**
+- Bug: toda la pipeline (Fases 5-8) estaba dentro de `if semantic_fixtures is not None:`
+- Sin `--semantic-fixtures`, el comando terminaba con exit 0 después del blueprint sin generar ZIP
+- Fix: la pipeline ahora siempre se ejecuta, independientemente de `--semantic-fixtures`
+- Fix: exit code 1 cuando hay errores de validación (no ZIP creado)
+- 7 tests nuevos en `test_cli.py`: pipeline completa, exit codes, `--output`, provider mock
+
 ### Tests
 
-- 820 tests unitarios e integración (sin llamadas LLM reales)
+- 840 tests unitarios e integración (sin llamadas LLM reales)
 - Smoke test PASS para los cuatro perfiles: BAJA, MEDIA, ALTA, MUY_ALTA
 - Matriz original: OK (todos los perfiles dentro de rangos oficiales)
 

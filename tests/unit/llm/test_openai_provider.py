@@ -45,6 +45,13 @@ def _make_provider(settings: Settings | None = None) -> tuple[OpenAIProvider, Ma
         return provider, mock_client
 
 
+def _ok_response(json_str: str) -> MagicMock:
+    """Mock de ChatCompletion con content listo para parsear."""
+    mock_response = MagicMock()
+    mock_response.choices[0].message.content = json_str
+    return mock_response
+
+
 # ---------------------------------------------------------------------------
 # Constructor
 # ---------------------------------------------------------------------------
@@ -66,30 +73,31 @@ def test_constructor_never_logs_key(caplog: pytest.LogCaptureFixture) -> None:
 
 
 # ---------------------------------------------------------------------------
-# generate_json — éxito con output_parsed nativo
+# generate_json — éxito
 # ---------------------------------------------------------------------------
 
 
 def test_generate_json_returns_parsed_model() -> None:
     provider, mock_client = _make_provider()
-    expected = _SimpleModel(result="ok", score=1)
-    mock_response = MagicMock()
-    mock_response.output_parsed = expected
-    mock_client.responses.parse.return_value = mock_response
+    mock_client.chat.completions.create.return_value = _ok_response(
+        '{"result": "ok", "score": 1}'
+    )
 
     result = provider.generate_json(
         system_prompt="sys",
         user_prompt="usr",
         response_model=_SimpleModel,
     )
-    assert result == expected
+    assert isinstance(result, _SimpleModel)
+    assert result.result == "ok"
+    assert result.score == 1
 
 
 def test_generate_json_passes_correct_params() -> None:
     provider, mock_client = _make_provider()
-    mock_response = MagicMock()
-    mock_response.output_parsed = _SimpleModel(result="x")
-    mock_client.responses.parse.return_value = mock_response
+    mock_client.chat.completions.create.return_value = _ok_response(
+        '{"result": "x", "score": 0}'
+    )
 
     provider.generate_json(
         system_prompt="mi sistema",
@@ -98,42 +106,60 @@ def test_generate_json_passes_correct_params() -> None:
         temperature=0.1,
     )
 
-    call_kwargs = mock_client.responses.parse.call_args.kwargs
-    assert call_kwargs["instructions"] == "mi sistema"
-    assert call_kwargs["input"] == "mi usuario"
-    assert call_kwargs["text_format"] is _SimpleModel
-    assert call_kwargs["temperature"] == pytest.approx(0.1)
+    call_kwargs = mock_client.chat.completions.create.call_args.kwargs
     assert call_kwargs["model"] == "gpt-4o"
+    assert call_kwargs["messages"][0] == {"role": "system", "content": "mi sistema"}
+    assert call_kwargs["messages"][1] == {"role": "user", "content": "mi usuario"}
+    assert call_kwargs["response_format"]["type"] == "json_schema"
+    assert call_kwargs["response_format"]["json_schema"]["name"] == "_SimpleModel"
+    assert call_kwargs["response_format"]["json_schema"]["strict"] is True
+    assert "schema" in call_kwargs["response_format"]["json_schema"]
+    assert call_kwargs["temperature"] == pytest.approx(0.1)
 
 
-# ---------------------------------------------------------------------------
-# generate_json — fallback a output_text + extracción JSON
-# ---------------------------------------------------------------------------
-
-
-def test_generate_json_falls_back_to_output_text() -> None:
+def test_generate_json_schema_has_additional_properties_false() -> None:
+    """El schema enviado a OpenAI debe tener additionalProperties: false en la raíz."""
     provider, mock_client = _make_provider()
-    mock_response = MagicMock()
-    mock_response.output_parsed = None
-    mock_response.output_text = '{"result": "fallback", "score": 5}'
-    mock_client.responses.parse.return_value = mock_response
+    mock_client.chat.completions.create.return_value = _ok_response(
+        '{"result": "ok", "score": 0}'
+    )
+
+    provider.generate_json(
+        system_prompt="s",
+        user_prompt="u",
+        response_model=_SimpleModel,
+    )
+
+    call_kwargs = mock_client.chat.completions.create.call_args.kwargs
+    sent_schema = call_kwargs["response_format"]["json_schema"]["schema"]
+    assert sent_schema.get("additionalProperties") is False
+    assert set(sent_schema.get("required", [])) == set(sent_schema.get("properties", {}).keys())
+
+
+# ---------------------------------------------------------------------------
+# generate_json — parseo de contenido JSON
+# ---------------------------------------------------------------------------
+
+
+def test_generate_json_parses_json_from_content() -> None:
+    provider, mock_client = _make_provider()
+    mock_client.chat.completions.create.return_value = _ok_response(
+        '{"result": "parsed", "score": 5}'
+    )
 
     result = provider.generate_json(
         system_prompt="s", user_prompt="u", response_model=_SimpleModel
     )
     assert isinstance(result, _SimpleModel)
-    assert result.result == "fallback"
+    assert result.result == "parsed"
     assert result.score == 5
 
 
-def test_generate_json_fallback_invalid_json_raises() -> None:
+def test_generate_json_invalid_json_raises() -> None:
     from altamira_gen.llm.exceptions import LLMInvalidJSONError
 
     provider, mock_client = _make_provider()
-    mock_response = MagicMock()
-    mock_response.output_parsed = None
-    mock_response.output_text = "not json at all"
-    mock_client.responses.parse.return_value = mock_response
+    mock_client.chat.completions.create.return_value = _ok_response("not json at all")
 
     with pytest.raises(LLMInvalidJSONError):
         provider.generate_json(
@@ -141,14 +167,12 @@ def test_generate_json_fallback_invalid_json_raises() -> None:
         )
 
 
-def test_generate_json_fallback_schema_mismatch_raises() -> None:
+def test_generate_json_schema_mismatch_raises() -> None:
     provider, mock_client = _make_provider()
-    mock_response = MagicMock()
-    mock_response.output_parsed = None
-    mock_response.output_text = '{"unexpected_field": 99}'
-    mock_client.responses.parse.return_value = mock_response
+    mock_client.chat.completions.create.return_value = _ok_response(
+        '{"unexpected_field": 99}'
+    )
 
-    # _SimpleModel.result es requerido — JSON sin "result" debe fallar validación
     with pytest.raises(LLMSchemaError):
         provider.generate_json(
             system_prompt="s", user_prompt="u", response_model=_SimpleModel
@@ -157,10 +181,9 @@ def test_generate_json_fallback_schema_mismatch_raises() -> None:
 
 def test_generate_json_from_markdown_block() -> None:
     provider, mock_client = _make_provider()
-    mock_response = MagicMock()
-    mock_response.output_parsed = None
-    mock_response.output_text = '```json\n{"result": "md", "score": 7}\n```'
-    mock_client.responses.parse.return_value = mock_response
+    mock_client.chat.completions.create.return_value = _ok_response(
+        '```json\n{"result": "md", "score": 7}\n```'
+    )
 
     result = provider.generate_json(
         system_prompt="s", user_prompt="u", response_model=_SimpleModel
@@ -176,7 +199,9 @@ def test_generate_json_from_markdown_block() -> None:
 
 def test_timeout_raises_llm_timeout_error() -> None:
     provider, mock_client = _make_provider()
-    mock_client.responses.parse.side_effect = openai.APITimeoutError(request=MagicMock())
+    mock_client.chat.completions.create.side_effect = openai.APITimeoutError(
+        request=MagicMock()
+    )
 
     with pytest.raises(LLMTimeoutError):
         provider.generate_json(system_prompt="s", user_prompt="u", response_model=_SimpleModel)
@@ -184,7 +209,9 @@ def test_timeout_raises_llm_timeout_error() -> None:
 
 def test_connection_error_raises_llm_connection_error() -> None:
     provider, mock_client = _make_provider()
-    mock_client.responses.parse.side_effect = openai.APIConnectionError(request=MagicMock())
+    mock_client.chat.completions.create.side_effect = openai.APIConnectionError(
+        request=MagicMock()
+    )
 
     with pytest.raises(LLMConnectionError):
         provider.generate_json(system_prompt="s", user_prompt="u", response_model=_SimpleModel)
@@ -192,7 +219,7 @@ def test_connection_error_raises_llm_connection_error() -> None:
 
 def test_auth_error_raises_llm_auth_error() -> None:
     provider, mock_client = _make_provider()
-    mock_client.responses.parse.side_effect = openai.AuthenticationError(
+    mock_client.chat.completions.create.side_effect = openai.AuthenticationError(
         message="Invalid API key",
         response=MagicMock(status_code=401, headers={}),
         body={},
@@ -204,7 +231,7 @@ def test_auth_error_raises_llm_auth_error() -> None:
 
 def test_rate_limit_raises_llm_http_error_429() -> None:
     provider, mock_client = _make_provider()
-    mock_client.responses.parse.side_effect = openai.RateLimitError(
+    mock_client.chat.completions.create.side_effect = openai.RateLimitError(
         message="rate limit",
         response=MagicMock(status_code=429, headers={}),
         body={},
@@ -217,7 +244,7 @@ def test_rate_limit_raises_llm_http_error_429() -> None:
 
 def test_internal_server_error_raises_llm_http_error_500() -> None:
     provider, mock_client = _make_provider()
-    mock_client.responses.parse.side_effect = openai.InternalServerError(
+    mock_client.chat.completions.create.side_effect = openai.InternalServerError(
         message="internal error",
         response=MagicMock(status_code=500, headers={}),
         body={},
@@ -230,7 +257,7 @@ def test_internal_server_error_raises_llm_http_error_500() -> None:
 
 def test_bad_request_raises_llm_http_error_400() -> None:
     provider, mock_client = _make_provider()
-    mock_client.responses.parse.side_effect = openai.BadRequestError(
+    mock_client.chat.completions.create.side_effect = openai.BadRequestError(
         message="bad request",
         response=MagicMock(status_code=400, headers={}),
         body={},
@@ -251,11 +278,8 @@ def test_retries_on_timeout_then_succeeds() -> None:
     cfg = _settings(llm_max_retries=2)
     provider, mock_client = _make_provider(cfg)
 
-    expected = _SimpleModel(result="retry_ok")
-    ok_response = MagicMock()
-    ok_response.output_parsed = expected
-
-    mock_client.responses.parse.side_effect = [
+    ok_response = _ok_response('{"result": "retry_ok", "score": 0}')
+    mock_client.chat.completions.create.side_effect = [
         openai.APITimeoutError(request=MagicMock()),
         ok_response,
     ]
@@ -263,19 +287,16 @@ def test_retries_on_timeout_then_succeeds() -> None:
     result = provider.generate_json(
         system_prompt="s", user_prompt="u", response_model=_SimpleModel
     )
-    assert result == expected
-    assert mock_client.responses.parse.call_count == 2
+    assert result.result == "retry_ok"
+    assert mock_client.chat.completions.create.call_count == 2
 
 
 def test_retries_on_http_429_then_succeeds() -> None:
     cfg = _settings(llm_max_retries=2)
     provider, mock_client = _make_provider(cfg)
 
-    expected = _SimpleModel(result="retry_429")
-    ok_response = MagicMock()
-    ok_response.output_parsed = expected
-
-    mock_client.responses.parse.side_effect = [
+    ok_response = _ok_response('{"result": "retry_429", "score": 0}')
+    mock_client.chat.completions.create.side_effect = [
         openai.RateLimitError(
             message="limit", response=MagicMock(status_code=429, headers={}), body={}
         ),
@@ -285,8 +306,8 @@ def test_retries_on_http_429_then_succeeds() -> None:
     result = provider.generate_json(
         system_prompt="s", user_prompt="u", response_model=_SimpleModel
     )
-    assert result == expected
-    assert mock_client.responses.parse.call_count == 2
+    assert result.result == "retry_429"
+    assert mock_client.chat.completions.create.call_count == 2
 
 
 def test_no_retry_on_auth_error() -> None:
@@ -294,7 +315,7 @@ def test_no_retry_on_auth_error() -> None:
     cfg = _settings(llm_max_retries=3)
     provider, mock_client = _make_provider(cfg)
 
-    mock_client.responses.parse.side_effect = openai.AuthenticationError(
+    mock_client.chat.completions.create.side_effect = openai.AuthenticationError(
         message="invalid key",
         response=MagicMock(status_code=401, headers={}),
         body={},
@@ -303,7 +324,7 @@ def test_no_retry_on_auth_error() -> None:
     with pytest.raises(LLMAuthError):
         provider.generate_json(system_prompt="s", user_prompt="u", response_model=_SimpleModel)
 
-    assert mock_client.responses.parse.call_count == 1
+    assert mock_client.chat.completions.create.call_count == 1
 
 
 def test_retries_on_http_500() -> None:
@@ -311,11 +332,8 @@ def test_retries_on_http_500() -> None:
     cfg = _settings(llm_max_retries=2)
     provider, mock_client = _make_provider(cfg)
 
-    expected = _SimpleModel(result="ok_after_500")
-    ok_response = MagicMock()
-    ok_response.output_parsed = expected
-
-    mock_client.responses.parse.side_effect = [
+    ok_response = _ok_response('{"result": "ok_after_500", "score": 0}')
+    mock_client.chat.completions.create.side_effect = [
         openai.InternalServerError(
             message="oops", response=MagicMock(status_code=500, headers={}), body={}
         ),
@@ -325,19 +343,21 @@ def test_retries_on_http_500() -> None:
     result = provider.generate_json(
         system_prompt="s", user_prompt="u", response_model=_SimpleModel
     )
-    assert result == expected
+    assert result.result == "ok_after_500"
 
 
 def test_exhausted_retries_raises_last_error() -> None:
     cfg = _settings(llm_max_retries=2)
     provider, mock_client = _make_provider(cfg)
 
-    mock_client.responses.parse.side_effect = openai.APITimeoutError(request=MagicMock())
+    mock_client.chat.completions.create.side_effect = openai.APITimeoutError(
+        request=MagicMock()
+    )
 
     with pytest.raises(LLMTimeoutError):
         provider.generate_json(system_prompt="s", user_prompt="u", response_model=_SimpleModel)
 
-    assert mock_client.responses.parse.call_count == 3  # 1 + 2 reintentos
+    assert mock_client.chat.completions.create.call_count == 3  # 1 + 2 reintentos
 
 
 # ---------------------------------------------------------------------------
@@ -348,9 +368,9 @@ def test_exhausted_retries_raises_last_error() -> None:
 def test_api_key_not_in_logs(caplog: pytest.LogCaptureFixture) -> None:
     cfg = _settings(openai_api_key="sk-SECRET-KEY-12345")
     provider, mock_client = _make_provider(cfg)
-    ok_response = MagicMock()
-    ok_response.output_parsed = _SimpleModel(result="x")
-    mock_client.responses.parse.return_value = ok_response
+    mock_client.chat.completions.create.return_value = _ok_response(
+        '{"result": "x", "score": 0}'
+    )
 
     with caplog.at_level(logging.DEBUG, logger="altamira_gen"):
         provider.generate_json(system_prompt="s", user_prompt="u", response_model=_SimpleModel)

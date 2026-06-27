@@ -1,6 +1,8 @@
 """Pruebas unitarias de la CLI de Altamira Gen."""
 
 import zipfile
+from collections.abc import Generator
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 from unittest.mock import MagicMock, patch
@@ -11,34 +13,10 @@ from altamira_gen.cli import app
 from altamira_gen.domain.blueprint import PackageBlueprint
 from altamira_gen.domain.models import ArtifactCounts, ComplexityLevel
 
-
-def _make_valid_zip(path: Path) -> Path:
-    with zipfile.ZipFile(path, "w") as zf:
-        zf.writestr(
-            "manifest.xml",
-            '<?xml version="1.0"?>'
-            "<paquete>"
-            "<metadata>"
-            "<run_id>r1</run_id>"
-            "<complejidad>BAJA</complejidad>"
-            "</metadata>"
-            "<metricas>"
-            "<total_loc>10000</total_loc>"
-            "<ciclomatica_mediana>8.00</ciclomatica_mediana>"
-            "<acoplamiento_total>15</acoplamiento_total>"
-            "<total_programas>3</total_programas>"
-            "<total_copybooks>4</total_copybooks>"
-            "<total_tablas>2</total_tablas>"
-            "<clasificacion>BAJA</clasificacion>"
-            "</metricas>"
-            "</paquete>",
-        )
-    return path
-
 runner = CliRunner()
 
 # ---------------------------------------------------------------------------
-# Helper: blueprint falso mínimo para mockear FunctionalPlanner
+# Blueprint falso mínimo
 # ---------------------------------------------------------------------------
 
 _FAKE_COUNTS = ArtifactCounts(
@@ -64,7 +42,7 @@ _FAKE_BLUEPRINT = PackageBlueprint(
 )
 
 
-def _patch_planner(blueprint: PackageBlueprint = _FAKE_BLUEPRINT):
+def _patch_planner(blueprint: PackageBlueprint = _FAKE_BLUEPRINT) -> Any:
     """Patch FunctionalPlanner en el módulo cli para evitar llamadas LLM."""
     mock_planner = MagicMock()
     mock_planner.create_blueprint.return_value = blueprint
@@ -72,8 +50,103 @@ def _patch_planner(blueprint: PackageBlueprint = _FAKE_BLUEPRINT):
     return patch("altamira_gen.cli.FunctionalPlanner", return_value=mock_planner)
 
 
+@contextmanager
+def _patch_pipeline(
+    has_validation_errors: bool = False,
+) -> Generator[dict[str, Any], None, None]:
+    """
+    Mockea las Fases 5-8 (Phase5Service, Phase6Service, RepairCoordinator, PackageBuilder)
+    para aislar el comportamiento del comando generate sin ejecutar la pipeline real.
+    """
+    fake_ws = Path("/fake/workspace/run-test-cli-001")
+    fake_zip = Path("/fake/output/packages/PAQ_TEST_BAJA.zip")
+    fake_metrics = Path("/fake/runs/run-test-cli-001/metrics.json")
+
+    p5_result = MagicMock()
+    p5_result.workspace = fake_ws
+    p5_result.artifact_counts = {"COBOL_PROGRAM": 2, "COPYBOOK": 1}
+    p5_result.semantic_models_loaded = 2
+    p5_result.total_artifacts = 3
+    p5_result.built_models = {}
+
+    p6_result = MagicMock()
+    p6_result.initial_metrics.total_business_loc = 5000
+    p6_result.initial_metrics.median_cyclomatic = 8.0
+    p6_result.initial_metrics.total_coupling = 10
+    p6_result.initial_metrics.package_classification.value = "BAJA"
+    p6_result.iterations_run = 1
+    p6_result.metrics.total_business_loc = 5000
+    p6_result.metrics.median_cyclomatic = 8.0
+    p6_result.metrics.total_coupling = 10
+    p6_result.metrics.package_classification.value = "BAJA"
+    p6_result.metrics_path = fake_metrics
+
+    repair_out = MagicMock()
+    repair_out.final_report.has_errors = has_validation_errors
+    repair_out.final_report.error_count = 2 if has_validation_errors else 0
+    repair_out.final_report.warning_count = 0
+    repair_out.cycles_run = 1
+
+    pkg_result = MagicMock()
+    pkg_result.zip_path = fake_zip
+    pkg_result.zip_sha256 = "abc123deadbeef"
+    pkg_result.result_path = Path("/fake/runs/run-test-cli-001/result.json")
+
+    with (
+        patch("altamira_gen.cli.Phase5Service") as mock_p5,
+        patch("altamira_gen.cli.Phase6Service") as mock_p6,
+        patch("altamira_gen.cli.ArtifactRegistry"),
+        patch("altamira_gen.cli.RepairCoordinator") as mock_repair,
+        patch("altamira_gen.cli.PackageBuilder") as mock_pkg,
+    ):
+        mock_p5.return_value.run.return_value = p5_result
+        mock_p6.return_value.run.return_value = p6_result
+        mock_repair.return_value.run.return_value = repair_out
+        mock_pkg.return_value.build.return_value = pkg_result
+        yield {
+            "MockP5": mock_p5,
+            "MockP6": mock_p6,
+            "MockRepair": mock_repair,
+            "MockPkg": mock_pkg,
+            "p5_result": p5_result,
+            "p6_result": p6_result,
+            "repair_out": repair_out,
+            "pkg_result": pkg_result,
+            "zip_path": fake_zip,
+        }
+
+
 # ---------------------------------------------------------------------------
-# generate
+# Helpers para ZIP de validate/inspect
+# ---------------------------------------------------------------------------
+
+
+def _make_valid_zip(path: Path) -> Path:
+    with zipfile.ZipFile(path, "w") as zf:
+        zf.writestr(
+            "manifest.xml",
+            '<?xml version="1.0"?>'
+            "<paquete>"
+            "<metadata>"
+            "<run_id>r1</run_id>"
+            "<complejidad>BAJA</complejidad>"
+            "</metadata>"
+            "<metricas>"
+            "<total_loc>10000</total_loc>"
+            "<ciclomatica_mediana>8.00</ciclomatica_mediana>"
+            "<acoplamiento_total>15</acoplamiento_total>"
+            "<total_programas>3</total_programas>"
+            "<total_copybooks>4</total_copybooks>"
+            "<total_tablas>2</total_tablas>"
+            "<clasificacion>BAJA</clasificacion>"
+            "</metricas>"
+            "</paquete>",
+        )
+    return path
+
+
+# ---------------------------------------------------------------------------
+# generate — argumentos requeridos
 # ---------------------------------------------------------------------------
 
 
@@ -87,23 +160,49 @@ def test_generate_requires_unit() -> None:
     assert result.exit_code != 0
 
 
+def test_generate_invalid_complexity() -> None:
+    result = runner.invoke(
+        app, ["generate", "--complexity", "INVALIDA", "--unit", "Préstamos"]
+    )
+    assert result.exit_code != 0
+
+
+# ---------------------------------------------------------------------------
+# generate — pipeline completa (Fases 5-8 mockeadas)
+# ---------------------------------------------------------------------------
+
+
 def test_generate_baja_success() -> None:
-    with _patch_planner():
+    with _patch_planner(), _patch_pipeline():
         result = runner.invoke(app, ["generate", "--complexity", "BAJA", "--unit", "Préstamos"])
-    assert result.exit_code == 0
+    assert result.exit_code == 0, result.output
     assert "Generación iniciada" in result.output
     assert "BAJA" in result.output
     assert "Préstamos" in result.output
+    assert "Generación completada" in result.output
+
+
+def test_generate_prints_zip_and_sha256() -> None:
+    """El comando debe imprimir ZIP y SHA-256 tras completar exitosamente."""
+    with _patch_planner(), _patch_pipeline() as ctx:
+        result = runner.invoke(app, ["generate", "--complexity", "BAJA", "--unit", "Test"])
+    assert result.exit_code == 0, result.output
+    assert "ZIP" in result.output
+    assert ctx["zip_path"].name in result.output or "PAQ_TEST" in result.output
+    assert "SHA-256" in result.output or "abc123deadbeef" in result.output
 
 
 def test_generate_all_complexity_levels() -> None:
     for level in ["BAJA", "MEDIA", "ALTA", "MUY_ALTA"]:
         bp = PackageBlueprint(
-            id="bp-test", run_id="run-test",
-            complexity=ComplexityLevel(level), unit_name="Cuentas", module_code="CUE",
+            id="bp-test",
+            run_id="run-test",
+            complexity=ComplexityLevel(level),
+            unit_name="Cuentas",
+            module_code="CUE",
             counts=_FAKE_COUNTS,
         )
-        with _patch_planner(bp):
+        with _patch_planner(bp), _patch_pipeline():
             result = runner.invoke(
                 app, ["generate", "--complexity", level, "--unit", "Cuentas"]
             )
@@ -112,7 +211,7 @@ def test_generate_all_complexity_levels() -> None:
 
 
 def test_generate_with_seed() -> None:
-    with _patch_planner():
+    with _patch_planner(), _patch_pipeline():
         result = runner.invoke(
             app, ["generate", "--complexity", "MEDIA", "--unit", "Cajas", "--seed", "42"]
         )
@@ -120,15 +219,8 @@ def test_generate_with_seed() -> None:
     assert "seed=42" in result.output
 
 
-def test_generate_invalid_complexity() -> None:
-    result = runner.invoke(
-        app, ["generate", "--complexity", "INVALIDA", "--unit", "Préstamos"]
-    )
-    assert result.exit_code != 0
-
-
 def test_generate_with_module_code() -> None:
-    with _patch_planner():
+    with _patch_planner(), _patch_pipeline():
         result = runner.invoke(
             app,
             ["generate", "--complexity", "BAJA", "--unit", "Préstamos", "--module-code", "PRE"],
@@ -138,11 +230,10 @@ def test_generate_with_module_code() -> None:
 
 
 def test_generate_with_blueprint_file(tmp_path: Path) -> None:
-    # Usa el fixture real para que PackageBlueprint.model_validate_json no falle
     fixture = (
         Path(__file__).parents[1] / "fixtures" / "blueprints" / "prestamos_baja.json"
     )
-    with _patch_planner():
+    with _patch_planner(), _patch_pipeline():
         result = runner.invoke(
             app,
             [
@@ -160,12 +251,101 @@ def test_generate_with_blueprint_file(tmp_path: Path) -> None:
 
 
 def test_generate_does_not_expose_seed_as_key() -> None:
-    with _patch_planner():
+    with _patch_planner(), _patch_pipeline():
         result = runner.invoke(
             app, ["generate", "--complexity", "BAJA", "--unit", "Test", "--seed", "99999"]
         )
     assert result.exit_code == 0
     assert "sk-" not in result.output
+
+
+# ---------------------------------------------------------------------------
+# generate — flujo con proveedor equivalente a OpenAI (sin fixtures semánticos)
+# ---------------------------------------------------------------------------
+
+
+def test_generate_provider_mock_runs_full_pipeline() -> None:
+    """Sin --semantic-fixtures el pipeline completo (Fases 5-8) debe ejecutarse."""
+    with _patch_planner(), _patch_pipeline() as ctx:
+        result = runner.invoke(
+            app,
+            [
+                "generate",
+                "--complexity", "BAJA",
+                "--unit", "Préstamos",
+                "--provider", "openai",
+                "--seed", "123",
+            ],
+        )
+    assert result.exit_code == 0, result.output
+    # Verificar que Phase5, Phase6, RepairCoordinator y PackageBuilder fueron llamados
+    ctx["MockP5"].return_value.run.assert_called_once()
+    ctx["MockP6"].return_value.run.assert_called_once()
+    ctx["MockRepair"].return_value.run.assert_called_once()
+    ctx["MockPkg"].return_value.build.assert_called_once()
+    assert "Generación completada" in result.output
+
+
+def test_generate_provider_mock_no_semantic_fixtures_reaches_zip() -> None:
+    """El branch sin --semantic-fixtures debe llegar a ZIP."""
+    with _patch_planner(), _patch_pipeline() as ctx:
+        result = runner.invoke(
+            app,
+            ["generate", "--complexity", "BAJA", "--unit", "Préstamos"],
+        )
+    assert result.exit_code == 0, result.output
+    assert "ZIP" in result.output or str(ctx["zip_path"]) in result.output
+
+
+def test_generate_output_dir_passed_to_package_builder(tmp_path: Path) -> None:
+    """El --output pasado en CLI debe llegar a PackageBuilder."""
+    out_dir = tmp_path / "myoutput"
+    with _patch_planner(), _patch_pipeline() as ctx:
+        result = runner.invoke(
+            app,
+            [
+                "generate",
+                "--complexity", "BAJA",
+                "--unit", "Test",
+                "--output", str(out_dir),
+            ],
+        )
+    assert result.exit_code == 0, result.output
+    # PackageBuilder recibe output_dir = out_dir
+    call_kwargs = ctx["MockPkg"].call_args.kwargs
+    assert call_kwargs.get("output_dir") == out_dir
+
+
+# ---------------------------------------------------------------------------
+# generate — fallo cuando validación tiene errores (no ZIP)
+# ---------------------------------------------------------------------------
+
+
+def test_generate_exits_1_when_validation_errors() -> None:
+    """Si la validación tiene errores, el comando debe salir con código 1 sin ZIP."""
+    with _patch_planner(), _patch_pipeline(has_validation_errors=True):
+        result = runner.invoke(
+            app, ["generate", "--complexity", "BAJA", "--unit", "Test"]
+        )
+    assert result.exit_code == 1
+    assert "Empaquetado omitido" in result.output or "errores" in result.output
+
+
+def test_generate_exits_1_when_validation_errors_no_zip_message() -> None:
+    """Con errores de validación no debe aparecer mensaje de ZIP creado."""
+    with _patch_planner(), _patch_pipeline(has_validation_errors=True):
+        result = runner.invoke(
+            app, ["generate", "--complexity", "BAJA", "--unit", "Test"]
+        )
+    assert result.exit_code == 1
+    assert "Generación completada" not in result.output
+
+
+def test_generate_package_builder_not_called_when_validation_errors() -> None:
+    """PackageBuilder nunca debe llamarse cuando hay errores de validación."""
+    with _patch_planner(), _patch_pipeline(has_validation_errors=True) as ctx:
+        runner.invoke(app, ["generate", "--complexity", "BAJA", "--unit", "Test"])
+    ctx["MockPkg"].return_value.build.assert_not_called()
 
 
 # ---------------------------------------------------------------------------
@@ -253,13 +433,6 @@ _FAKE_STATUS_NO_KEYS = {
 }
 
 
-def _mock_providers(status: dict) -> "tuple[Any, Any]":
-    """Helper: retorna dos patches para aislar el comando providers."""
-    p_get = patch("altamira_gen.cli.get_settings")
-    p_status = patch("altamira_gen.cli.provider_status", return_value=status)
-    return p_get, p_status
-
-
 def test_providers_shows_provider_info() -> None:
     with patch("altamira_gen.cli.get_settings"), patch(
         "altamira_gen.cli.provider_status", return_value=_FAKE_STATUS_OPENAI_READY
@@ -304,12 +477,10 @@ def test_providers_shows_sanitized_url() -> None:
         result = runner.invoke(app, ["providers"])
     assert result.exit_code == 0
     assert "https://gateway.pwc.example.com" in result.output
-    # No debe mostrar rutas ni tokens en la URL
     assert "/v1" not in result.output
 
 
 def test_providers_does_not_expose_raw_keys() -> None:
-    # Con clave configurada el output debe mostrar asteriscos, nunca el valor real
     with patch("altamira_gen.cli.get_settings"), patch(
         "altamira_gen.cli.provider_status", return_value=_FAKE_STATUS_OPENAI_READY
     ):
@@ -345,5 +516,4 @@ def test_providers_does_not_call_openai_api() -> None:
 
 def test_app_no_args_shows_help() -> None:
     result = runner.invoke(app, [])
-    # Sin argumentos muestra el help (exit 0 con typer no_args_is_help)
     assert "generate" in result.output or result.exit_code in (0, 2)

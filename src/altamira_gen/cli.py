@@ -143,146 +143,145 @@ def generate(
     typer.echo(f"[altamira-gen] Programas: {num_progs}")
     typer.echo(f"[altamira-gen] Reglas: {len(blueprint.rules)}")
 
-    # Fase 5: render del workspace cuando se proporcionan fixtures semánticos
-    if semantic_fixtures is not None:
-        run_dir = runs_dir / run_id
-        workspace_dir = output / "workspace" / run_id
+    # Fase 5: render del workspace
+    run_dir = runs_dir / run_id
+    workspace_dir = output / "workspace" / run_id
 
-        service = Phase5Service(
+    service = Phase5Service(
+        blueprint=blueprint,
+        run_dir=run_dir,
+        fixture_dir=semantic_fixtures,
+        seed=effective_seed,
+        workspace_dir=workspace_dir,
+    )
+    try:
+        result = service.run()
+    except Phase5Error as exc:
+        typer.echo(f"[altamira-gen] ERROR Fase 5: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    except Exception as exc:
+        typer.echo(f"[altamira-gen] ERROR inesperado en render: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+
+    typer.echo("[altamira-gen] Registry construido")
+    typer.echo(
+        f"[altamira-gen] Modelos semánticos preparados "
+        f"({result.semantic_models_loaded} programas)"
+    )
+    typer.echo(
+        f"[altamira-gen] Artefactos renderizados ({result.total_artifacts} total)"
+    )
+    for art_type, count in sorted(result.artifact_counts.items()):
+        typer.echo(f"[altamira-gen]   {art_type}: {count}")
+    typer.echo(f"[altamira-gen] Workspace: {result.workspace}")
+
+    # Fase 6: métricas y expansión
+    try:
+        registry = ArtifactRegistry(blueprint)
+        phase6 = Phase6Service(
             blueprint=blueprint,
-            run_dir=run_dir,
-            fixture_dir=semantic_fixtures,
+            registry=registry,
+            workspace=result.workspace,
+            profile=profile,
+            models=result.built_models,
             seed=effective_seed,
-            workspace_dir=workspace_dir,
         )
-        try:
-            result = service.run()
-        except Phase5Error as exc:
-            typer.echo(f"[altamira-gen] ERROR Fase 5: {exc}", err=True)
-            raise typer.Exit(code=1) from exc
-        except Exception as exc:
-            typer.echo(f"[altamira-gen] ERROR inesperado en render: {exc}", err=True)
-            raise typer.Exit(code=1) from exc
+        metrics_result = phase6.run(run_dir)
+    except Exception as exc:
+        typer.echo(f"[altamira-gen] ERROR Fase 6: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
 
-        typer.echo("[altamira-gen] Registry construido")
+    # Métricas iniciales
+    im = metrics_result.initial_metrics
+    typer.echo(
+        f"[altamira-gen] Métricas iniciales: "
+        f"LOC={im.total_business_loc}, "
+        f"ciclomática-mediana={im.median_cyclomatic:.1f}, "
+        f"acoplamiento={im.total_coupling}, "
+        f"clasificación={im.package_classification.value}"
+    )
+    typer.echo(
+        f"[altamira-gen] Expansión: {metrics_result.iterations_run} iteración(es)"
+    )
+
+    # Métricas finales
+    fm = metrics_result.metrics
+    classification_matches = blueprint.complexity == fm.package_classification
+    coincide_str = "sí" if classification_matches else "no"
+    typer.echo(
+        f"[altamira-gen] Métricas finales: "
+        f"LOC={fm.total_business_loc}, "
+        f"ciclomática-mediana={fm.median_cyclomatic:.1f}, "
+        f"acoplamiento={fm.total_coupling}"
+    )
+    typer.echo(
+        f"[altamira-gen]   clasificación calculada={fm.package_classification.value}, "
+        f"solicitada={blueprint.complexity.value}, "
+        f"coincide={coincide_str}"
+    )
+    typer.echo(f"[altamira-gen] metrics.json: {metrics_result.metrics_path}")
+
+    # Fase 7: validación y reparación
+    try:
+        repair_coord = RepairCoordinator(
+            blueprint=blueprint,
+            registry=registry,
+            workspace=result.workspace,
+            run_dir=run_dir,
+            llm=llm_provider,
+            metrics_path=metrics_result.metrics_path,
+        )
+        repair_outcome = repair_coord.run()
+    except Exception as exc:
+        typer.echo(f"[altamira-gen] ERROR Fase 7: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+
+    final_report = repair_outcome.final_report
+    if final_report.has_errors:
         typer.echo(
-            f"[altamira-gen] Modelos semánticos preparados "
-            f"({result.semantic_models_loaded} programas)"
+            f"[altamira-gen] Validación: {final_report.error_count} errores, "
+            f"{final_report.warning_count} warnings — hay errores sin resolver",
+            err=True,
         )
+    else:
         typer.echo(
-            f"[altamira-gen] Artefactos renderizados ({result.total_artifacts} total)"
+            f"[altamira-gen] Validación: OK "
+            f"({final_report.error_count} errores, "
+            f"{final_report.warning_count} warnings, "
+            f"ciclos={repair_outcome.cycles_run})"
         )
-        for art_type, count in sorted(result.artifact_counts.items()):
-            typer.echo(f"[altamira-gen]   {art_type}: {count}")
-        typer.echo(f"[altamira-gen] Workspace: {result.workspace}")
 
-        # Fase 6: métricas y expansión
-        try:
-            registry = ArtifactRegistry(blueprint)
-            phase6 = Phase6Service(
-                blueprint=blueprint,
-                registry=registry,
-                workspace=result.workspace,
-                profile=profile,
-                models=result.built_models,
-                seed=effective_seed,
-            )
-            metrics_result = phase6.run(run_dir)
-        except Exception as exc:
-            typer.echo(f"[altamira-gen] ERROR Fase 6: {exc}", err=True)
-            raise typer.Exit(code=1) from exc
-
-        # Métricas iniciales
-        im = metrics_result.initial_metrics
+    # Fase 8: empaquetado ZIP — omitido si hay errores sin resolver
+    if final_report.has_errors:
         typer.echo(
-            f"[altamira-gen] Métricas iniciales: "
-            f"LOC={im.total_business_loc}, "
-            f"ciclomática-mediana={im.median_cyclomatic:.1f}, "
-            f"acoplamiento={im.total_coupling}, "
-            f"clasificación={im.package_classification.value}"
+            "[altamira-gen] Empaquetado omitido — hay errores de validación.",
+            err=True,
         )
-        typer.echo(
-            f"[altamira-gen] Expansión: {metrics_result.iterations_run} iteración(es)"
+        raise typer.Exit(code=1)
+
+    try:
+        builder = PackageBuilder(
+            blueprint=blueprint,
+            registry=registry,
+            workspace=result.workspace,
+            run_dir=run_dir,
+            metrics=metrics_result.metrics,
+            validation_report=final_report,
+            output_dir=output,
+            seed=effective_seed,
         )
+        pkg_result = builder.build()
+    except PackageBuildError as exc:
+        typer.echo(f"[altamira-gen] ERROR Fase 8: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    except Exception as exc:
+        typer.echo(f"[altamira-gen] ERROR inesperado en empaquetado: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
 
-        # Métricas finales
-        fm = metrics_result.metrics
-        classification_matches = blueprint.complexity == fm.package_classification
-        coincide_str = "sí" if classification_matches else "no"
-        typer.echo(
-            f"[altamira-gen] Métricas finales: "
-            f"LOC={fm.total_business_loc}, "
-            f"ciclomática-mediana={fm.median_cyclomatic:.1f}, "
-            f"acoplamiento={fm.total_coupling}"
-        )
-        typer.echo(
-            f"[altamira-gen]   clasificación calculada={fm.package_classification.value}, "
-            f"solicitada={blueprint.complexity.value}, "
-            f"coincide={coincide_str}"
-        )
-        typer.echo(f"[altamira-gen] metrics.json: {metrics_result.metrics_path}")
-
-        # Fase 7: validación y reparación
-        try:
-            repair_coord = RepairCoordinator(
-                blueprint=blueprint,
-                registry=registry,
-                workspace=result.workspace,
-                run_dir=run_dir,
-                llm=llm_provider,
-                metrics_path=metrics_result.metrics_path,
-            )
-            repair_outcome = repair_coord.run()
-        except Exception as exc:
-            typer.echo(f"[altamira-gen] ERROR Fase 7: {exc}", err=True)
-            raise typer.Exit(code=1) from exc
-
-        final_report = repair_outcome.final_report
-        if final_report.has_errors:
-            typer.echo(
-                f"[altamira-gen] Validación: {final_report.error_count} errores, "
-                f"{final_report.warning_count} warnings — hay errores sin resolver",
-                err=True,
-            )
-        else:
-            typer.echo(
-                f"[altamira-gen] Validación: OK "
-                f"({final_report.error_count} errores, "
-                f"{final_report.warning_count} warnings, "
-                f"ciclos={repair_outcome.cycles_run})"
-            )
-
-        # Fase 8: empaquetado ZIP
-        if not final_report.has_errors:
-            try:
-                builder = PackageBuilder(
-                    blueprint=blueprint,
-                    registry=registry,
-                    workspace=result.workspace,
-                    run_dir=run_dir,
-                    metrics=metrics_result.metrics,
-                    validation_report=final_report,
-                    output_dir=output,
-                    seed=effective_seed,
-                )
-                pkg_result = builder.build()
-            except PackageBuildError as exc:
-                typer.echo(f"[altamira-gen] ERROR Fase 8: {exc}", err=True)
-                raise typer.Exit(code=1) from exc
-            except Exception as exc:
-                typer.echo(f"[altamira-gen] ERROR inesperado en empaquetado: {exc}", err=True)
-                raise typer.Exit(code=1) from exc
-
-            typer.echo(f"[altamira-gen] ZIP: {pkg_result.zip_path}")
-            typer.echo(f"[altamira-gen] SHA-256: {pkg_result.zip_sha256}")
-            typer.echo("[altamira-gen] Generación completada")
-            typer.echo(f"[altamira-gen] result.json: {pkg_result.result_path}")
-        else:
-            typer.echo(
-                "[altamira-gen] Empaquetado omitido — hay errores de validación.",
-                err=True,
-            )
-
+    typer.echo(f"[altamira-gen] ZIP: {pkg_result.zip_path}")
+    typer.echo(f"[altamira-gen] SHA-256: {pkg_result.zip_sha256}")
+    typer.echo("[altamira-gen] Generación completada")
+    typer.echo(f"[altamira-gen] result.json: {pkg_result.result_path}")
     raise typer.Exit(code=0)
 
 
