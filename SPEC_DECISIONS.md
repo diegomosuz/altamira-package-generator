@@ -2,14 +2,26 @@
 
 Estas decisiones deben quedar centralizadas en configuración y cubiertas por pruebas. No deben quedar implícitas en prompts.
 
-## 1. Límites numéricos ambiguos
-La especificación contiene solapamientos o huecos. Se adoptan estos límites canónicos:
+## 1. Matriz oficial Altamira (única fuente de verdad: `config/complexity_profiles.yaml`)
 
-- LOC por sistema:
-  - BAJA: `<= 14045`
-  - MEDIA: `14046..54847`
-  - ALTA: `54848..248547`
-  - MUY_ALTA: `>= 248548`
+Todos los validadores (smoke-test, `validate`, `result.json`, `manifest.xml`, `coincide`,
+`PROFILE_VALID`, `overall_status`) usan los rangos de `complexity_profiles.yaml`.
+
+| Perfil   | Sistemas | Programas  | Copybooks   | JCL/PROC | Tablas  | LOC sistema       | Ciclomática/prog |
+|----------|----------|-----------|------------|----------|---------|-------------------|-----------------|
+| BAJA     | 1        | 3–6       | 4–8        | 1–3      | 2–4     | 8 000 – 14 000    | 2 – 26          |
+| MEDIA    | 1–2      | 8–18      | 10–25      | 2–6      | 5–10    | 20 000 – 55 000   | 27 – 32         |
+| ALTA     | 2–3      | 20–40     | 25–50      | 8–15     | 10–20   | 60 000 – 240 000  | 33 – 41         |
+| MUY_ALTA | 3–5      | 40–80     | 50–120     | 15–30    | 20–40   | 250 000 – 500 000 | 42 – 78         |
+
+Los límites anteriores (14 046/54 847/248 547) pertenecen al clasificador interno de LOC
+(`classifier.py`, usado para etiquetar artefactos) y son independientes de los rangos del perfil.
+
+- LOC por sistema (rangos de validación):
+  - BAJA: `8 000–14 000`
+  - MEDIA: `20 000–55 000`
+  - ALTA: `60 000–240 000`
+  - MUY_ALTA: `250 000–500 000`
 
 - Acoplamiento por componente:
   - BAJA: `<= 51`
@@ -59,30 +71,27 @@ Sólo se permiten referencias incluidas en un catálogo local versionado y revis
 ## 7. Métricas
 Las métricas válidas son las calculadas sobre los artefactos finales. Los objetivos del blueprint son sólo metas de generación.
 
-## 8. Smoke tests ALTA y MUY_ALTA — pipeline completa (actualizado 2026-06-26)
+## 8. Smoke tests ALTA y MUY_ALTA — pipeline completa
 
-A partir de la corrección de Fase 9, los perfiles ALTA y MUY_ALTA ejecutan la **pipeline
-completa (Fases 5-8)** usando blueprints a escala real:
+Los perfiles ALTA y MUY_ALTA ejecutan la **pipeline completa (Fases 5-8)** usando blueprints
+a escala real alineados con la matriz oficial:
 
-| Perfil   | Blueprint fixture              | Sistemas | Programas | Tablas |
-|----------|-------------------------------|----------|-----------|--------|
-| ALTA     | `tarjetas_alta_full.json`     | 2        | 16        | 30     |
-| MUY_ALTA | `pagos_muy_alta_full.json`    | 4        | 80        | 40     |
+| Perfil   | Blueprint fixture              | Sistemas | Programas | Copybooks | Tablas | Jobs | target_loc/prog |
+|----------|-------------------------------|----------|-----------|-----------|--------|------|-----------------|
+| ALTA     | `tarjetas_alta_full.json`     | 2        | 24        | 30        | 20     | 10   | 7 000           |
+| MUY_ALTA | `pagos_muy_alta_full.json`    | 4        | 80        | 60        | 40     | 15   | 4 000           |
+
+LOC totales estimados: ALTA=168 000 ∈ [60 000,240 000]; MUY_ALTA=320 000 ∈ [250 000,500 000].
 
 ### Feasibility del acoplamiento a escala completa
 
-- **ALTA** (16 programas, 30 tablas): cada programa tiene 15 internos + 28 candidatos de tabla
-  = 43 candidatos; `coupling_per_program.min=40` → necesita 36 < 43 ✓
-  Por sistema: 8 × 40 = 320 ≥ 278 (`coupling_component.min`) ✓
+- **ALTA** (24 programas, 20 tablas): cada programa tiene 23 internos + 20 candidatos de tabla
+  = 43 candidatos; `coupling_per_program.min=40` → 40 ≤ 43 ✓
+  Por sistema: 12 × 40 = 480 ∈ [278,1317] ✓
 
-- **MUY_ALTA** (80 programas, 40 tablas): cada programa tiene 79 internos + 38 candidatos de tabla
-  = 117; `coupling_per_program.min=100` → necesita 96 < 117 ✓
+- **MUY_ALTA** (80 programas, 40 tablas): cada programa tiene 79 internos + 40 candidatos de tabla
+  = 119; `coupling_per_program.min=100` → 100 ≤ 119 ✓
   Por sistema: 20 × 100 = 2000 ≥ 1318 (`coupling_component.min`) ✓
-
-### Corrección de `loc_system.max` en MUY_ALTA
-
-El valor original `loc_system.max=600 000` era aritméticamente incompatible:
-`20 × 4 × 8000 = 640 000 > 600 000`. Actualizado a `10 000 000`.
 
 ## 9. `coincide` — definición formal
 
@@ -106,10 +115,10 @@ coincide = (
 
 ## 10. STRUCTURAL_VALID vs PROFILE_VALID en `validate <zip>`
 
-| Flag               | Qué verifica                                                         |
-|--------------------|----------------------------------------------------------------------|
-| `STRUCTURAL_VALID` | ZIP íntegro, `manifest.xml` presente y XML válido, sin path traversal |
-| `PROFILE_VALID`    | LOC total, ciclomática mediana y campo `clasificacion` del manifest coherentes con el perfil declarado |
+| Flag               | Qué verifica                                                                                      |
+|--------------------|---------------------------------------------------------------------------------------------------|
+| `STRUCTURAL_VALID` | ZIP íntegro, `manifest.xml` presente y XML válido, sin path traversal                            |
+| `PROFILE_VALID`    | LOC total, total_programas, total_copybooks, total_tablas, ciclomática mediana y `clasificacion` del manifest coherentes con el perfil declarado en `complexity_profiles.yaml` |
 
 - Ambos `true` → exit 0
 - `STRUCTURAL_VALID=false` → exit 1

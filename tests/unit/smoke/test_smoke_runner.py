@@ -603,7 +603,7 @@ def test_smoke_muy_alta_pipeline_full(tmp_path: Path) -> None:
     )
     assert r.total_programs >= 1
     for pm in r.per_program_metrics:
-        assert 8000 <= pm.loc <= 30000, f"{pm.physical_name}: LOC={pm.loc} fuera MUY_ALTA"
+        assert 3000 <= pm.loc <= 6000, f"{pm.physical_name}: LOC={pm.loc} fuera MUY_ALTA"
         assert 42 <= pm.cyclomatic <= 300, (
             f"{pm.physical_name}: cyc={pm.cyclomatic} fuera MUY_ALTA [42,300]"
         )
@@ -729,6 +729,8 @@ def test_validate_zip_profile_valid_zip_returns_true(tmp_path: Path) -> None:
     <ciclomatica_mediana>8.00</ciclomatica_mediana>
     <acoplamiento_total>15</acoplamiento_total>
     <total_programas>3</total_programas>
+    <total_copybooks>4</total_copybooks>
+    <total_tablas>2</total_tablas>
     <clasificacion>BAJA</clasificacion>
   </metricas>
 </paquete>"""
@@ -762,6 +764,8 @@ def test_validate_zip_profile_wrong_loc_returns_false(tmp_path: Path) -> None:
     <ciclomatica_mediana>30.00</ciclomatica_mediana>
     <acoplamiento_total>50</acoplamiento_total>
     <total_programas>8</total_programas>
+    <total_copybooks>10</total_copybooks>
+    <total_tablas>5</total_tablas>
     <clasificacion>BAJA</clasificacion>
   </metricas>
 </paquete>"""

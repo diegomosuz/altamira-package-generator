@@ -15,7 +15,7 @@
           "physical_name": "ARPPAG001",
           "program_type": "BATCH",
           "description": "Programa 1 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -39,7 +39,7 @@
           "physical_name": "ARPPAG002",
           "program_type": "ONLINE",
           "description": "Programa 2 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -62,7 +62,7 @@
           "physical_name": "ARPPAG003",
           "program_type": "SUBROUTINE",
           "description": "Programa 3 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -86,7 +86,7 @@
           "physical_name": "ARPPAG004",
           "program_type": "BATCH",
           "description": "Programa 4 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -109,7 +109,7 @@
           "physical_name": "ARPPAG005",
           "program_type": "ONLINE",
           "description": "Programa 5 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -133,7 +133,7 @@
           "physical_name": "ARPPAG006",
           "program_type": "SUBROUTINE",
           "description": "Programa 6 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -157,7 +157,7 @@
           "physical_name": "ARPPAG007",
           "program_type": "BATCH",
           "description": "Programa 7 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -180,7 +180,7 @@
           "physical_name": "ARPPAG008",
           "program_type": "ONLINE",
           "description": "Programa 8 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -204,7 +204,7 @@
           "physical_name": "ARPPAG009",
           "program_type": "SUBROUTINE",
           "description": "Programa 9 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -227,7 +227,7 @@
           "physical_name": "ARPPAG010",
           "program_type": "BATCH",
           "description": "Programa 10 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -251,7 +251,7 @@
           "physical_name": "ARPPAG011",
           "program_type": "ONLINE",
           "description": "Programa 11 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -275,7 +275,7 @@
           "physical_name": "ARPPAG012",
           "program_type": "SUBROUTINE",
           "description": "Programa 12 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -298,7 +298,7 @@
           "physical_name": "ARPPAG013",
           "program_type": "BATCH",
           "description": "Programa 13 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -322,7 +322,7 @@
           "physical_name": "ARPPAG014",
           "program_type": "ONLINE",
           "description": "Programa 14 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -345,7 +345,7 @@
           "physical_name": "ARPPAG015",
           "program_type": "SUBROUTINE",
           "description": "Programa 15 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -369,7 +369,7 @@
           "physical_name": "ARPPAG016",
           "program_type": "BATCH",
           "description": "Programa 16 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -393,7 +393,7 @@
           "physical_name": "ARPPAG017",
           "program_type": "ONLINE",
           "description": "Programa 17 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -416,7 +416,7 @@
           "physical_name": "ARPPAG018",
           "program_type": "SUBROUTINE",
           "description": "Programa 18 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -440,7 +440,7 @@
           "physical_name": "ARPPAG019",
           "program_type": "BATCH",
           "description": "Programa 19 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -463,7 +463,7 @@
           "physical_name": "ARPPAG020",
           "program_type": "ONLINE",
           "description": "Programa 20 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -1208,7 +1208,7 @@
           "physical_name": "ARPPAG021",
           "program_type": "BATCH",
           "description": "Programa 21 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -1232,7 +1232,7 @@
           "physical_name": "ARPPAG022",
           "program_type": "ONLINE",
           "description": "Programa 22 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -1255,7 +1255,7 @@
           "physical_name": "ARPPAG023",
           "program_type": "SUBROUTINE",
           "description": "Programa 23 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -1279,7 +1279,7 @@
           "physical_name": "ARPPAG024",
           "program_type": "BATCH",
           "description": "Programa 24 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -1302,7 +1302,7 @@
           "physical_name": "ARPPAG025",
           "program_type": "ONLINE",
           "description": "Programa 25 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -1326,7 +1326,7 @@
           "physical_name": "ARPPAG026",
           "program_type": "SUBROUTINE",
           "description": "Programa 26 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -1350,7 +1350,7 @@
           "physical_name": "ARPPAG027",
           "program_type": "BATCH",
           "description": "Programa 27 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -1373,7 +1373,7 @@
           "physical_name": "ARPPAG028",
           "program_type": "ONLINE",
           "description": "Programa 28 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -1397,7 +1397,7 @@
           "physical_name": "ARPPAG029",
           "program_type": "SUBROUTINE",
           "description": "Programa 29 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -1420,7 +1420,7 @@
           "physical_name": "ARPPAG030",
           "program_type": "BATCH",
           "description": "Programa 30 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -1444,7 +1444,7 @@
           "physical_name": "ARPPAG031",
           "program_type": "ONLINE",
           "description": "Programa 31 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -1468,7 +1468,7 @@
           "physical_name": "ARPPAG032",
           "program_type": "SUBROUTINE",
           "description": "Programa 32 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -1491,7 +1491,7 @@
           "physical_name": "ARPPAG033",
           "program_type": "BATCH",
           "description": "Programa 33 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -1515,7 +1515,7 @@
           "physical_name": "ARPPAG034",
           "program_type": "ONLINE",
           "description": "Programa 34 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -1538,7 +1538,7 @@
           "physical_name": "ARPPAG035",
           "program_type": "SUBROUTINE",
           "description": "Programa 35 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -1562,7 +1562,7 @@
           "physical_name": "ARPPAG036",
           "program_type": "BATCH",
           "description": "Programa 36 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -1586,7 +1586,7 @@
           "physical_name": "ARPPAG037",
           "program_type": "ONLINE",
           "description": "Programa 37 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -1609,7 +1609,7 @@
           "physical_name": "ARPPAG038",
           "program_type": "SUBROUTINE",
           "description": "Programa 38 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -1633,7 +1633,7 @@
           "physical_name": "ARPPAG039",
           "program_type": "BATCH",
           "description": "Programa 39 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -1656,7 +1656,7 @@
           "physical_name": "ARPPAG040",
           "program_type": "ONLINE",
           "description": "Programa 40 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -2401,7 +2401,7 @@
           "physical_name": "ARPPAG041",
           "program_type": "BATCH",
           "description": "Programa 41 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -2425,7 +2425,7 @@
           "physical_name": "ARPPAG042",
           "program_type": "ONLINE",
           "description": "Programa 42 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -2448,7 +2448,7 @@
           "physical_name": "ARPPAG043",
           "program_type": "SUBROUTINE",
           "description": "Programa 43 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -2472,7 +2472,7 @@
           "physical_name": "ARPPAG044",
           "program_type": "BATCH",
           "description": "Programa 44 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -2495,7 +2495,7 @@
           "physical_name": "ARPPAG045",
           "program_type": "ONLINE",
           "description": "Programa 45 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -2519,7 +2519,7 @@
           "physical_name": "ARPPAG046",
           "program_type": "SUBROUTINE",
           "description": "Programa 46 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -2543,7 +2543,7 @@
           "physical_name": "ARPPAG047",
           "program_type": "BATCH",
           "description": "Programa 47 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -2566,7 +2566,7 @@
           "physical_name": "ARPPAG048",
           "program_type": "ONLINE",
           "description": "Programa 48 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -2590,7 +2590,7 @@
           "physical_name": "ARPPAG049",
           "program_type": "SUBROUTINE",
           "description": "Programa 49 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -2613,7 +2613,7 @@
           "physical_name": "ARPPAG050",
           "program_type": "BATCH",
           "description": "Programa 50 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -2637,7 +2637,7 @@
           "physical_name": "ARPPAG051",
           "program_type": "ONLINE",
           "description": "Programa 51 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -2661,7 +2661,7 @@
           "physical_name": "ARPPAG052",
           "program_type": "SUBROUTINE",
           "description": "Programa 52 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -2684,7 +2684,7 @@
           "physical_name": "ARPPAG053",
           "program_type": "BATCH",
           "description": "Programa 53 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -2708,7 +2708,7 @@
           "physical_name": "ARPPAG054",
           "program_type": "ONLINE",
           "description": "Programa 54 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -2731,7 +2731,7 @@
           "physical_name": "ARPPAG055",
           "program_type": "SUBROUTINE",
           "description": "Programa 55 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -2755,7 +2755,7 @@
           "physical_name": "ARPPAG056",
           "program_type": "BATCH",
           "description": "Programa 56 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -2779,7 +2779,7 @@
           "physical_name": "ARPPAG057",
           "program_type": "ONLINE",
           "description": "Programa 57 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -2802,7 +2802,7 @@
           "physical_name": "ARPPAG058",
           "program_type": "SUBROUTINE",
           "description": "Programa 58 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -2826,7 +2826,7 @@
           "physical_name": "ARPPAG059",
           "program_type": "BATCH",
           "description": "Programa 59 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -2849,7 +2849,7 @@
           "physical_name": "ARPPAG060",
           "program_type": "ONLINE",
           "description": "Programa 60 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -3594,7 +3594,7 @@
           "physical_name": "ARPPAG061",
           "program_type": "BATCH",
           "description": "Programa 61 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -3618,7 +3618,7 @@
           "physical_name": "ARPPAG062",
           "program_type": "ONLINE",
           "description": "Programa 62 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -3641,7 +3641,7 @@
           "physical_name": "ARPPAG063",
           "program_type": "SUBROUTINE",
           "description": "Programa 63 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -3665,7 +3665,7 @@
           "physical_name": "ARPPAG064",
           "program_type": "BATCH",
           "description": "Programa 64 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -3688,7 +3688,7 @@
           "physical_name": "ARPPAG065",
           "program_type": "ONLINE",
           "description": "Programa 65 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -3712,7 +3712,7 @@
           "physical_name": "ARPPAG066",
           "program_type": "SUBROUTINE",
           "description": "Programa 66 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -3736,7 +3736,7 @@
           "physical_name": "ARPPAG067",
           "program_type": "BATCH",
           "description": "Programa 67 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -3759,7 +3759,7 @@
           "physical_name": "ARPPAG068",
           "program_type": "ONLINE",
           "description": "Programa 68 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -3783,7 +3783,7 @@
           "physical_name": "ARPPAG069",
           "program_type": "SUBROUTINE",
           "description": "Programa 69 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -3806,7 +3806,7 @@
           "physical_name": "ARPPAG070",
           "program_type": "BATCH",
           "description": "Programa 70 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -3830,7 +3830,7 @@
           "physical_name": "ARPPAG071",
           "program_type": "ONLINE",
           "description": "Programa 71 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -3854,7 +3854,7 @@
           "physical_name": "ARPPAG072",
           "program_type": "SUBROUTINE",
           "description": "Programa 72 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -3877,7 +3877,7 @@
           "physical_name": "ARPPAG073",
           "program_type": "BATCH",
           "description": "Programa 73 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -3901,7 +3901,7 @@
           "physical_name": "ARPPAG074",
           "program_type": "ONLINE",
           "description": "Programa 74 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -3924,7 +3924,7 @@
           "physical_name": "ARPPAG075",
           "program_type": "SUBROUTINE",
           "description": "Programa 75 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -3948,7 +3948,7 @@
           "physical_name": "ARPPAG076",
           "program_type": "BATCH",
           "description": "Programa 76 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -3972,7 +3972,7 @@
           "physical_name": "ARPPAG077",
           "program_type": "ONLINE",
           "description": "Programa 77 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -3995,7 +3995,7 @@
           "physical_name": "ARPPAG078",
           "program_type": "SUBROUTINE",
           "description": "Programa 78 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -4019,7 +4019,7 @@
           "physical_name": "ARPPAG079",
           "program_type": "BATCH",
           "description": "Programa 79 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [
@@ -4042,7 +4042,7 @@
           "physical_name": "ARPPAG080",
           "program_type": "ONLINE",
           "description": "Programa 80 del sistema de pagos",
-          "target_loc": 9000,
+          "target_loc": 4000,
           "target_cyclomatic": 42,
           "target_coupling": 100,
           "copybook_ids": [

@@ -162,6 +162,9 @@ def validate_zip_profile(zip_path: Path) -> tuple[bool, list[str]]:
 
     total_loc = _int_tag(met_el, "total_loc")
     median_cyc = _float_tag(met_el, "ciclomatica_mediana")
+    total_programas = _int_tag(met_el, "total_programas")
+    total_copybooks = _int_tag(met_el, "total_copybooks")
+    total_tablas = _int_tag(met_el, "total_tablas")
     clasificacion_el = met_el.find("clasificacion")
     clasificacion = (
         clasificacion_el.text.strip()
@@ -182,6 +185,39 @@ def validate_zip_profile(zip_path: Path) -> tuple[bool, list[str]]:
             )
     else:
         reasons.append("AVISO: total_loc no disponible en manifest")
+
+    if total_programas is not None:
+        if not profile.programs_total.contains(total_programas):
+            profile_valid = False
+            reasons.append(
+                f"total_programas={total_programas} fuera de "
+                f"[{profile.programs_total.min},{profile.programs_total.max}] "
+                f"para {complexity.value}"
+            )
+    else:
+        reasons.append("AVISO: total_programas no disponible en manifest")
+
+    if total_copybooks is not None:
+        if not profile.copybooks_total.contains(total_copybooks):
+            profile_valid = False
+            reasons.append(
+                f"total_copybooks={total_copybooks} fuera de "
+                f"[{profile.copybooks_total.min},{profile.copybooks_total.max}] "
+                f"para {complexity.value}"
+            )
+    else:
+        reasons.append("AVISO: total_copybooks no disponible en manifest")
+
+    if total_tablas is not None:
+        if not profile.tables.contains(total_tablas):
+            profile_valid = False
+            reasons.append(
+                f"total_tablas={total_tablas} fuera de "
+                f"[{profile.tables.min},{profile.tables.max}] "
+                f"para {complexity.value}"
+            )
+    else:
+        reasons.append("AVISO: total_tablas no disponible en manifest")
 
     if median_cyc is not None:
         cyc_level = classify_by_cyclomatic(int(median_cyc))

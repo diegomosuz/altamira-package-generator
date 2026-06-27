@@ -1,11 +1,10 @@
-# Perfiles de complejidad canónicos — SPEC_DECISIONS.md §1
-# Todos los rangos son inclusivos. El QuantityAllocator elige valores dentro de cada rango.
+# Perfiles de complejidad — Matriz oficial Altamira
+# Todos los rangos son inclusivos. Fuente única de verdad para smoke-test, validate y generación.
 #
-# cyclomatic_system_max: umbral superior de la mediana ciclomática del sistema para
-#   clasificar en este nivel. Bandas: BAJA ≤26, MEDIA ≤32, ALTA ≤41, MUY_ALTA ≤78 (luego MUY_ALTA).
-# programs_total: rango del total de programas en el paquete completo (suma de todos los sistemas).
-# copybooks_total: rango del total de copybooks en el paquete completo.
-# loc_system: rango del LOC total del paquete (no por sistema individual).
+# programs_total, copybooks_total, tables: totales del paquete completo.
+# loc_system: LOC total del paquete (no por sistema individual).
+# cyclomatic_system_max: umbral superior de la mediana ciclomática del sistema.
+#   Bandas: BAJA ≤26, MEDIA 27–32, ALTA 33–41, MUY_ALTA ≥42.
 profiles:
   BAJA:
     level: BAJA
@@ -25,26 +24,26 @@ profiles:
       min: 1
       max: 1
     programs_per_system:
-      min: 2
-      max: 4
+      min: 3
+      max: 6
     copybooks_per_system:
       min: 4
       max: 8
     programs_total:
-      min: 2
-      max: 4
+      min: 3
+      max: 6
     copybooks_total:
       min: 4
       max: 8
     tables:
       min: 2
-      max: 5
+      max: 4
     jobs:
       min: 1
-      max: 2
+      max: 3
     procs:
       min: 0
-      max: 1
+      max: 2
     bms_maps:
       min: 0
       max: 2
@@ -68,8 +67,8 @@ profiles:
   MEDIA:
     level: MEDIA
     loc_system:
-      min: 14046
-      max: 54847
+      min: 20000
+      max: 55000
     coupling_component:
       min: 52
       max: 277
@@ -84,10 +83,10 @@ profiles:
       max: 2
     programs_per_system:
       min: 4
-      max: 8
+      max: 9
     copybooks_per_system:
-      min: 4
-      max: 10
+      min: 5
+      max: 13
     programs_total:
       min: 8
       max: 18
@@ -96,13 +95,13 @@ profiles:
       max: 25
     tables:
       min: 5
-      max: 15
+      max: 10
     jobs:
       min: 2
-      max: 5
+      max: 6
     procs:
       min: 1
-      max: 3
+      max: 4
     bms_maps:
       min: 1
       max: 5
@@ -126,8 +125,8 @@ profiles:
   ALTA:
     level: ALTA
     loc_system:
-      min: 54848
-      max: 248547
+      min: 60000
+      max: 240000
     coupling_component:
       min: 278
       max: 1317
@@ -139,24 +138,24 @@ profiles:
       max: 30
     systems:
       min: 2
-      max: 4
+      max: 3
     programs_per_system:
       min: 8
       max: 20
     copybooks_per_system:
-      min: 8
-      max: 20
+      min: 10
+      max: 25
     programs_total:
-      min: 16
-      max: 80
-    copybooks_total:
-      min: 16
-      max: 80
-    tables:
-      min: 15
+      min: 20
       max: 40
+    copybooks_total:
+      min: 25
+      max: 50
+    tables:
+      min: 10
+      max: 20
     jobs:
-      min: 5
+      min: 8
       max: 15
     procs:
       min: 3
@@ -172,10 +171,10 @@ profiles:
       max: 15
     loc_per_program:
       min: 4000
-      max: 20000
+      max: 9000
     cyclomatic_per_program:
       min: 33
-      max: 100
+      max: 41
     cyclomatic_system_max: 41
     coupling_per_program:
       min: 40
@@ -184,8 +183,8 @@ profiles:
   MUY_ALTA:
     level: MUY_ALTA
     loc_system:
-      min: 640000
-      max: 10000000
+      min: 250000
+      max: 500000
     coupling_component:
       min: 1318
       max: 5000
@@ -196,26 +195,26 @@ profiles:
       min: 31
       max: 40
     systems:
-      min: 4
-      max: 8
+      min: 3
+      max: 5
     programs_per_system:
-      min: 20
-      max: 50
+      min: 8
+      max: 28
     copybooks_per_system:
-      min: 15
+      min: 10
       max: 40
     programs_total:
-      min: 80
-      max: 400
-    copybooks_total:
-      min: 60
-      max: 320
-    tables:
       min: 40
-      max: 100
+      max: 80
+    copybooks_total:
+      min: 50
+      max: 120
+    tables:
+      min: 20
+      max: 40
     jobs:
       min: 15
-      max: 40
+      max: 30
     procs:
       min: 8
       max: 20
@@ -229,11 +228,11 @@ profiles:
       min: 15
       max: 40
     loc_per_program:
-      min: 8000
-      max: 30000
+      min: 3500
+      max: 5500
     cyclomatic_per_program:
       min: 42
-      max: 300
+      max: 78
     cyclomatic_system_max: 78
     coupling_per_program:
       min: 100

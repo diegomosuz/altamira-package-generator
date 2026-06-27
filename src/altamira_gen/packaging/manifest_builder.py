@@ -132,6 +132,10 @@ class ManifestBuilder:
         _tag(met_el, "ciclomatica_mediana", f"{self._metrics.median_cyclomatic:.2f}")
         _tag(met_el, "acoplamiento_total", str(self._metrics.total_coupling))
         _tag(met_el, "total_programas", str(self._metrics.total_programs))
+        total_cpb = sum(len(s.copybooks) for s in self._bp.systems)
+        total_tab = sum(len(s.tables) for s in self._bp.systems)
+        _tag(met_el, "total_copybooks", str(total_cpb))
+        _tag(met_el, "total_tablas", str(total_tab))
         _tag(met_el, "clasificacion", self._metrics.package_classification.value)
 
         # --- inventario ---

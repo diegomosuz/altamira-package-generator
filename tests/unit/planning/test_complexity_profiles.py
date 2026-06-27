@@ -64,21 +64,22 @@ def test_baja_loc_system_max_is_14000() -> None:
 def test_media_loc_system_range() -> None:
     repo = ComplexityProfileRepository()
     p = repo.get(ComplexityLevel.MEDIA)
-    assert p.loc_system.min == 14046
-    assert p.loc_system.max == 54847
+    assert p.loc_system.min == 20000
+    assert p.loc_system.max == 55000
 
 
 def test_alta_loc_system_range() -> None:
     repo = ComplexityProfileRepository()
     p = repo.get(ComplexityLevel.ALTA)
-    assert p.loc_system.min == 54848
-    assert p.loc_system.max == 248547
+    assert p.loc_system.min == 60000
+    assert p.loc_system.max == 240000
 
 
-def test_muy_alta_loc_system_min_is_arithmetic_floor() -> None:
-    # 20 programs/system × 4 systems × 8000 min LOC = 640000 (arithmetic floor for MUY_ALTA)
+def test_muy_alta_loc_system_range() -> None:
     repo = ComplexityProfileRepository()
-    assert repo.get(ComplexityLevel.MUY_ALTA).loc_system.min == 640000
+    p = repo.get(ComplexityLevel.MUY_ALTA)
+    assert p.loc_system.min == 250000
+    assert p.loc_system.max == 500000
 
 
 def test_baja_coupling_max_is_51() -> None:

@@ -42,6 +42,8 @@ def _make_valid_zip(path: Path) -> Path:
             "<ciclomatica_mediana>8.00</ciclomatica_mediana>"
             "<acoplamiento_total>15</acoplamiento_total>"
             "<total_programas>3</total_programas>"
+            "<total_copybooks>4</total_copybooks>"
+            "<total_tablas>2</total_tablas>"
             "<clasificacion>BAJA</clasificacion>"
             "</metricas>"
             "</paquete>",
