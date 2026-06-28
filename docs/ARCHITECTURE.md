@@ -146,6 +146,14 @@ con código estable, severidad (`ERROR`/`WARNING`), archivo y sugerencia acciona
 
 ---
 
+## Diagramas
+
+Ver [docs/DIAGRAMS.md](DIAGRAMS.md) para diagramas Mermaid de arquitectura, flujo de generación,
+secuencia OpenAI, estructura del ZIP, validación, matriz de complejidad, componentes internos,
+runbook operativo y límites de seguridad.
+
+---
+
 ## Créditos
 
 Desarrollado por el equipo AI Factory Argentina de PwC.

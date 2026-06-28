@@ -139,6 +139,7 @@ Desarrollado por el equipo AI Factory Argentina de PwC.
 - [README.md](../README.md) — punto de entrada
 - [docs/GETTING_STARTED.md](GETTING_STARTED.md) — guía de 10 minutos
 - [docs/ARCHITECTURE.md](ARCHITECTURE.md) — arquitectura detallada
+- [docs/DIAGRAMS.md](DIAGRAMS.md) — diagramas Mermaid de arquitectura y flujos
 - [docs/COMPLEXITY_MATRIX.md](COMPLEXITY_MATRIX.md) — matriz oficial
 - [FINAL_AUDIT_REPORT.md](../FINAL_AUDIT_REPORT.md) — auditoría Fase 10
 - [SPEC_DECISIONS.md](../SPEC_DECISIONS.md) — decisiones de especificación

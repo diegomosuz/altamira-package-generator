@@ -1,0 +1,104 @@
+%%  Dependencias entre paquetes Python internos de altamira-gen
+graph TD
+    CLI["cli.py<br/>punto de entrada Typer"]
+
+    subgraph INFRA["Infraestructura"]
+        CONFIG["config<br/>Settings, lru_cache, env vars"]
+        PATHS["_paths<br/>resolución de rutas en Docker"]
+    end
+
+    subgraph DOMAIN["domain"]
+        MODELS["models<br/>GenerationRequest, ComplexityProfile,<br/>MetricsReport, ValidationIssue, ..."]
+        BP_MOD["blueprint<br/>PackageBlueprint, SystemBlueprint,<br/>ProgramBlueprint, BusinessRule, ..."]
+    end
+
+    subgraph LLM_PKG["llm"]
+        PROTO["LLMProvider Protocol<br/>generate_json(...)"]
+        OAI_P["OpenAIProvider"]
+        PWC_P["PwcGatewayProvider"]
+        FAKE_P["FakeLLMProvider"]
+        SCHEMA_M["_schema<br/>normalize_openai_strict_schema"]
+        RETRY_M["_retry<br/>with_retry para errores transitorios"]
+        CACHE_M["_cache<br/>LLMCache — JSON en .cache/llm/"]
+    end
+
+    subgraph PLAN_PKG["planning"]
+        QA_P["QuantityAllocator"]
+        NA_P["PhysicalNameAllocator"]
+        FP_P["FunctionalPlanner"]
+        BV_P["BlueprintValidator"]
+        CPR["ComplexityProfileRepository<br/>complexity_profiles.yaml"]
+        UC_P["UnitCatalog<br/>unit_modules.yaml"]
+        RC_P["RegulationsCatalog<br/>regulations_catalog.yaml"]
+    end
+
+    REGISTRY["registry<br/>ArtifactRegistry<br/>única fuente de verdad"]
+
+    subgraph GEN_PKG["generation"]
+        P5["Phase5Service"]
+        P6["Phase6Service"]
+        RCO["RenderCoordinator"]
+        SB["SemanticBuilder"]
+    end
+
+    subgraph EXP_PKG["expansion"]
+        LOC_E["LocExpander"]
+        CYC_E["CyclomaticExpander"]
+        COUP_E["CouplingExpander"]
+        ECOORD["ExpansionCoordinator"]
+    end
+
+    subgraph METRICS_PKG["metrics"]
+        ME_P["MetricsEngine"]
+        LA["LocAnalyzer"]
+        CYA["CyclomaticAnalyzer"]
+        CPA["CouplingAnalyzer"]
+        CLS["PackageClassifier"]
+    end
+
+    subgraph VALID_PKG["validation"]
+        VS_P["ValidationSuite"]
+        V14["14 validadores (STRUCT, NAME, FMT,<br/>REF, JCL, CTRL, SQL, TRACE, XML,<br/>SNAP, METRIC, SECRET, REPO, UNIQUE)"]
+    end
+
+    subgraph REPAIR_PKG["repair"]
+        RCO2["RepairCoordinator"]
+        DET["DeterministicRepair"]
+        SEM_R["SemanticRepair"]
+    end
+
+    subgraph PKG_PKG["packaging"]
+        PB_P["PackageBuilder"]
+        MB_P["ManifestBuilder"]
+        ZI_P["ZipInspector"]
+        SHA_M["sha256"]
+    end
+
+    SMOKE_PKG["smoke<br/>SmokeTestRunner<br/>4 perfiles — FakeLLMProvider — sin red"]
+
+    CLI --> CONFIG
+    CLI --> PLAN_PKG
+    CLI --> LLM_PKG
+    CLI --> REGISTRY
+    CLI --> GEN_PKG
+    CLI --> VALID_PKG
+    CLI --> REPAIR_PKG
+    CLI --> PKG_PKG
+    CLI --> SMOKE_PKG
+
+    OAI_P --> SCHEMA_M
+    OAI_P --> RETRY_M
+    OAI_P --> CACHE_M
+    PWC_P --> RETRY_M
+    PWC_P --> CACHE_M
+
+    PLAN_PKG --> DOMAIN
+    PLAN_PKG --> LLM_PKG
+    GEN_PKG --> REGISTRY
+    GEN_PKG --> EXP_PKG
+    GEN_PKG --> METRICS_PKG
+    REPAIR_PKG --> VALID_PKG
+    PKG_PKG --> METRICS_PKG
+    SMOKE_PKG --> GEN_PKG
+    SMOKE_PKG --> VALID_PKG
+    SMOKE_PKG --> PKG_PKG

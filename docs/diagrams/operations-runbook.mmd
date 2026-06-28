@@ -1,0 +1,41 @@
+%%  Flujo operativo estándar — desde instalación hasta evidencia de auditoría
+flowchart TD
+    START([Inicio de operación]) --> INSTALL
+
+    INSTALL["1. Preparar entorno<br/>python -m venv .venv<br/>pip install -e .[dev]<br/>Copiar .env.example → .env"]
+    INSTALL --> PROVIDERS["2. altamira-gen providers<br/>verificar Configuración: COMPLETA"]
+
+    PROVIDERS --> PRV_OK{Proveedor OK?}
+    PRV_OK -- "No — INCOMPLETA" --> FIX_ENV["Configurar .env con API key<br/>NUNCA en consola compartida<br/>NUNCA en git"]
+    FIX_ENV --> PROVIDERS
+    PRV_OK -- Sí --> GENERATE
+
+    GENERATE["3. altamira-gen generate<br/>--complexity X --unit Y<br/>--provider Z --seed N --output ./output"]
+    GENERATE --> GEN_OK{ZIP creado en output/packages/?}
+
+    GEN_OK -- "No — Exit 1" --> DIAG_GEN["Revisar runs/run_id/validation-report.json<br/>identificar ERRORs y códigos de validador"]
+    DIAG_GEN --> GENERATE
+
+    GEN_OK -- Sí --> VALIDATE["4. altamira-gen validate ZIP<br/>STRUCTURAL_VALID + PROFILE_VALID"]
+    VALIDATE --> VAL_OK{Ambos flags true?}
+
+    VAL_OK -- No --> DIAG_VAL["Revisar flags y mensajes de error<br/>en la salida del comando"]
+    DIAG_VAL --> GENERATE
+
+    VAL_OK -- Sí --> INSPECT["5. altamira-gen inspect ZIP<br/>revisar metadatos, métricas e inventario"]
+    INSPECT --> EVIDENCE["6. Conservar evidencia de auditoría en runs/run_id/<br/>result.json, blueprint.json,<br/>metrics.json, validation-report.json"]
+
+    EVIDENCE --> SMOKE["7. Smoke test periódico<br/>altamira-gen smoke-test<br/>--profiles BAJA,MEDIA,ALTA,MUY_ALTA"]
+    SMOKE --> SMOKE_OK{overall_status: PASS?}
+
+    SMOKE_OK -- No --> DIAG_SMOKE["Revisar fail_reasons en smoke report<br/>fixtures o catálogos desalineados"]
+    DIAG_SMOKE --> SMOKE
+
+    SMOKE_OK -- Sí --> CLEANUP["8. Limpieza opcional<br/>workspace intermedios eliminables<br/>runs/ conservar para auditoría"]
+    CLEANUP --> DONE([Operación completada])
+
+    style DONE fill:#388e3c,color:#fff
+    style DIAG_GEN fill:#f57c00,color:#fff
+    style DIAG_VAL fill:#f57c00,color:#fff
+    style DIAG_SMOKE fill:#f57c00,color:#fff
+    style FIX_ENV fill:#bf360c,color:#fff

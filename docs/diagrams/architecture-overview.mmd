@@ -1,0 +1,61 @@
+%%  Vista general de la arquitectura monolítica modular
+graph TD
+    subgraph CLI["altamira-gen CLI — Typer"]
+        GEN["generate"]
+        VAL["validate"]
+        INS["inspect"]
+        PRV["providers"]
+        SMK["smoke-test"]
+    end
+
+    subgraph PLAN["Planning — Fases 2-4"]
+        QA["QuantityAllocator<br/>cantidades determinísticas por seed"]
+        NA["PhysicalNameAllocator<br/>AR-PCRJM-MOD3-NNN3"]
+        FP["FunctionalPlanner"]
+        BV["BlueprintValidator"]
+    end
+
+    subgraph LLM["LLM Providers"]
+        OAI["OpenAIProvider<br/>chat.completions — strict JSON schema"]
+        PWC["PwcGatewayProvider<br/>POST /chat/completions — Bearer auth"]
+        FAKE["FakeLLMProvider<br/>smoke-test y CI — sin red"]
+    end
+
+    AR["ArtifactRegistry<br/>única fuente de verdad para nombres físicos"]
+
+    subgraph CORE["Pipeline de generación — Fases 5-7"]
+        RC["RenderCoordinator<br/>Jinja2: COBOL, JCL, DDL, XML, CSV, BMS"]
+        EC["ExpansionCoordinator<br/>LOC / ciclomática / acoplamiento"]
+        ME["MetricsEngine<br/>métricas desde archivos reales en disco"]
+        VS["ValidationSuite<br/>14 validadores independientes"]
+        RP["RepairCoordinator<br/>hasta 3 ciclos de reparación"]
+    end
+
+    subgraph PKG["Packaging — Fase 8"]
+        MB["ManifestBuilder<br/>manifest.xml"]
+        PB["PackageBuilder<br/>ZIP atómico + SHA-256"]
+    end
+
+    RUNS["runs/run_id/<br/>request.json, blueprint.json,<br/>metrics.json, result.json"]
+    OUT["output/packages/<br/>PAQ_ICBC_AR_..._BAJA_....zip"]
+
+    GEN --> QA
+    QA --> NA
+    NA --> FP
+    FP --> OAI
+    FP --> PWC
+    FP --> BV
+    BV --> AR
+    AR --> RC
+    RC --> EC
+    EC --> ME
+    ME --> VS
+    VS --> RP
+    RP --> MB
+    MB --> PB
+    PB --> OUT
+    GEN --> RUNS
+    SMK --> FAKE
+    SMK --> AR
+    VAL --> OUT
+    INS --> OUT

@@ -1,0 +1,50 @@
+%%  Secuencia de generación con --provider openai
+sequenceDiagram
+    actor Usuario
+    participant CLI
+    participant FunctionalPlanner
+    participant OpenAIProvider
+    participant ArtifactRegistry
+    participant RenderCoordinator
+    participant MetricsEngine
+    participant ValidationSuite
+    participant ManifestBuilder
+    participant PackageBuilder
+
+    Usuario->>CLI: altamira-gen generate --provider openai --complexity BAJA --unit Prestamos
+
+    CLI->>FunctionalPlanner: create_blueprint(request, allocation)
+    FunctionalPlanner->>OpenAIProvider: generate_json(system_prompt, user_prompt, PlannerResponse)
+    Note over OpenAIProvider: normalize_openai_strict_schema(schema)<br/>chat.completions.create(response_format={type: json_schema, strict: true})
+    OpenAIProvider-->>FunctionalPlanner: PlannerResponse (blueprint semántico)
+
+    FunctionalPlanner->>FunctionalPlanner: BlueprintValidator.validate()
+    FunctionalPlanner-->>CLI: PackageBlueprint validado y normalizado
+
+    CLI->>ArtifactRegistry: construir desde blueprint
+    ArtifactRegistry-->>CLI: registry con todos los artefactos registrados
+
+    CLI->>RenderCoordinator: render_all() usando Jinja2 + SemanticModel
+    Note over RenderCoordinator: COBOL, copybooks, JCL, PROC,<br/>BMS, DDL, CSV, XML, Control-M
+    RenderCoordinator-->>CLI: workspace con artefactos en disco
+
+    CLI->>MetricsEngine: compute() desde archivos reales en workspace
+    MetricsEngine-->>CLI: PackageMetrics (LOC, ciclomática, acoplamiento)
+
+    CLI->>ValidationSuite: run(ctx)
+    Note over ValidationSuite: 14 validadores independientes
+    ValidationSuite-->>CLI: ValidationReport
+
+    alt ValidationReport con errores y ciclo menor 3
+        CLI->>CLI: RepairCoordinator.run()
+        Note over CLI: reparación determinística + LLM semántico
+    end
+
+    CLI->>ManifestBuilder: build() + write(manifest.xml)
+    ManifestBuilder-->>CLI: manifest.xml con métricas, inventario y SHA-256 placeholder
+
+    CLI->>PackageBuilder: build()
+    Note over PackageBuilder: ZIP temporal → calcular SHA-256<br/>reescribir manifest.xml → ZIP final (os.replace)
+    PackageBuilder-->>CLI: PackageBuildResult(zip_path, zip_sha256)
+
+    CLI-->>Usuario: ZIP: output/packages/PAQ_...zip<br/>SHA-256: ...<br/>STRUCTURAL_VALID: true, PROFILE_VALID: true<br/>Exit 0

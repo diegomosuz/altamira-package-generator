@@ -1,0 +1,34 @@
+%%  Estructura del ZIP generado — cuatro capas + manifest
+graph TD
+    ZIP["PAQ_ICBC_AR_PRESTAMOS_BAJA_yyyymmdd_HHmmss.zip"]
+
+    ZIP --> MANIFEST["manifest.xml<br/>metadatos, métricas, inventario completo, SHA-256"]
+    ZIP --> L01["01-codigo/"]
+    ZIP --> L02["02-parametria/"]
+    ZIP --> L03["03-repositorio/"]
+    ZIP --> L04["04-batch/"]
+
+    L01 --> COBOL["cobol/<br/>ARPPRE001.cbl, ARPPRE002.cbl, ..."]
+    L01 --> COPY["copybooks/<br/>ARCPRE001.cpy, ARCPRE002.cpy, ..."]
+    L01 --> DCLGEN["dclgen/<br/>ARDPRE001.dclgen, ..."]
+    L01 --> JCL["jcl/<br/>ARJPRE001.jcl, ARJPRE002.jcl, ..."]
+    L01 --> PROC["procs/<br/>ARMPRE001.proc, ..."]
+    L01 --> BMS["bms/<br/>ARBPRE001.bms, ..."]
+
+    L02 --> DDL["ddl/<br/>TARPRE001.sql, TARPRE002.sql, ..."]
+    L02 --> META["metadata/<br/>TARPRE001-meta.xml, ..."]
+    L02 --> SNAP["snapshots/<br/>TARPRE001.csv, ..."]
+
+    L03 --> MAPEO["mapeo-componentes.xml"]
+    L03 --> VALID["validaciones/<br/>VALRN001.xml, VALRN002.xml, ..."]
+    L03 --> OPER["operativas/<br/>OPRPRE001.xml, ..."]
+    L03 --> DIAL["dialogos/<br/>DIAPRE001.xml, ..."]
+
+    L04 --> CTM["controlm/<br/>ARJPRE001-ctm.xml, ..."]
+
+    style ZIP fill:#1565c0,color:#fff
+    style MANIFEST fill:#6a1b9a,color:#fff
+    style L01 fill:#1b5e20,color:#fff
+    style L02 fill:#1b5e20,color:#fff
+    style L03 fill:#1b5e20,color:#fff
+    style L04 fill:#1b5e20,color:#fff

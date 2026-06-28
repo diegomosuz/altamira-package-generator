@@ -8,6 +8,8 @@ El sistema usa el LLM exclusivamente para:
 Toda la lógica de dimensionamiento, nomenclatura, render, métricas y validación es
 determinística y no depende del LLM.
 
+Ver el diagrama de secuencia en [docs/DIAGRAMS.md — Secuencia OpenAI](DIAGRAMS.md#3-secuencia-de-generación-con-openai).
+
 ---
 
 ## Interfaz unificada

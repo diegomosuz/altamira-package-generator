@@ -1,0 +1,42 @@
+%%  Flujo de validación: 14 validadores → STRUCTURAL_VALID / PROFILE_VALID
+flowchart TD
+    START([Workspace generado]) --> SV
+
+    subgraph SUITE["ValidationSuite — 14 validadores independientes"]
+        SV["STRUCT-001..004<br/>StructureValidator<br/>4 capas, archivos registrados, integridad ZIP"]
+        NV["NAME-001..003<br/>NamingValidator<br/>nomenclatura AR*, DCLGEN ARD*, tablas TAR*"]
+        FV["FMT-001..002<br/>CobolFormatValidator<br/>cols 7-72, divisiones COBOL mínimas"]
+        RV["REF-001..002<br/>CobolRefsValidator<br/>COPY y CALL existentes o externos declarados"]
+        JV["JCL-001..002<br/>JclValidator<br/>programas referenciados en JCL existen"]
+        CV["CTRL-001<br/>ControlMValidator<br/>jobs Control-M referencian JCL existentes"]
+        SQ["SQL-001..004<br/>SqlValidator<br/>EXEC SQL vs DDL y columnas, DCLGEN coherente"]
+        TV["TRACE-001..004<br/>TraceabilityValidator<br/>regla RN-NNN → programa → párrafo → XML → tabla"]
+        XV["XML-001..003<br/>XmlValidator<br/>bien formado, sin tokens Jinja2, sin DTD externo"]
+        SNV["SNAP-001<br/>SnapshotValidator<br/>CSV columnas y tipos coherentes con DDL"]
+        MV["METRIC-001..004<br/>MetricsValidator<br/>LOC, ciclomática, acoplamiento dentro de rango"]
+        SEC["SECRET-001..002<br/>SecretAndSyntheticDataValidator<br/>sin API keys ni datos personales reales"]
+        REP["REPO-001..003<br/>RepositoryValidator<br/>operativas, diálogos y validaciones XML coherentes"]
+        UN["UNIQUE-001<br/>UniqueNamesValidator<br/>sin nombres físicos duplicados"]
+    end
+
+    SV --> NV --> FV --> RV --> JV --> CV --> SQ --> TV --> XV --> SNV --> MV --> SEC --> REP --> UN
+
+    UN --> AGG["Agregar todos los ValidationIssue<br/>clasificados como ERROR o WARNING"]
+    AGG --> CHECK{Hay ERRORs?}
+
+    CHECK -- No --> PASS["ValidationReport error_count=0<br/>ZIP puede generarse"]
+    CHECK -- "Sí — ciclo ≤ 3" --> REPAIR["RepairCoordinator<br/>determinístico + LLM semántico"]
+    REPAIR --> SV
+    CHECK -- "Sí — ciclos agotados" --> FAIL["ValidationReport error_count > 0<br/>ZIP bloqueado — Exit 1"]
+
+    PASS --> ZIP_VAL["altamira-gen validate ZIP<br/>post-generación"]
+    ZIP_VAL --> STRUCT_F["STRUCTURAL_VALID<br/>ZIP íntegro, manifest.xml presente,<br/>XML bien formado, sin ZIP Slip"]
+    ZIP_VAL --> PROF_F["PROFILE_VALID<br/>LOC, programas, copybooks, tablas,<br/>ciclomática dentro de rango del perfil"]
+
+    STRUCT_F --> NOTE1["STRUCTURAL_VALID=true<br/>no implica PROFILE_VALID=true"]
+    PROF_F --> NOTE2["PROFILE_VALID solo se evalúa<br/>cuando STRUCTURAL_VALID=true"]
+
+    style PASS fill:#388e3c,color:#fff
+    style FAIL fill:#d32f2f,color:#fff
+    style NOTE1 fill:#f57c00,color:#fff
+    style NOTE2 fill:#1565c0,color:#fff

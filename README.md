@@ -158,6 +158,7 @@ Ejecutable localmente o en Docker Desktop.
 
 | Documento | Descripción |
 |---|---|
+| [docs/DIAGRAMS.md](docs/DIAGRAMS.md) | Diagramas Mermaid: arquitectura, flujos, validación, seguridad |
 | [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md) | Guía de inicio rápido (10 minutos) |
 | [docs/INSTALLATION.md](docs/INSTALLATION.md) | Instalación detallada |
 | [docs/USAGE_CLI.md](docs/USAGE_CLI.md) | Referencia completa de comandos CLI |

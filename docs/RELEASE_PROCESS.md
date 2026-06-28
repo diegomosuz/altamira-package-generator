@@ -2,6 +2,10 @@
 
 ---
 
+Ver el flujo completo en [docs/DIAGRAMS.md — Flujo de generate](DIAGRAMS.md#2-flujo-del-comando-generate).
+
+---
+
 ## Checklist de release
 
 Antes de crear un tag y distribuir una versión:

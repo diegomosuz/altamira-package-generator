@@ -105,6 +105,20 @@ Versionado: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - Atribución institucional: AI Factory Argentina — PwC.
 - `pyproject.toml`: campo `authors` con equipo AI Factory Argentina — PwC.
 
+**Diagramas y documentación visual (Fase 13)**
+- `docs/DIAGRAMS.md`: índice de diagramas con bloques Mermaid embebidos — renderizable en GitHub y VS Code.
+- `docs/diagrams/architecture-overview.mmd`: arquitectura monolítica modular con todos los componentes.
+- `docs/diagrams/generate-flow.mmd`: flujo completo del comando `generate` con condiciones de error.
+- `docs/diagrams/openai-generate-sequence.mmd`: UML sequence con 9 participantes, desde CLI hasta ZIP final.
+- `docs/diagrams/package-structure.mmd`: árbol de las cuatro capas del ZIP + `manifest.xml`.
+- `docs/diagrams/validation-flow.mmd`: 14 validadores, ciclos de reparación, `STRUCTURAL_VALID`/`PROFILE_VALID`.
+- `docs/diagrams/complexity-matrix.mmd`: mindmap con los 4 perfiles × 9 dimensiones (rangos del YAML).
+- `docs/diagrams/internal-components.mmd`: grafo de dependencias entre paquetes Python internos.
+- `docs/diagrams/operations-runbook.mmd`: flujo operativo desde instalación hasta evidencia de auditoría.
+- `docs/diagrams/security-boundaries.mmd`: claves, datos sintéticos, ZIP Slip y logging.
+- Enlace a `docs/DIAGRAMS.md` agregado en: `README.md`, `docs/ARCHITECTURE.md`, `docs/HANDOVER.md`,
+  `docs/OPERATIONS_RUNBOOK.md`, `docs/VALIDATION.md`, `docs/LLM_PROVIDERS.md`, `docs/RELEASE_PROCESS.md`.
+
 ### Tests
 
 - 840 tests unitarios e integración (sin llamadas LLM reales)

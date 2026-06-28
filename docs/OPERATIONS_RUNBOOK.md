@@ -2,6 +2,8 @@
 
 Procedimientos estándar para operar el generador de paquetes Altamira.
 
+Ver el diagrama visual en [docs/DIAGRAMS.md — Runbook operativo](DIAGRAMS.md#8-runbook-operativo).
+
 ---
 
 ## Generación normal de un paquete

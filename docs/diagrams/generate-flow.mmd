@@ -1,0 +1,40 @@
+%%  Flujo completo del comando altamira-gen generate
+flowchart TD
+    A([Usuario ejecuta altamira-gen generate]) --> B
+
+    B["Validar GenerationRequest<br/>complejidad, unidad, provider, seed"]
+    B --> C["QuantityAllocator + PhysicalNameAllocator<br/>cantidades y nombres determinísticos por seed"]
+    C --> D{--blueprint-file?}
+
+    D -- Sí --> E["Cargar blueprint desde disco<br/>sin invocar LLM"]
+    D -- No --> F["FunctionalPlanner llama al LLM<br/>blueprint como respuesta Pydantic validada"]
+
+    E --> G["BlueprintValidator<br/>valida cantidades, rangos, IDs, coherencia"]
+    F --> G
+
+    G --> H["ArtifactRegistry<br/>registrar todos los artefactos físicos"]
+    H --> I{--semantic-fixtures?}
+
+    I -- Sí --> J["Cargar SemanticModel<br/>desde fixtures en disco"]
+    I -- No --> K["Generación determinística<br/>de SemanticModel por código"]
+
+    J --> L["RenderCoordinator<br/>Jinja2: COBOL, copybooks, JCL, PROC,<br/>BMS, DDL, CSV, XML, Control-M"]
+    K --> L
+
+    L --> M["ExpansionCoordinator<br/>agregar párrafos hasta targets de<br/>LOC, ciclomática y acoplamiento"]
+    M --> N["MetricsEngine<br/>LOC, ciclomática, acoplamiento<br/>medidos desde archivos reales"]
+    N --> O["ValidationSuite<br/>14 validadores independientes"]
+
+    O --> P{Errores de validación?}
+
+    P -- No --> Q["ManifestBuilder<br/>manifest.xml con métricas e inventario"]
+    P -- "Sí, ciclo ≤ 3" --> R["RepairCoordinator<br/>1. reparación determinística<br/>2. LLM para inconsistencias semánticas<br/>3. recalcular métricas + revalidar"]
+    R --> O
+    P -- "Sí, ciclos agotados" --> S[/"Exit 1 — ZIP no generado<br/>revisar validation-report.json"/]
+
+    Q --> T["PackageBuilder<br/>ZIP atómico + ZIP_DEFLATED + SHA-256"]
+    T --> U["result.json en runs/run_id/"]
+    U --> V([ZIP disponible en output/packages/<br/>Exit 0])
+
+    style S fill:#d32f2f,color:#fff
+    style V fill:#388e3c,color:#fff

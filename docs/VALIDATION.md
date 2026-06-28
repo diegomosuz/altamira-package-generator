@@ -3,6 +3,8 @@
 El sistema incluye una suite de 14 validadores independientes que verifican la coherencia
 estructural, semántica y cruzada de los artefactos generados.
 
+Ver el diagrama visual en [docs/DIAGRAMS.md — Flujo de validación](DIAGRAMS.md#5-flujo-de-validación).
+
 ---
 
 ## Validadores implementados

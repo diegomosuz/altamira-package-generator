@@ -1,0 +1,56 @@
+%%  Límites de seguridad — claves, datos sintéticos, ZIP y logging
+graph TD
+    subgraph EXTERNAL["Externo — fuera del repositorio"]
+        ENV_FILE[".env<br/>API keys — NUNCA en git<br/>excluido por .gitignore"]
+        APIS["APIs externas<br/>OpenAI / PwC GenAI Gateway"]
+    end
+
+    subgraph APP["Aplicación — altamira-gen"]
+        ENV_LOAD["pydantic-settings<br/>carga .env en runtime<br/>sin lectura directa de claves"]
+        LOG["Logging<br/>solo esquema://host de URLs<br/>sin payloads completos<br/>sin claves en ningún nivel"]
+        SYNTH["Datos sintéticos<br/>generados por LLM + Jinja2<br/>sin datos reales de personas"]
+
+        subgraph VAL_SEC["Validadores de seguridad — pre-ZIP"]
+            SEC1["SECRET-001<br/>API keys, tokens, credenciales<br/>en artefactos generados"]
+            SEC2["SECRET-002<br/>DNI, SSN, email real<br/>en artefactos generados"]
+        end
+
+        subgraph ZIP_SEC["Seguridad del empaquetado"]
+            SLIP["ZIP Slip protection<br/>_safe_arc_name() verifica<br/>que paths no escapen destino"]
+            XML_SEC["XML seguro<br/>sin DTD externo<br/>sin entidades expandidas"]
+            ATOMIC["Escritura atómica<br/>ZIP temporal + os.replace<br/>sin archivos parciales visibles"]
+        end
+
+        LLM_CACHE[".cache/llm/<br/>caché local de respuestas LLM<br/>excluida de git y Docker"]
+    end
+
+    subgraph OUTPUT["Salida"]
+        PKG_OUT["output/packages/PAQ_*.zip<br/>SHA-256 embebido en manifest.xml"]
+        RUNS_OUT["runs/run_id/<br/>result.json, blueprint.json<br/>solo metadatos — sin claves"]
+    end
+
+    subgraph GITIGNORE_GRP["Ignorados por .gitignore"]
+        GI1[".env"]
+        GI2["output/"]
+        GI3["runs/"]
+        GI4[".cache/llm/"]
+        GI5[".venv/"]
+    end
+
+    ENV_FILE --> ENV_LOAD
+    ENV_LOAD --> APIS
+    APIS --> LOG
+    SYNTH --> VAL_SEC
+    VAL_SEC --> ZIP_SEC
+    ZIP_SEC --> PKG_OUT
+    PKG_OUT --> RUNS_OUT
+
+    ENV_FILE -. ignorado .-> GI1
+    PKG_OUT -. ignorado .-> GI2
+    RUNS_OUT -. ignorado .-> GI3
+    LLM_CACHE -. ignorado .-> GI4
+
+    style EXTERNAL fill:#4a148c,color:#fff
+    style APP fill:#0d47a1,color:#fff
+    style OUTPUT fill:#1b5e20,color:#fff
+    style GITIGNORE_GRP fill:#37474f,color:#fff
