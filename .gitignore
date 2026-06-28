@@ -1,26 +1,36 @@
-# Secretos — nunca commitear
-.env
-
-# Entorno virtual Python
+# Python / virtualenv
 .venv/
-
-# Caché de Python y herramientas
+venv/
+env/
 __pycache__/
 *.py[cod]
-*.egg-info/
-.pytest_cache/
+
+# Caches
 .mypy_cache/
+.pytest_cache/
 .ruff_cache/
+.cache/
+.coverage
+htmlcov/
 
-# Build
-dist/
-build/
+# Secrets / environment
+.env
+.env.*
+!.env.example
 
-# Directorios de ejecución en tiempo de ejecución
+# Generated outputs
 output/
 runs/
-workspace/
-.cache/
-
-# Paquetes generados
 *.zip
+*.log
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Claude Code / generation workspace
+.claude/
+CLAUDE.md
+CLAUDE_CODE_STEPS.md
