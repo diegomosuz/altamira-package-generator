@@ -1,4 +1,17 @@
-"""SecretAndSyntheticDataValidator: detecta secretos y datos personales reales."""
+"""SecretAndSyntheticDataValidator: detecta secretos y datos personales reales.
+
+Dado que los artefactos se generan asistidos por un LLM, existe el riesgo de que el LLM
+incluya patrones reconocibles de API keys, tokens o datos PII reales tomados de su
+entrenamiento o de los prompts. Este validador escanea el texto de cada artefacto antes
+de empaquetar.
+
+Se distinguen dos categorías:
+- ``SECRET-001``: credenciales y tokens (API keys, Bearer tokens, GitHub tokens).
+- ``SECRET-002``: datos personales identificables (DNI, SSN, emails con dominio real).
+
+Los payloads de respuesta del LLM no se registran en logs por la misma razón: podrían
+contener fragmentos de datos semánticos sensibles del contexto bancario.
+"""
 
 import re
 

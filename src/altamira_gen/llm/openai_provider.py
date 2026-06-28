@@ -1,4 +1,17 @@
-"""Proveedor LLM usando la Chat Completions API de OpenAI con JSON Schema normalizado."""
+"""Proveedor LLM usando la Chat Completions API de OpenAI con JSON Schema normalizado.
+
+Desarrollado por el equipo AI Factory Argentina de PwC.
+
+Usa ``chat.completions.create()`` con ``response_format.type="json_schema"`` y
+``strict=True``, en lugar de la Responses API (``client.responses.parse()``), porque:
+- Permite controlar el schema JSON completo antes de enviarlo, lo que es necesario para
+  aplicar ``normalize_openai_strict_schema()`` y corregir las incompatibilidades de Pydantic
+  con el strict mode de OpenAI Structured Outputs.
+- La Responses API no expone ese punto de intervención de forma limpia.
+
+No se registran payloads completos en logs para evitar filtrar datos semánticos generados
+que podrían considerarse sensibles en el contexto de un banco.
+"""
 
 import logging
 from typing import Any
@@ -24,7 +37,15 @@ logger = logging.getLogger(__name__)
 
 
 class OpenAIProvider:
-    """Proveedor que usa Chat Completions API de OpenAI con Structured Outputs (strict mode)."""
+    """Proveedor que usa Chat Completions API de OpenAI con Structured Outputs (strict mode).
+
+    El schema se normaliza antes de cada llamada con ``normalize_openai_strict_schema``
+    para garantizar que ``additionalProperties: false`` y ``required`` completo estén
+    presentes en todos los objetos anidados, como exige el modo estricto de OpenAI.
+
+    El cliente SDK se configura con ``max_retries=0`` porque los reintentos los gestiona
+    ``with_retry`` del módulo ``_retry``, que distingue errores transitorios de permanentes.
+    """
 
     def __init__(self, settings: Settings) -> None:
         if not settings.openai_api_key:

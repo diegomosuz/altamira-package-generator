@@ -84,7 +84,7 @@ Ver [ARCHITECTURE.md](ARCHITECTURE.md) para el diagrama completo.
 
 - **Versión:** 0.1.0
 - **Fase:** 10 — Auditoría final completada
-- **Tests:** 820 passing
+- **Tests:** 840 passing
 - **Smoke test:** PASS (4 perfiles)
 - **Docker:** operativo (imagen `altamira-gen:local`)
 - **Matriz:** todos los perfiles dentro de rangos oficiales
@@ -129,6 +129,8 @@ Ver [ARCHITECTURE.md](ARCHITECTURE.md) para el diagrama completo.
 | Desarrollador principal | *Completar* | *Completar* |
 | Responsable técnico | *Completar* | *Completar* |
 | Propietario del producto | *Completar* | *Completar* |
+
+Desarrollado por el equipo AI Factory Argentina de PwC.
 
 ---
 

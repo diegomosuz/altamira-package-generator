@@ -1,4 +1,16 @@
-"""Proveedor LLM falso para pruebas y desarrollo local sin consumo de APIs."""
+"""Proveedor LLM falso para pruebas y desarrollo local sin consumo de APIs.
+
+Se usa en lugar del proveedor real en tres contextos:
+1. Suite estándar de pytest: garantiza tests determinísticos y sin costo por llamada.
+2. Smoke-test CLI: valida los cuatro perfiles de complejidad contra la matriz oficial
+   sin depender de disponibilidad o latencia del proveedor externo.
+3. Generación con --blueprint-file + --semantic-fixtures: el LLM no se invoca porque
+   toda la semántica viene de los fixtures del disco.
+
+El uso de FakeLLMProvider en smoke-test no certifica la calidad semántica de una
+respuesta LLM real; solo certifica la pipeline determinística (dimensionamiento, render,
+métricas, validación, empaquetado).
+"""
 
 import logging
 

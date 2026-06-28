@@ -1,4 +1,17 @@
-"""Motor de métricas: analiza artefactos COBOL generados y produce PackageMetrics."""
+"""Motor de métricas: analiza artefactos COBOL generados y produce PackageMetrics.
+
+Las métricas se calculan siempre desde los archivos en disco, nunca desde valores
+declarados por el LLM en el blueprint. Esto garantiza que LOC, ciclomática y acoplamiento
+reflejan exactamente lo que está en el paquete, detectando discrepancias con los targets
+del blueprint (que activan el ciclo de expansión en Fase 6).
+
+Definiciones:
+- LOC de negocio: líneas COBOL con lógica (excluye vacías, comentarios, COPY, DCLGEN).
+- Ciclomática: 1 + cantidad de IF, WHEN, UNTIL, VARYING, SEARCH, ON SIZE ERROR,
+  INVALID KEY, AT END por programa.
+- Acoplamiento: número de destinos distintos (CALL, tablas DB2, datasets VSAM, colas MQ).
+  Múltiples referencias al mismo destino cuentan una sola vez.
+"""
 
 import logging
 from datetime import UTC, datetime

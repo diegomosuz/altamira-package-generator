@@ -3,6 +3,8 @@
 Fecha: 2026-06-26
 Estado: **APROBADO**
 
+Desarrollado por el equipo AI Factory Argentina de PwC.
+
 ---
 
 ## 1. Resumen ejecutivo

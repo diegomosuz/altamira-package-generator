@@ -1,4 +1,13 @@
-"""Construcción del manifest.xml del paquete Altamira."""
+"""Construcción del manifest.xml del paquete Altamira.
+
+El manifest es el índice verificable del paquete: incluye metadatos de la generación,
+inventario de artefactos, métricas calculadas y el SHA-256 del ZIP.
+
+Las métricas que aparecen en el manifest (LOC, ciclomática, acoplamiento) se toman
+siempre de ``PackageMetrics``, que deriva de analizar los archivos COBOL reales en disco,
+nunca de valores declarados por el LLM. Esto garantiza que el manifest refleja lo que
+realmente está en el paquete, no lo que el modelo afirmó haber generado.
+"""
 
 from __future__ import annotations
 
@@ -22,7 +31,14 @@ def _generator_version() -> str:
 
 
 class ManifestBuilder:
-    """Construye el manifest.xml que encabeza el paquete ZIP."""
+    """Construye el manifest.xml que encabeza el paquete ZIP.
+
+    El manifest XML incluye cuatro secciones principales:
+    - ``metadata``: identificación de la ejecución (run_id, seed, complejidad, unidad).
+    - ``metricas``: LOC total, ciclomática mediana, acoplamiento, clasificación calculada.
+    - ``inventario``: conteo y peso de archivos por capa del ZIP.
+    - ``integridad``: SHA-256 del ZIP, agregado en la segunda pasada por ``PackageBuilder``.
+    """
 
     def __init__(
         self,

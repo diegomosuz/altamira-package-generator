@@ -1,4 +1,16 @@
-"""Construcción atómica del ZIP final del paquete Altamira."""
+"""Construcción atómica del ZIP final del paquete Altamira.
+
+Desarrollado por el equipo AI Factory Argentina de PwC.
+
+El ZIP se construye en dos pasadas para incluir el SHA-256 en el manifest:
+1. Primera pasada: escribir ZIP temporal con manifest sin SHA-256.
+2. Calcular SHA-256 del ZIP temporal.
+3. Segunda pasada: reescribir el ZIP con el manifest que contiene el SHA-256 correcto.
+4. Renombrar atómicamente el temporal al nombre final (``os.replace``).
+
+Esta secuencia garantiza que el ZIP final siempre contiene el SHA-256 de sí mismo y que
+no se puede leer un ZIP a medio escribir en caso de fallo.
+"""
 
 from __future__ import annotations
 
@@ -45,16 +57,17 @@ class PackageBuildError(Exception):
 class PackageBuilder:
     """Construye el paquete ZIP final de forma atómica.
 
-    Flujo:
-    1. Verificar can_package (no errores de validación).
+    Flujo interno:
+    1. Verificar can_package (no errores de validación pendientes).
     2. Construir inventario del workspace.
-    3. Escribir manifest.xml al workspace.
-    4. Escribir ZIP a fichero temporal en output_dir/packages/.
-    5. Calcular SHA-256 del ZIP cerrado.
-    6. Actualizar manifest.xml con SHA-256 y nombre final del ZIP.
-    7. Volver a escribir ZIP con manifest.xml actualizado.
-    8. Renombrar temporal → nombre final.
-    9. Guardar result.json en run_dir.
+    3. Escribir manifest.xml (primera pasada, sin SHA-256).
+    4. Escribir ZIP temporal; calcular SHA-256.
+    5. Reescribir manifest.xml con SHA-256 y nombre final; reescribir ZIP.
+    6. Renombrar temporal → nombre final (operación atómica en el SO).
+    7. Guardar result.json en run_dir.
+
+    La validación previa al empaquetado es obligatoria: un ZIP con errores de
+    referencias, formato o secretos no debe llegar al consumidor.
     """
 
     def __init__(

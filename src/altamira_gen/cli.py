@@ -1,4 +1,21 @@
-"""Interfaz de línea de comandos de Altamira Gen."""
+"""Comandos CLI de altamira-gen — generador sintético de paquetes Altamira.
+
+Desarrollado por el equipo AI Factory Argentina de PwC.
+
+Expone cinco comandos operativos: generate, validate, inspect, providers y smoke-test.
+La lógica de negocio reside en los servicios especializados (planning, generation,
+validation, packaging); esta capa CLI solo orquesta la secuencia de alto nivel y
+gestiona la salida al usuario.
+
+Notas de diseño:
+- La pipeline (Fases 5-8) siempre se ejecuta después del blueprint, independientemente
+  de si se proporcionan --semantic-fixtures. Si se proveen, el render usa los fixtures
+  en lugar de llamar al LLM semántico; si no, usa generación determinística.
+- El comando `generate` termina con exit code 1 cuando no crea un ZIP. Un exit 0 sin ZIP
+  sería una terminación silenciosa que enmascara errores de validación.
+- El proveedor LLM no se instancia cuando se usa --blueprint-file; en ese caso el
+  dimensionamiento y los nombres ya están fijados en el blueprint del disco.
+"""
 
 import json
 import random

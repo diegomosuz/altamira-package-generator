@@ -1,4 +1,15 @@
-"""Inspección y validación de ZIPs Altamira con protección ZIP Slip."""
+"""Inspección y validación de ZIPs Altamira con protección ZIP Slip.
+
+ZIP Slip es una vulnerabilidad donde un archivo ZIP contiene rutas relativas con ``..``
+que, al extraerse, pueden sobrescribir archivos fuera del directorio destino. Se mitiga
+verificando que cada ruta resuelta empiece con el directorio destino (``_safe_arc_name``).
+
+``validate_zip_profile`` evalúa el cumplimiento del perfil a nivel de paquete completo,
+no por programa individual. Esto evita falsos PASS cuando los artefactos individuales
+parecen válidos pero el conjunto queda fuera del rango de complejidad declarado en el
+manifest. La verificación incluye LOC total, total_programas, total_copybooks, total_tablas
+y clasificación ciclomática calculada.
+"""
 
 from __future__ import annotations
 

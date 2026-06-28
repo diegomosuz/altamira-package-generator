@@ -8,6 +8,9 @@ version = "0.1.0"
 description = "Generador sintético de paquetes Altamira para core bancario IBM z/OS"
 readme = "README.md"
 requires-python = ">=3.12"
+authors = [
+    {name = "AI Factory Argentina — PwC"},
+]
 dependencies = [
     "typer[all]>=0.12",
     "pydantic>=2.7",

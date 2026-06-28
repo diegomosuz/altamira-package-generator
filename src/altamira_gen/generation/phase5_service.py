@@ -1,4 +1,17 @@
-"""Servicio de orquestación Fase 5: blueprint → workspace de artefactos."""
+"""Servicio de orquestación Fase 5: blueprint → workspace de artefactos.
+
+Construye el workspace completo a partir del blueprint y un modelo semántico,
+produciendo COBOL, copybooks, JCL, PROC, BMS, DDL, CSV y XML en las cuatro capas
+del paquete (01-codigo, 02-parametria, 03-repositorio, 04-batch).
+
+Modo de operación:
+- ``fixture_dir=None``: generación determinística pura. RenderCoordinator construye
+  modelos semánticos mínimos sin invocar al LLM. Usado en smoke-tests y cuando se
+  proporciona ``--provider openai`` sin ``--semantic-fixtures``.
+- ``fixture_dir=<path>``: carga los modelos semánticos desde archivos JSON del directorio.
+  Cada archivo ``PGM-NNN.json`` corresponde a un programa del blueprint. Usado en
+  generación determinística con fixtures de prueba.
+"""
 
 import json
 import logging
@@ -34,7 +47,11 @@ class Phase5Result:
 
 
 class Phase5Service:
-    """Orquesta blueprint → workspace: registry, modelos semánticos, render, inventario."""
+    """Orquesta blueprint → workspace: registry, modelos semánticos, render, inventario.
+
+    El ``ArtifactRegistry`` creado aquí es la única fuente de verdad para nombres físicos
+    durante toda la Fase 5. Ningún renderer puede referenciar nombres fuera del registro.
+    """
 
     def __init__(
         self,

@@ -99,6 +99,12 @@ Versionado: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - Pipeline completa ejecutada: planificación LLM → render → métricas → validación → ZIP + SHA-256
 - `OpenAIProvider` usa `chat.completions.create()` con `normalize_openai_strict_schema()` (strict mode)
 
+**Documentación interna**
+- Docstrings técnicos agregados en módulos principales: CLI, providers LLM, packaging, validation,
+  metrics, generation, planning, repair, smoke-test.
+- Atribución institucional: AI Factory Argentina — PwC.
+- `pyproject.toml`: campo `authors` con equipo AI Factory Argentina — PwC.
+
 ### Tests
 
 - 840 tests unitarios e integración (sin llamadas LLM reales)

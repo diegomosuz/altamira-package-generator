@@ -1,4 +1,19 @@
-"""ValidationSuite: orquestador de todos los validadores."""
+"""ValidationSuite: orquestador de los 14 validadores del paquete Altamira.
+
+Los validadores producen dos tipos de flag al ejecutar ``altamira-gen validate <zip>``:
+
+- ``STRUCTURAL_VALID``: el ZIP tiene estructura correcta, ``manifest.xml`` presente y
+  XML bien formado, y no hay path traversal. No requiere leer el perfil de complejidad.
+
+- ``PROFILE_VALID``: las métricas del manifest (LOC, programas, copybooks, tablas,
+  clasificación ciclomática) caen dentro de los rangos de ``complexity_profiles.yaml``
+  para el perfil declarado. Solo se evalúa si ``STRUCTURAL_VALID=true``.
+
+Si algún validador devuelve errores de severidad ERROR, el empaquetado se bloquea:
+``PackageBuilder.build()`` lanza ``PackageBuildError`` antes de escribir el ZIP.
+Esto garantiza que ningún ZIP con referencias rotas, secretos o formato inválido llega
+al directorio de salida.
+"""
 
 import json
 import logging
@@ -42,7 +57,12 @@ _DEFAULT_VALIDATORS: list[PackageValidator] = [
 
 
 class ValidationSuite:
-    """Ejecuta todos los validadores y produce un ValidationReport."""
+    """Ejecuta todos los validadores y produce un ``ValidationReport``.
+
+    Los validadores son independientes entre sí: un fallo en uno no impide la ejecución
+    de los demás. Si un validador lanza una excepción inesperada, se registra como
+    ``SUITE-999`` y el resto continúa, para maximizar la información de diagnóstico.
+    """
 
     def __init__(self, validators: list[PackageValidator] | None = None) -> None:
         self._validators = validators if validators is not None else _DEFAULT_VALIDATORS

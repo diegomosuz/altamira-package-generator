@@ -229,3 +229,9 @@ altamira-gen smoke-test --profiles BAJA,MEDIA,ALTA,MUY_ALTA --seed 42
 ```
 
 Los cuatro comandos deben pasar antes de cualquier merge.
+
+---
+
+## Créditos
+
+Desarrollado por el equipo AI Factory Argentina de PwC.

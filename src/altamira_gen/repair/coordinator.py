@@ -1,4 +1,20 @@
-"""RepairCoordinator: máximo 3 ciclos de validación y reparación."""
+"""RepairCoordinator: máximo 3 ciclos de validación y reparación.
+
+Desarrollado por el equipo AI Factory Argentina de PwC.
+
+El límite de 3 ciclos evita bucles infinitos cuando una reparación introduce nuevas
+inconsistencias. En la práctica, la mayoría de los errores se resuelven en el primer
+ciclo (determinístico). Los ciclos siguientes atienden casos donde la corrección de un
+error de referencia genera un warning en otro artefacto.
+
+Orden dentro de cada ciclo:
+1. Reparaciones determinísticas (referencias, formato, LOC, métricas): sin LLM.
+2. Reparaciones semánticas (inconsistencias de lógica de negocio): solo si hay LLM.
+3. Re-validar todos los artefactos y recalcular métricas.
+
+Si al terminar el ciclo 3 quedan errores, se retorna el reporte final con los errores
+pendientes. El CLI los reporta y sale con exit code 1 sin producir ZIP.
+"""
 
 import logging
 from dataclasses import dataclass, field
@@ -38,7 +54,11 @@ class RepairCoordinatorResult:
 
 
 class RepairCoordinator:
-    """Orquesta validación → reparación hasta max_cycles ciclos."""
+    """Orquesta validación → reparación hasta ``max_cycles`` ciclos.
+
+    Si la validación inicial no tiene errores, retorna directamente sin ejecutar
+    ningún ciclo de reparación (``cycles_run=0``).
+    """
 
     def __init__(
         self,

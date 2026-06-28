@@ -1,4 +1,12 @@
-"""Configuración de la aplicación cargada desde variables de entorno."""
+"""Configuración de la aplicación cargada desde variables de entorno.
+
+Usa ``pydantic-settings`` para leer el archivo ``.env`` (si existe) y las variables de
+entorno del sistema. El orden de precedencia es: variable de entorno > ``.env`` > default.
+
+``get_settings()`` está cacheada con ``lru_cache`` para que la configuración se cargue
+una sola vez por proceso. En tests, llamar a ``get_settings.cache_clear()`` antes de
+modificar variables de entorno para evitar efectos de caché entre tests.
+"""
 
 from enum import StrEnum
 from functools import lru_cache

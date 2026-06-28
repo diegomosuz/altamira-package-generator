@@ -1,4 +1,6 @@
-"""SmokeTestRunner: ejecuta la pipeline Fase 5-8 para cada perfil de complejidad.
+"""SmokeTestRunner: pipeline fixture-based para los cuatro perfiles de complejidad.
+
+Desarrollado por el equipo AI Factory Argentina de PwC.
 
 Estados de resultado:
   PASS         — pipeline completa, todas las condiciones de perfil cumplidas.
@@ -7,8 +9,17 @@ Estados de resultado:
   SKIPPED      — no ejecutada.
   ERROR        — fallo técnico inesperado.
 
-REDUCED_ONLY nunca incrementa profiles_passed en el reporte consolidado.
-overall_status=PASS solo cuando todos los perfiles full-scale tienen status=PASS.
+``REDUCED_ONLY`` nunca incrementa ``profiles_passed`` en el reporte consolidado.
+``overall_status=PASS`` solo cuando todos los perfiles full-scale tienen ``status=PASS``.
+
+El smoke-test usa ``FakeLLMProvider`` implícitamente (Phase5Service con fixture_dir o con
+generación determinística). Esto permite:
+- Validar la matriz oficial de complejidad sin costo de API.
+- Detectar regresiones en la pipeline determinística (render, métricas, validación, ZIP).
+- Ser reproducible: mismo seed → mismo resultado, siempre.
+
+No certifica la calidad semántica de un LLM real. Para eso, usar ``altamira-gen generate``
+con ``--provider openai`` y verificar manualmente ``STRUCTURAL_VALID`` y ``PROFILE_VALID``.
 """
 
 from __future__ import annotations
@@ -358,7 +369,12 @@ def _determine_full_status(flags: dict[str, bool], fail_reasons: list[str]) -> s
 
 
 class SmokeTestRunner:
-    """Ejecuta smoke tests fixture-based para los cuatro perfiles de complejidad."""
+    """Ejecuta smoke tests fixture-based para los cuatro perfiles de complejidad.
+
+    Cada perfil se ejecuta en un directorio temporal aislado que se elimina al terminar,
+    para evitar interferencias entre perfiles y no acumular workspace intermedios.
+    El directorio de salida de ZIPs sí se preserva (``output_dir``).
+    """
 
     def __init__(
         self,

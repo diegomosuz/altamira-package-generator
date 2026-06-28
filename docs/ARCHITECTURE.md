@@ -143,3 +143,9 @@ con código estable, severidad (`ERROR`/`WARNING`), archivo y sugerencia acciona
   puede inventar normativa.
 - La reproducibilidad con LLM real requiere caché. Sin caché, el LLM puede producir
   variaciones semánticas con igual seed.
+
+---
+
+## Créditos
+
+Desarrollado por el equipo AI Factory Argentina de PwC.

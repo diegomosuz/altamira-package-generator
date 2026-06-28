@@ -1,4 +1,14 @@
-"""Planner funcional principal — coordina LLM, validación, normalización y persistencia."""
+"""Planner funcional principal — coordina LLM, validación, normalización y persistencia.
+
+El blueprint es el contrato central del sistema: define exactamente cuántos sistemas,
+programas, copybooks, jobs, procs, tablas y reglas existirán, con sus IDs lógicos y
+nombres físicos preasignados. Ninguna etapa posterior puede inventar entidades fuera
+del blueprint.
+
+El LLM se usa exclusivamente para completar la semántica (descripciones, condiciones,
+acciones, mensajes, fragmentos de pseudocódigo). Los IDs, nombres físicos y cantidades
+los genera el código determinístico (``QuantityAllocator``, ``PhysicalNameAllocator``).
+"""
 
 import json
 import uuid
@@ -32,7 +42,14 @@ _MAX_REPAIRS = 1
 
 
 class FunctionalPlanner:
-    """Genera o carga un PackageBlueprint para una solicitud de generación."""
+    """Genera o carga un PackageBlueprint para una solicitud de generación.
+
+    Dos modos de operación:
+    - ``create_blueprint``: llama al LLM con los IDs preasignados; valida y normaliza la
+      respuesta; intenta hasta un ciclo de reparación si hay errores.
+    - ``load_blueprint_from_file``: carga un JSON del disco y le asigna un nuevo run_id,
+      sin invocar al LLM. Útil para reproducibilidad y pruebas.
+    """
 
     def __init__(
         self,

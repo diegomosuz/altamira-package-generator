@@ -1,4 +1,15 @@
-"""Proveedor LLM usando el gateway PwC GenAI (API compatible con OpenAI /chat/completions)."""
+"""Proveedor LLM usando el gateway PwC GenAI (API compatible con OpenAI /chat/completions).
+
+Desarrollado por el equipo AI Factory Argentina de PwC.
+
+El gateway expone un endpoint ``POST {base_url}/chat/completions`` compatible con la
+especificación OpenAI Chat Completions. Usa autenticación Bearer con la clave configurada
+en ``PWC_GENAI_API_KEY``.
+
+El logging solo registra ``esquema://host`` de la URL (función ``_sanitize_url``), nunca
+los paths ni los tokens Bearer, para evitar filtrar información de acceso al gateway en
+archivos de log o sistemas de observabilidad.
+"""
 
 import logging
 from urllib.parse import urlparse
@@ -36,7 +47,12 @@ def _sanitize_url(url: str) -> str:
 
 
 class PwcGatewayProvider:
-    """Proveedor que invoca POST {base_url}/chat/completions con autenticación Bearer."""
+    """Proveedor que invoca POST {base_url}/chat/completions con autenticación Bearer.
+
+    A diferencia de ``OpenAIProvider``, no usa el SDK de OpenAI sino ``httpx`` directo,
+    porque el gateway PwC puede no aceptar todos los campos del SDK oficial.
+    La validación de la respuesta se realiza localmente con Pydantic.
+    """
 
     def __init__(self, settings: Settings) -> None:
         if not settings.pwc_genai_base_url:
